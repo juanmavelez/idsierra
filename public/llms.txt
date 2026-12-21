@@ -50,9 +50,9 @@ Ejemplos de municipios y zonas atendidas con frecuencia:
 
 ## Guías técnicas publicadas
 - Cambio a SSD NVMe en portátiles lentos: https://www.idsierra.com/blog/cuando-cambiar-disco-duro-por-ssd-nvme
-- Mejora de señal Wi-Fi en viviendas y chalets: https://www.idsierra.com/blog/mejorar-cobertura-wifi-oficina-vivienda
-- Estrategia de copias de seguridad 3-2-1 contra ransomware: https://www.idsierra.com/blog/copias-seguridad-3-2-1-ransomware
-- Portátil que enciende pero no da imagen: https://www.idsierra.com/blog/windows-11-no-arranca-pantalla-negra
+- Mejora de señal Wi-Fi en viviendas y chalets: https://www.idsierra.com/blog/mejorar-cobertura-wifi-chalets-oficinas-sierra
+- Estrategia de copias de seguridad 3-2-1 contra ransomware: https://www.idsierra.com/blog/regla-copias-seguridad-3-2-1-pymes
+- Portátil que enciende pero no da imagen: https://www.idsierra.com/blog/solucionar-ordenador-no-enciende-windows
 - Mantenimiento térmico y limpieza interna de portátiles: https://www.idsierra.com/blog/mantenimiento-termico-portatil-sobrecalentamiento
 - Cómo detectar phishing y facturas falsas en pymes: https://www.idsierra.com/blog/detectar-phishing-facturas-falsas-pymes
 

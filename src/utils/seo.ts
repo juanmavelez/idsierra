@@ -2,9 +2,9 @@ import type { BlogArticle, ServiceZone } from '../types/site';
 
 const SITE_ORIGIN = 'https://www.idsierra.com';
 const DEFAULT_TITLE =
-  'ID Sierra – Informática y Soporte Técnico en Galapagar, Sierra Norte y Madrid';
+  'ID Sierra – Informática y Soporte Técnico en Galapagar y Madrid';
 const DEFAULT_DESCRIPTION =
-  'ID Sierra: reparación de ordenadores, venta de equipos, redes, cableado estructurado, nube y mantenimiento informático en Galapagar, El Escorial, Villalba, Torrelodones, Sierra Norte y Madrid.';
+  'ID Sierra: reparación de ordenadores, mantenimiento informático, redes Wi-Fi, recuperación de datos, equipos reacondicionados y soporte remoto con Splashtop SOS en Galapagar, la Sierra y toda la Comunidad de Madrid.';
 const DYNAMIC_LD_ID = 'dynamic-seo-ld';
 
 function setMetaContent(selector: string, content: string) {

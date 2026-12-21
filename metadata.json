@@ -1,6 +1,6 @@
 {
-  "name": "Norte Sistemas – Informática y Soporte Técnico Local",
-  "description": "Reparación de ordenadores, mantenimiento informático para pymes, redes Wi-Fi y blog de soporte técnico en Barcelona.",
+  "name": "ID Sierra – Informática y Soporte Técnico en Galapagar y Madrid",
+  "description": "Reparación de ordenadores, mantenimiento informático para empresas, redes Wi-Fi, recuperación de datos, equipos reacondicionados y soporte remoto con Splashtop SOS en Galapagar, la Sierra de Madrid y toda la Comunidad de Madrid.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
