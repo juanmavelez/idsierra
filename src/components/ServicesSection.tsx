@@ -3,6 +3,7 @@ import { ArrowUpRight, Search, X } from 'lucide-react';
 import { SERVICES } from '../data/siteData';
 import type { ServiceCategory, ServiceItem } from '../types/site';
 import { ResilientImage } from './ResilientImage';
+import { SafeLineText } from './SafeLineText';
 
 interface ServicesSectionProps {
   onSelectServiceForDetail: (service: ServiceItem) => void;
@@ -80,7 +81,7 @@ export function ServicesSection({
             </p>
           </div>
 
-          <div className="relative w-full lg:w-76 shrink-0">
+          <search className="relative w-full lg:w-76 shrink-0">
             <Search
               className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
@@ -103,7 +104,7 @@ export function ServicesSection({
                 <X className="w-4 h-4" />
               </button>
             )}
-          </div>
+          </search>
         </div>
 
         {/* Interactive Category Segmented Filter */}
@@ -165,7 +166,7 @@ export function ServicesSection({
                 <span>{filteredServices[0].turnaround}</span>
               </div>
               <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
-                {filteredServices[0].title}
+                <SafeLineText text={filteredServices[0].title} />
               </h3>
               <p className="text-base text-slate-600 leading-relaxed max-w-[60ch]">
                 {filteredServices[0].fullDescription}
@@ -188,20 +189,34 @@ export function ServicesSection({
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-              <div className="text-sm font-semibold text-slate-900">Qué incluye</div>
-              <ul className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
-                {filteredServices[0].includes.map((item) => (
-                  <li key={item}>— {item}</li>
-                ))}
-              </ul>
-              <div className="pt-4 border-t border-slate-100 flex items-baseline justify-between gap-3">
-                <span className="text-lg font-semibold text-slate-900 tabular-nums">
-                  {filteredServices[0].priceLabel}
-                </span>
-                <span className="text-sm text-slate-500 text-right">
-                  {filteredServices[0].warranty}
-                </span>
+            <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl overflow-hidden">
+              {filteredServices[0].image && (
+                <div className="aspect-[16/9] bg-slate-100 border-b border-slate-200">
+                  <ResilientImage
+                    src={filteredServices[0].image}
+                    alt={filteredServices[0].imageAlt || filteredServices[0].title}
+                    fallbackLabel={filteredServices[0].title}
+                    width={1000}
+                    height={746}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+              <div className="p-6 space-y-4">
+                <div className="text-sm font-semibold text-slate-900">Qué incluye</div>
+                <ul className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                  {filteredServices[0].includes.map((item) => (
+                    <li key={item}>— {item}</li>
+                  ))}
+                </ul>
+                <div className="pt-4 border-t border-slate-100 flex items-baseline justify-between gap-3">
+                  <span className="text-lg font-semibold text-slate-900 tabular-nums">
+                    {filteredServices[0].priceLabel}
+                  </span>
+                  <span className="text-sm text-slate-500 text-right">
+                    {filteredServices[0].warranty}
+                  </span>
+                </div>
               </div>
             </div>
           </article>
@@ -234,7 +249,7 @@ export function ServicesSection({
                           <span>{service.turnaround}</span>
                         </div>
                         <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">
-                          {service.title}
+                          <SafeLineText text={service.title} />
                         </h3>
                         <p className="mt-3 text-base text-slate-600 leading-relaxed max-w-2xl">
                           {service.shortDescription}
@@ -291,7 +306,7 @@ export function ServicesSection({
                       <span>{service.category}</span>
                     </div>
                     <h3 className="mt-3 text-xl font-semibold tracking-tight text-slate-900 leading-snug">
-                      {service.title}
+                      <SafeLineText text={service.title} />
                     </h3>
                     <p className="mt-2.5 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
                       {service.shortDescription}

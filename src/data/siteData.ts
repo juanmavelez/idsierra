@@ -22,11 +22,6 @@ export const BUSINESS_INFO = {
   emailHref: 'mailto:juanpvelez@idsierra.com',
   salesEmail: 'ventas@idsierra.net',
   salesEmailHref: 'mailto:ventas@idsierra.net',
-  hours: [
-    { days: 'Lunes a viernes', time: '09:00 – 20:00' },
-    { days: 'Sábados y domingos', time: 'Urgencias y empresas' },
-    { days: 'Soporte remoto', time: 'Splashtop bajo solicitud' },
-  ],
   coordinates: {
     lat: 40.5782,
     lng: -4.0033,
@@ -51,11 +46,15 @@ export const BUSINESS_INFO = {
 export const HERO_IMAGE = {
   src: '/src/assets/images/hero_it_workshop_1797719890226.jpg',
   alt: 'Taller y banco de soporte técnico de ID Sierra con técnicos diagnosticando portátiles y equipos informáticos',
+  width: 1280,
+  height: 714,
 };
 
 export const ABOUT_IMAGE = {
   src: '/src/assets/images/about_technician_team_1797719889449.jpg',
   alt: 'Especialista informático explicando el funcionamiento y puesta a punto de un portátil recién reparado a una clienta',
+  width: 1000,
+  height: 750,
 };
 
 export const PROOF_METRICS = [
@@ -67,41 +66,38 @@ export const PROOF_METRICS = [
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'igualas-mantenimiento',
+    id: 'reparacion-mantenimiento',
     number: '01.',
-    title: 'Igualas y mantenimiento informático para empresas',
-    category: 'Empresas',
-    audience: 'Empresa',
+    title: 'Reparación y mantenimiento de ordenadores y portátiles',
+    category: 'Reparación',
+    audience: 'Ambos',
     shortDescription:
-      'Contratos de soporte prioritario y revisiones preventivas para oficinas y negocios de la Sierra de Madrid, con atención in situ, remota y disponibilidad 7 días.',
+      'Diagnóstico y reparación de hardware y software en sobremesa y portátiles: discos SSD, memoria RAM, fuentes, pantallas, baterías y limpieza interna.',
     fullDescription:
-      'Pensado para pymes, despachos y comercios que no pueden permitirse horas de inactividad. Nos encargamos de la salud de los puestos, servidores, copias de seguridad y comunicaciones mediante una cuota clara y contacto directo con un técnico que conoce tu instalación.',
-    priceLabel: 'A medida',
-    priceNote: 'Según número de equipos y nivel de cobertura',
-    turnaround: 'Atención prioritaria 7 días',
-    warranty: 'Acuerdo de mantenimiento sin sorpresas',
-    featured: true,
-    image: '/src/assets/images/service_server_maintenance_1797719888655.jpg',
-    imageAlt: 'Armario rack de red y switches profesionales con cableado Ethernet estructurado para empresa',
+      'Revisamos equipos lentos, que no arrancan, se apagan por temperatura o muestran fallos de disco. Antes de sustituir ninguna pieza te indicamos con transparencia si compensa reparar, ampliar o renovar el ordenador.',
+    priceLabel: 'Presupuesto previo',
+    priceNote: 'Diagnóstico claro antes de reparar',
+    turnaround: '24 – 72 h según pieza en stock',
+    warranty: 'Garantía en mano de obra y componentes',
     includes: [
-      'Asistencia técnica remota e in situ en tus instalaciones sin coste de desplazamiento',
-      'Mantenimiento preventivo de ordenadores, portátiles, servidores y TPV',
-      'Supervisión de copias de seguridad, antivirus y actualizaciones críticas',
-      'Soporte prioritario los 7 días de la semana para incidencias de negocio',
-      'Asesoramiento continuo en renovación de equipos y software',
+      'Diagnóstico de placa base, fuente de alimentación, memoria y disco',
+      'Ampliación a SSD y memoria RAM conservando tus archivos y programas',
+      'Limpieza térmica interna y sustitución de pasta disipadora',
+      'Reinstalación limpia de sistema operativo y puesta a punto',
+      'Eliminación de virus, malware y ventanas emergentes',
     ],
-    idealFor: 'Empresas, gestorías, clínicas, comercios y autónomos de Galapagar y alrededores.',
+    idealFor: 'Equipos lentos, portátiles que se calientan o PC que no encienden.',
     faq: {
-      question: '¿Cómo se contrata una iguala de mantenimiento?',
+      question: '¿Perderé mis documentos y fotos al ampliar o reparar el equipo?',
       answer:
-        'Realizamos una primera revisión gratuita de tus equipos y red actual para proponerte una cuota mensual ajustada a tu tamaño real y necesidades.',
+        'No. Realizamos respaldo o clonación de tus datos antes de intervenir el almacenamiento para que conserves tus carpetas, correos y programas.',
     },
   },
   {
     id: 'soporte-in-situ-remoto',
     number: '02.',
     title: 'Soporte técnico a domicilio y asistencia remota',
-    category: 'Empresas',
+    category: 'Reparación',
     audience: 'Ambos',
     shortDescription:
       'Resolución directa en tu casa u oficina sin coste de desplazamiento local, o mediante conexión remota segura para averías de software y configuración.',
@@ -126,31 +122,33 @@ export const SERVICES: ServiceItem[] = [
     },
   },
   {
-    id: 'reparacion-mantenimiento',
+    id: 'igualas-mantenimiento',
     number: '03.',
-    title: 'Reparación y mantenimiento de ordenadores y portátiles',
-    category: 'Reparación',
-    audience: 'Ambos',
+    title: 'Igualas y mantenimiento informático para empresas',
+    category: 'Empresas',
+    audience: 'Empresa',
     shortDescription:
-      'Diagnóstico y reparación de hardware y software en sobremesa y portátiles: discos SSD, memoria RAM, fuentes, pantallas, baterías y limpieza interna.',
+      'Contratos de soporte prioritario y revisiones preventivas para oficinas y negocios de la Sierra de Madrid, con atención in situ, remota y disponibilidad 7 días.',
     fullDescription:
-      'Revisamos equipos lentos, que no arrancan, se apagan por temperatura o muestran fallos de disco. Antes de sustituir ninguna pieza te indicamos con transparencia si compensa reparar, ampliar o renovar el ordenador.',
-    priceLabel: 'Consultar tarifa',
-    priceNote: 'Presupuesto previo antes de reparar',
-    turnaround: '24 – 72 h según pieza en stock',
-    warranty: 'Garantía en mano de obra y componentes',
+      'Pensado para pymes, despachos y comercios que no pueden permitirse horas de inactividad. Nos encargamos de la salud de los puestos, servidores, copias de seguridad y comunicaciones mediante una cuota clara y contacto directo con un técnico que conoce tu instalación.',
+    priceLabel: 'A medida',
+    priceNote: 'Según número de equipos y nivel de cobertura',
+    turnaround: 'Atención prioritaria 7 días',
+    warranty: 'Acuerdo de mantenimiento sin sorpresas',
+    image: '/src/assets/images/service_server_maintenance_1797719888655.jpg',
+    imageAlt: 'Armario rack de red y switches profesionales con cableado Ethernet estructurado para empresa',
     includes: [
-      'Diagnóstico de placa base, fuente de alimentación, memoria y disco',
-      'Ampliación a SSD y memoria RAM conservando tus archivos y programas',
-      'Limpieza térmica interna y sustitución de pasta disipadora',
-      'Reinstalación limpia de sistema operativo y puesta a punto',
-      'Eliminación de virus, malware y ventanas emergentes',
+      'Asistencia técnica remota e in situ en tus instalaciones sin coste de desplazamiento',
+      'Mantenimiento preventivo de ordenadores, portátiles, servidores y TPV',
+      'Supervisión de copias de seguridad, antivirus y actualizaciones críticas',
+      'Soporte prioritario los 7 días de la semana para incidencias de negocio',
+      'Asesoramiento continuo en renovación de equipos y software',
     ],
-    idealFor: 'Equipos lentos, portátiles que se calientan o PC que no encienden.',
+    idealFor: 'Empresas, gestorías, clínicas, comercios y autónomos de Galapagar y alrededores.',
     faq: {
-      question: '¿Perderé mis documentos y fotos al ampliar o reparar el equipo?',
+      question: '¿Cómo se contrata una iguala de mantenimiento?',
       answer:
-        'No. Realizamos respaldo o clonación de tus datos antes de intervenir el almacenamiento para que conserves tus carpetas, correos y programas.',
+        'Realizamos una primera revisión gratuita de tus equipos y red actual para proponerte una cuota mensual ajustada a tu tamaño real y necesidades.',
     },
   },
   {
@@ -191,8 +189,8 @@ export const SERVICES: ServiceItem[] = [
       'Configuración avanzada de routers, optimización de enlaces de fibra, acceso VPN seguro para teletrabajo y estabilidad en videollamadas.',
     fullDescription:
       'Auditamos tu conexión de Internet desde el punto de entrada hasta cada puesto de trabajo para eliminar cuellos de botella, configurar redirección de puertos o VPN de empresa y garantizar comunicaciones fiables.',
-    priceLabel: 'Consultar tarifa',
-    priceNote: 'Intervención in situ o remota',
+    priceLabel: 'Presupuesto previo',
+    priceNote: 'Sin compromiso · remoto o in situ',
     turnaround: '24 h laborables',
     warranty: 'Configuración probada con el cliente',
     includes: [

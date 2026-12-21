@@ -34,6 +34,17 @@
     text-wrap: balance;
   }
 
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background-color: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(2px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,

@@ -25,9 +25,9 @@ Ejemplos de municipios y zonas atendidas con frecuencia:
 - Madrid capital (Moncloa-Aravaca, Fuencarral-El Pardo, Chamberí, Chamartín y eje A-6 / M-607)
 
 ## Catálogo de servicios principales
-1. Igualas y mantenimiento informático para empresas (presencial, remoto y disponibilidad 7 días).
+1. Reparación y mantenimiento de ordenadores y portátiles (ampliación SSD/RAM, limpieza térmica, eliminación de malware, puesta a punto).
 2. Soporte técnico a domicilio y asistencia remota con Splashtop SOS (0 € de desplazamiento en Galapagar y entorno habitual).
-3. Reparación y mantenimiento de ordenadores y portátiles (ampliación SSD/RAM, limpieza térmica, eliminación de malware, puesta a punto).
+3. Igualas y mantenimiento informático para empresas (presencial, remoto y disponibilidad 7 días).
 4. Instalación de redes Wi-Fi y cableado estructurado Cat6 para oficinas, locales y chalets de varias plantas.
 5. Internet y comunicaciones (routers, VPN para teletrabajo, optimización de fibra y estabilidad en videollamadas).
 6. Servicios en la nube y copias de seguridad automatizadas (protección frente a ransomware y migración de correo).
@@ -43,6 +43,7 @@ Ejemplos de municipios y zonas atendidas con frecuencia:
 
 ## Páginas principales
 - Inicio: https://www.idsierra.com/
+- Sobre nosotros: https://www.idsierra.com/sobre-nosotros
 - Servicios para particulares: https://www.idsierra.com/particulares
 - Mantenimiento para empresas: https://www.idsierra.com/empresas
 - Blog de soporte técnico: https://www.idsierra.com/blog

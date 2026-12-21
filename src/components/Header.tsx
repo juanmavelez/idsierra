@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/siteData';
 import type { AppRoute } from '../types/site';
 
@@ -23,6 +23,11 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
       route: { page: 'home' },
       sectionId: 'zonas',
       active: currentRoute.page === 'zone',
+    },
+    {
+      label: 'Nosotros',
+      route: { page: 'about' },
+      active: currentRoute.page === 'about',
     },
     {
       label: 'Blog',
@@ -56,10 +61,10 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           {BUSINESS_INFO.name}
         </a>
 
-        {/* Zone 2: 4 clean single-line navigation links */}
+        {/* Zone 2: 5 clean single-line navigation links */}
         <nav
           aria-label="Navegación principal"
-          className="hidden md:flex items-center gap-7 text-[15px] font-medium text-slate-600"
+          className="hidden md:flex items-center gap-5 lg:gap-7 text-[15px] font-medium text-slate-600"
         >
           {navItems.map((item) => (
             <button
@@ -75,8 +80,15 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           ))}
         </nav>
 
-        {/* Zone 3: Single primary CTA action */}
+        {/* Zone 3: Direct Phone & Primary CTA */}
         <div className="flex items-center gap-3 shrink-0">
+          <a
+            href={BUSINESS_INFO.phoneHref}
+            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 hover:text-[#1D4ED8] tabular-nums whitespace-nowrap shrink-0 transition-colors"
+          >
+            <Phone className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+            <span>{BUSINESS_INFO.phoneDisplay}</span>
+          </a>
           <button
             type="button"
             onClick={() => handleLinkClick({ page: 'contacto' })}
@@ -112,13 +124,22 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               </button>
             ))}
           </nav>
-          <button
-            type="button"
-            onClick={() => handleLinkClick({ page: 'contacto' })}
-            className="mt-4 w-full py-2.5 px-4 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors cursor-pointer"
-          >
-            Pedir soporte
-          </button>
+          <div className="mt-4 flex flex-col gap-2.5">
+            <a
+              href={BUSINESS_INFO.phoneHref}
+              className="w-full py-2.5 px-4 inline-flex items-center justify-center gap-2 text-sm font-medium text-slate-900 bg-slate-50 border border-slate-300 rounded-lg tabular-nums"
+            >
+              <Phone className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+              <span>Llamar: {BUSINESS_INFO.phoneDisplay}</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => handleLinkClick({ page: 'contacto' })}
+              className="w-full py-2.5 px-4 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors cursor-pointer"
+            >
+              Pedir soporte
+            </button>
+          </div>
         </div>
       )}
     </header>

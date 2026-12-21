@@ -2,7 +2,7 @@ import type { BlogArticle, ServiceZone } from '../types/site';
 
 const SITE_ORIGIN = 'https://www.idsierra.com';
 const DEFAULT_TITLE =
-  'ID Sierra – Informática y Soporte Técnico en Galapagar y Madrid';
+  'ID Sierra – Reparación de Ordenadores y Soporte Técnico en Galapagar y Sierra de Madrid';
 const DEFAULT_DESCRIPTION =
   'ID Sierra: reparación de ordenadores, mantenimiento informático, redes Wi-Fi, recuperación de datos, equipos reacondicionados y soporte remoto con Splashtop SOS en Galapagar, la Sierra y toda la Comunidad de Madrid.';
 const DYNAMIC_LD_ID = 'dynamic-seo-ld';
@@ -26,7 +26,7 @@ function setCanonical(url: string) {
 }
 
 function setHeadMeta(title: string, description: string, canonicalPath: string) {
-  const fullUrl = `${SITE_ORIGIN}${canonicalPath === '/' ? '/es/' : canonicalPath}`;
+  const fullUrl = `${SITE_ORIGIN}${canonicalPath}`;
   document.title = title;
   setMetaContent('meta[name="description"]', description);
   setMetaContent('meta[property="og:title"]', title);
@@ -52,6 +52,40 @@ export function clearDynamicSeo() {
   setHeadMeta(DEFAULT_TITLE, DEFAULT_DESCRIPTION, '/');
 }
 
+export function updateSeoForAbout() {
+  const title = 'Sobre nosotros · Más de 20 años en Galapagar y Sierra de Madrid | ID Sierra';
+  const desc =
+    'Conoce a ID Sierra en Galapagar (Calle Ónice, 24): más de 20 años reparando ordenadores y dando soporte técnico cercano a particulares y empresas sin desplazamiento local.';
+  setHeadMeta(title, desc, '/sobre-nosotros');
+  injectJsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        name: 'Sobre ID Sierra',
+        description: desc,
+        url: `${SITE_ORIGIN}/sobre-nosotros`,
+        inLanguage: 'es-ES',
+        mainEntity: {
+          '@id': `${SITE_ORIGIN}/#organization`,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Sobre nosotros',
+            item: `${SITE_ORIGIN}/sobre-nosotros`,
+          },
+        ],
+      },
+    ],
+  });
+}
+
 export function updateSeoForAudience(audience: 'particulares' | 'empresas') {
   if (audience === 'particulares') {
     const title = 'Reparación de ordenadores para particulares en la Sierra y Madrid | ID Sierra';
@@ -75,7 +109,7 @@ export function updateSeoForAudience(audience: 'particulares' | 'empresas') {
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/es/` },
+            { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/` },
             { '@type': 'ListItem', position: 2, name: 'Particulares', item: `${SITE_ORIGIN}/particulares` },
           ],
         },
@@ -105,7 +139,7 @@ export function updateSeoForAudience(audience: 'particulares' | 'empresas') {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/es/` },
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/` },
           { '@type': 'ListItem', position: 2, name: 'Empresas', item: `${SITE_ORIGIN}/empresas` },
         ],
       },
@@ -123,7 +157,7 @@ export function updateSeoForBlogIndex() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/es/` },
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/` },
       { '@type': 'ListItem', position: 2, name: 'Blog técnico', item: `${SITE_ORIGIN}/blog` },
     ],
   });
@@ -139,7 +173,7 @@ export function updateSeoForContact() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/es/` },
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/` },
       { '@type': 'ListItem', position: 2, name: 'Contacto', item: `${SITE_ORIGIN}/contacto` },
     ],
   });
@@ -174,7 +208,7 @@ export function updateSeoForArticle(article: BlogArticle) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/es/` },
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/` },
           { '@type': 'ListItem', position: 2, name: 'Blog técnico', item: `${SITE_ORIGIN}/blog` },
           { '@type': 'ListItem', position: 3, name: article.title, item: `${SITE_ORIGIN}${path}` },
         ],
@@ -219,8 +253,8 @@ export function updateSeoForZone(zone: ServiceZone) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/es/` },
-          { '@type': 'ListItem', position: 2, name: 'Zonas', item: `${SITE_ORIGIN}/es/#zonas` },
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Zonas', item: `${SITE_ORIGIN}/#zonas` },
           { '@type': 'ListItem', position: 3, name: zone.name, item: `${SITE_ORIGIN}${path}` },
         ],
       },

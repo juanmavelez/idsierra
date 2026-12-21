@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, MapPin, MessageCircle } fro
 import { SERVICE_ZONES } from '../data/locationsData';
 import { BUSINESS_INFO, FAQ_ITEMS, SERVICES } from '../data/siteData';
 import type { AppRoute, ServiceItem } from '../types/site';
+import { SafeLineText } from './SafeLineText';
 
 interface AudiencePageViewProps {
   audience: 'particulares' | 'empresas';
@@ -164,7 +165,7 @@ export function AudiencePageView({
                     <span>{service.category}</span>
                   </div>
                   <h3 className="mt-3 text-xl font-semibold text-slate-900 leading-snug">
-                    {service.title}
+                    <SafeLineText text={service.title} />
                   </h3>
                   <p className="mt-2 text-[15px] text-slate-600 leading-relaxed">
                     {service.shortDescription}

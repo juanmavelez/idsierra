@@ -6,6 +6,9 @@ export function parseRoute(pathname: string): AppRoute {
   if (clean === '/' || clean === '/es') {
     return { page: 'home' };
   }
+  if (clean === '/sobre-nosotros' || clean === '/es/sobre-nosotros') {
+    return { page: 'about' };
+  }
   if (clean === '/particulares' || clean === '/es/particulares') {
     return { page: 'particulares' };
   }
@@ -36,6 +39,8 @@ export function buildPath(route: AppRoute): string {
   switch (route.page) {
     case 'home':
       return '/';
+    case 'about':
+      return '/sobre-nosotros';
     case 'particulares':
       return '/particulares';
     case 'empresas':

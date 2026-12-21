@@ -1,5 +1,11 @@
+import { ArrowRight } from 'lucide-react';
 import { ABOUT_IMAGE, BUSINESS_INFO } from '../data/siteData';
+import type { AppRoute } from '../types/site';
 import { ResilientImage } from './ResilientImage';
+
+interface AboutSectionProps {
+  onNavigate?: (route: AppRoute) => void;
+}
 
 const WORKFLOW_STEPS = [
   {
@@ -22,7 +28,7 @@ const WORKFLOW_STEPS = [
   },
 ];
 
-export function AboutSection() {
+export function AboutSection({ onNavigate }: AboutSectionProps) {
   return (
     <section
       id="nosotros"
@@ -62,6 +68,17 @@ export function AboutSection() {
                   </li>
                 ))}
               </ol>
+
+              {onNavigate && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ page: 'about' })}
+                  className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-medium text-[#1D4ED8] hover:text-[#1E40AF] transition-colors cursor-pointer"
+                >
+                  <span>Conocer más sobre ID Sierra</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
 
@@ -70,6 +87,9 @@ export function AboutSection() {
               src={ABOUT_IMAGE.src}
               alt={ABOUT_IMAGE.alt}
               fallbackLabel="Atención directa de ID Sierra a empresas y particulares"
+              loading="eager"
+              width={ABOUT_IMAGE.width}
+              height={ABOUT_IMAGE.height}
               className="w-full h-full object-cover object-center"
             />
           </div>

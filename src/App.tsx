@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import { ArrowDownRight, ArrowRight, Building2, Home, MessageCircle } from 'lucide-react';
+import { ArrowRight, Building2, Home, MessageCircle, Phone } from 'lucide-react';
+import { AboutPageView } from './components/AboutPageView';
 import { AboutSection } from './components/AboutSection';
 import { AudiencePageView } from './components/AudiencePageView';
 import { BlogArticlePageView } from './components/BlogArticlePageView';
 import { BlogSection } from './components/BlogSection';
-import { ContactSection } from './components/ContactSection';
+import { ContactSection, type ContactIntent } from './components/ContactSection';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { LegalModal, type LegalTopic } from './components/LegalModal';
 import { ResilientImage } from './components/ResilientImage';
 import { ServiceDetailModal } from './components/ServiceDetailModal';
 import { ServicesSection } from './components/ServicesSection';
@@ -19,6 +21,7 @@ import type { AppRoute, BlogArticle, ServiceItem, ServiceZone } from './types/si
 import { buildPath, parseRoute } from './utils/router';
 import {
   clearDynamicSeo,
+  updateSeoForAbout,
   updateSeoForArticle,
   updateSeoForAudience,
   updateSeoForBlogIndex,
@@ -31,11 +34,8 @@ export default function App() {
     typeof window !== 'undefined' ? parseRoute(window.location.pathname) : { page: 'home' }
   );
   const [selectedServiceDetail, setSelectedServiceDetail] = useState<ServiceItem | null>(null);
-  const [preselectedService, setPreselectedService] = useState('');
-  const [prefilledMessage, setPrefilledMessage] = useState('');
-  const [preselectedClientType, setPreselectedClientType] = useState<'Particular' | 'Empresa'>(
-    'Particular'
-  );
+  const [legalTopic, setLegalTopic] = useState<LegalTopic>(null);
+  const [contactIntent, setContactIntent] = useState<ContactIntent | null>(null);
 
   // Keep state synced with browser Back/Forward buttons
   useEffect(() => {
@@ -50,6 +50,8 @@ export default function App() {
   useEffect(() => {
     if (route.page === 'home') {
       clearDynamicSeo();
+    } else if (route.page === 'about') {
+      updateSeoForAbout();
     } else if (route.page === 'particulares' || route.page === 'empresas') {
       updateSeoForAudience(route.page);
     } else if (route.page === 'blog') {
@@ -87,11 +89,10 @@ export default function App() {
     service: ServiceItem,
     clientType: 'Particular' | 'Empresa' = 'Particular'
   ) => {
-    setPreselectedClientType(clientType);
-    setPreselectedService(service.title);
-    setPrefilledMessage(
-      `Hola, me gustaría solicitar información y presupuesto para: ${service.title}.`
-    );
+    setContactIntent({
+      label: service.title,
+      message: `Hola ID Sierra, soy ${clientType.toLowerCase()} y necesito información o reparación para: ${service.title}.`,
+    });
     navigate({ page: 'contacto' });
   };
 
@@ -99,15 +100,10 @@ export default function App() {
     zone: ServiceZone,
     clientType: 'Particular' | 'Empresa'
   ) => {
-    setPreselectedClientType(clientType);
-    setPreselectedService(
-      clientType === 'Empresa'
-        ? 'Igualas y mantenimiento informático para empresas'
-        : 'Soporte técnico a domicilio y asistencia remota'
-    );
-    setPrefilledMessage(
-      `Hola, necesito soporte informático para ${clientType.toLowerCase()} en ${zone.name}. El problema o necesidad es: `
-    );
+    setContactIntent({
+      label: `${zone.name} (${clientType})`,
+      message: `Hola ID Sierra, necesito soporte informático para ${clientType.toLowerCase()} en ${zone.name}. El problema o necesidad es: `,
+    });
     navigate({ page: 'contacto' });
   };
 
@@ -115,12 +111,10 @@ export default function App() {
     service: ServiceItem | undefined,
     articleTitle: string
   ) => {
-    if (service) {
-      setPreselectedService(service.title);
-    }
-    setPrefilledMessage(
-      `Hola, he leído vuestra guía "${articleTitle}" y necesito ayuda técnica con mi equipo.`
-    );
+    setContactIntent({
+      label: service ? service.title : articleTitle,
+      message: `Hola ID Sierra, he leído vuestra guía "${articleTitle}" y necesito ayuda técnica con mi equipo.`,
+    });
     navigate({ page: 'contacto' });
   };
 
@@ -151,27 +145,27 @@ export default function App() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
                   <div className="lg:col-span-6 flex flex-col justify-center">
                     <p className="text-sm font-medium text-slate-600">
-                      {BUSINESS_INFO.district} · Sierra Norte y Madrid
+                      Galapagar · Sierra de Madrid y eje A-6 / M-607
                     </p>
                     <h1
                       id="hero-heading"
                       className="mt-3 text-[clamp(2.25rem,4vw,3.4rem)] font-bold tracking-tight text-slate-900 leading-[1.08]"
                     >
-                      Informática y soporte técnico en la Sierra y Madrid
+                      Reparación de ordenadores y soporte técnico en la Sierra y Madrid
                     </h1>
                     <p className="mt-5 text-base md:text-lg text-slate-600 leading-relaxed max-w-[54ch]">
-                      Reparación de ordenadores, redes Wi-Fi, cableado estructurado, nube y
-                      mantenimiento para empresas en Galapagar, El Escorial, Villalba,
-                      Torrelodones, Sierra Norte y eje Norte / A-6 de Madrid.
+                      Arreglamos tu portátil o PC de sobremesa, ampliamos a SSD, eliminamos virus,
+                      mejoramos tu Wi-Fi y damos mantenimiento a empresas en Galapagar, El Escorial,
+                      Villalba, Torrelodones, Sierra Norte y eje Norte / A-6.
                     </p>
 
-                    <div className="mt-8 flex flex-wrap items-center gap-4">
+                    <div className="mt-8 flex flex-wrap items-center gap-3.5">
                       <button
                         type="button"
                         onClick={() => navigate({ page: 'contacto' })}
                         className="px-5 py-3 text-[15px] font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
-                        Solicitar soporte
+                        Reparar mi equipo
                       </button>
                       <a
                         href={BUSINESS_INFO.whatsappHref}
@@ -182,14 +176,13 @@ export default function App() {
                         <MessageCircle className="w-4 h-4" aria-hidden="true" />
                         <span>WhatsApp</span>
                       </a>
-                      <button
-                        type="button"
-                        onClick={() => navigate({ page: 'home' }, 'zonas')}
-                        className="inline-flex items-center gap-1.5 text-[15px] font-medium text-slate-800 hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      <a
+                        href={BUSINESS_INFO.phoneHref}
+                        className="inline-flex items-center gap-2 px-4 py-3 text-[15px] font-medium text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition-colors tabular-nums whitespace-nowrap shrink-0"
                       >
-                        <span>Ver las 10 zonas</span>
-                        <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
-                      </button>
+                        <Phone className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+                        <span>{BUSINESS_INFO.phoneDisplay}</span>
+                      </a>
                     </div>
                   </div>
 
@@ -197,8 +190,11 @@ export default function App() {
                     <ResilientImage
                       src={HERO_IMAGE.src}
                       alt={HERO_IMAGE.alt}
-                      fallbackLabel="ID Sierra – Soporte informático en la Sierra y Madrid"
+                      fallbackLabel="ID Sierra – Reparación y soporte informático en la Sierra y Madrid"
                       loading="eager"
+                      fetchPriority="high"
+                      width={HERO_IMAGE.width}
+                      height={HERO_IMAGE.height}
                       className="w-full h-full object-cover object-center"
                     />
                   </div>
@@ -277,18 +273,21 @@ export default function App() {
               onSelectZone={(zone) => navigate({ page: 'zone', slug: zone.slug })}
             />
 
-            <AboutSection />
+            <AboutSection onNavigate={(r) => navigate(r)} />
 
             <BlogSection onOpenArticle={handleOpenArticle} />
 
             <FaqSection />
 
             <ContactSection
-              preselectedService={preselectedService}
-              prefilledMessage={prefilledMessage}
-              preselectedClientType={preselectedClientType}
+              contactIntent={contactIntent}
+              onClearIntent={() => setContactIntent(null)}
             />
           </>
+        )}
+
+        {route.page === 'about' && (
+          <AboutPageView onNavigate={(r) => navigate(r)} />
         )}
 
         {route.page === 'particulares' && (
@@ -360,15 +359,14 @@ export default function App() {
               </nav>
             </div>
             <ContactSection
-              preselectedService={preselectedService}
-              prefilledMessage={prefilledMessage}
-              preselectedClientType={preselectedClientType}
+              contactIntent={contactIntent}
+              onClearIntent={() => setContactIntent(null)}
             />
           </div>
         )}
       </main>
 
-      <Footer onNavigate={navigate} />
+      <Footer onNavigate={navigate} onOpenLegal={setLegalTopic} />
 
       <ServiceDetailModal
         service={selectedServiceDetail}
@@ -379,6 +377,12 @@ export default function App() {
             service.audience === 'Empresa' ? 'Empresa' : 'Particular'
           )
         }
+      />
+
+      <LegalModal
+        topic={legalTopic}
+        onChangeTopic={setLegalTopic}
+        onClose={() => setLegalTopic(null)}
       />
     </div>
   );

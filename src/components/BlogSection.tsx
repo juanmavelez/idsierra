@@ -3,6 +3,7 @@ import { ArrowRight, Search, X } from 'lucide-react';
 import { BLOG_ARTICLES } from '../data/siteData';
 import type { BlogArticle, BlogTopic } from '../types/site';
 import { ResilientImage } from './ResilientImage';
+import { SafeLineText } from './SafeLineText';
 
 interface BlogSectionProps {
   onOpenArticle: (article: BlogArticle) => void;
@@ -62,7 +63,7 @@ export function BlogSection({ onOpenArticle }: BlogSectionProps) {
             </p>
           </div>
 
-          <div className="relative w-full lg:w-80 shrink-0">
+          <search className="relative w-full lg:w-80 shrink-0">
             <Search
               className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
@@ -85,7 +86,7 @@ export function BlogSection({ onOpenArticle }: BlogSectionProps) {
                 <X className="w-4 h-4" />
               </button>
             )}
-          </div>
+          </search>
         </div>
 
         {/* Interactive Topic Filter Tabs */}
@@ -279,7 +280,7 @@ export function BlogSection({ onOpenArticle }: BlogSectionProps) {
                             onClick={() => onOpenArticle(article)}
                             className="text-left hover:text-[#1D4ED8] transition-colors cursor-pointer"
                           >
-                            {article.title}
+                            <SafeLineText text={article.title} />
                           </button>
                         </h3>
                         <p className="mt-2.5 text-[15px] text-slate-600 leading-relaxed">

@@ -1,11 +1,13 @@
 import { BUSINESS_INFO, SERVICES } from '../data/siteData';
 import type { AppRoute } from '../types/site';
+import type { LegalTopic } from './LegalModal';
 
 interface FooterProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void;
+  onOpenLegal: (topic: Exclude<LegalTopic, null>) => void;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
   return (
     <footer className="bg-slate-900 text-slate-300 border-t border-slate-800">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -22,6 +24,18 @@ export function Footer({ onNavigate }: FooterProps) {
         <div>
           <h3 className="text-sm font-semibold text-white mb-3">Navegación</h3>
           <ul className="space-y-2 text-sm text-slate-400">
+            <li>
+              <a
+                href="/sobre-nosotros"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate({ page: 'about' });
+                }}
+                className="hover:text-white transition-colors"
+              >
+                Sobre nosotros
+              </a>
+            </li>
             <li>
               <a
                 href="/particulares"
@@ -159,7 +173,24 @@ export function Footer({ onNavigate }: FooterProps) {
             © {new Date().getFullYear()} {BUSINESS_INFO.legalName} · Galapagar, Madrid. Todos
             los derechos reservados.
           </p>
-          <p>Desplazamiento gratuito local · Soporte 7 días</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => onOpenLegal('aviso')}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Aviso legal
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('privacidad')}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Política de privacidad
+            </button>
+            <span className="hidden md:inline text-slate-500">·</span>
+            <span>Desplazamiento gratuito local · Soporte 7 días</span>
+          </div>
         </div>
       </div>
     </footer>

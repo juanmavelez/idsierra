@@ -1,6 +1,5 @@
 {
-  "name": "ID Sierra – Informática y Soporte Técnico en Galapagar y Madrid",
+  "name": "ID Sierra – Reparación de Ordenadores y Soporte Técnico en Galapagar y Sierra de Madrid",
   "description": "Reparación de ordenadores, mantenimiento informático para empresas, redes Wi-Fi, recuperación de datos, equipos reacondicionados y soporte remoto con Splashtop SOS en Galapagar, la Sierra de Madrid y toda la Comunidad de Madrid.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "requestFramePermissions": []
 }

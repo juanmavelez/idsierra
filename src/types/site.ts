@@ -76,18 +76,6 @@ export interface FaqItem {
   audience?: AudienceType;
 }
 
-export interface InquiryRecord {
-  reference: string;
-  createdAt: string;
-  name: string;
-  email: string;
-  phone: string;
-  clientType: 'Particular' | 'Empresa';
-  serviceName: string;
-  urgency: string;
-  message: string;
-}
-
 export type ZoneRegion =
   | 'Sierra Noroeste · A-6'
   | 'Sierra Norte · M-607 / A-1'
@@ -121,6 +109,7 @@ export interface ServiceZone {
 
 export type AppRoute =
   | { page: 'home' }
+  | { page: 'about' }
   | { page: 'particulares' }
   | { page: 'empresas' }
   | { page: 'zone'; slug: string }
