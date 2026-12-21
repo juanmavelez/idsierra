@@ -33,7 +33,7 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
     <section
       id="nosotros"
       aria-labelledby="nosotros-heading"
-      className="py-20 md:py-24 bg-[#F8FAFC]"
+      className="py-20 md:py-24 bg-[#F4F7FC]"
     >
       <div className="max-w-[1200px] mx-auto px-5 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
@@ -51,10 +51,10 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                 centralitas ni desplazamientos facturados aparte.
               </p>
 
-              <ol className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+              <ol className="mt-8 bg-white border border-[#DDE5F4] rounded-xl px-5 divide-y divide-[#E8EEF9]">
                 {WORKFLOW_STEPS.map((step) => (
                   <li key={step.number} className="py-5 flex gap-4">
-                    <span className="font-mono text-sm font-medium text-[#1D4ED8] tabular-nums shrink-0 pt-0.5">
+                    <span className="font-mono text-sm font-semibold text-[#4338CA] tabular-nums shrink-0 pt-0.5">
                       {step.number}
                     </span>
                     <div>
@@ -73,7 +73,7 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'about' })}
-                  className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-medium text-[#1D4ED8] hover:text-[#1E40AF] transition-colors cursor-pointer"
+                  className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#4338CA] hover:text-[#3730A3] transition-colors cursor-pointer"
                 >
                   <span>Conocer más sobre ID Sierra</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -82,7 +82,7 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-6 min-h-[320px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+          <div className="lg:col-span-6 min-h-[320px] rounded-xl overflow-hidden border border-[#DDE5F4] bg-white shadow-sm">
             <ResilientImage
               src={ABOUT_IMAGE.src}
               alt={ABOUT_IMAGE.alt}

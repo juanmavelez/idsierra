@@ -30,8 +30,8 @@ export function LegalModal({ topic, onChangeTopic, onClose }: LegalModalProps) {
             onClick={() => onChangeTopic('aviso')}
             className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors cursor-pointer ${
               !isPrivacy
-                ? 'bg-slate-900 text-white'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-[#4338CA] text-white'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-[#EEF2FF]'
             }`}
           >
             Aviso legal
@@ -43,8 +43,8 @@ export function LegalModal({ topic, onChangeTopic, onClose }: LegalModalProps) {
             onClick={() => onChangeTopic('privacidad')}
             className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors cursor-pointer ${
               isPrivacy
-                ? 'bg-slate-900 text-white'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-[#4338CA] text-white'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-[#EEF2FF]'
             }`}
           >
             Política de privacidad
@@ -55,7 +55,7 @@ export function LegalModal({ topic, onChangeTopic, onClose }: LegalModalProps) {
         <button
           type="button"
           onClick={onClose}
-          className="px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors cursor-pointer"
+          className="px-5 py-2 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors cursor-pointer"
         >
           Entendido
         </button>
@@ -75,7 +75,7 @@ export function LegalModal({ topic, onChangeTopic, onClose }: LegalModalProps) {
             técnica, preparar presupuestos de reparación o mantenimiento y prestar el soporte
             solicitado.
           </p>
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5 text-sm text-slate-700">
+          <div className="p-4 bg-[#EEF2FF] border border-[#C7D2FE] rounded-lg space-y-1.5 text-sm text-slate-700">
             <div>
               <strong>Responsable:</strong> {BUSINESS_INFO.legalName} (NIF/CIF disponible bajo
               solicitud o factura)
@@ -97,7 +97,7 @@ export function LegalModal({ topic, onChangeTopic, onClose }: LegalModalProps) {
           <p>
             <strong>Tus derechos:</strong> puedes ejercer los derechos de acceso, rectificación,
             supresión, oposición, limitación y portabilidad escribiendo a{' '}
-            <a href={BUSINESS_INFO.emailHref} className="text-[#1D4ED8] hover:underline">
+            <a href={BUSINESS_INFO.emailHref} className="text-[#4338CA] hover:underline">
               {BUSINESS_INFO.email}
             </a>
             .
@@ -116,7 +116,7 @@ export function LegalModal({ topic, onChangeTopic, onClose }: LegalModalProps) {
             presente sitio web es titularidad de <strong>{BUSINESS_INFO.legalName}</strong>, con
             domicilio profesional en {BUSINESS_INFO.address}, {BUSINESS_INFO.cityLine}.
           </p>
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5 text-sm text-slate-700">
+          <div className="p-4 bg-[#EEF2FF] border border-[#C7D2FE] rounded-lg space-y-1.5 text-sm text-slate-700">
             <div>
               <strong>Denominación comercial:</strong> {BUSINESS_INFO.name} / {BUSINESS_INFO.legalName}
             </div>

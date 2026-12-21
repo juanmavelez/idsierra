@@ -26,7 +26,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
     <section
       id="contacto"
       aria-labelledby="contacto-heading"
-      className="py-20 md:py-24 bg-white border-t border-slate-200"
+      className="py-20 md:py-24 bg-white border-t border-[#DDE5F4]"
     >
       <div className="max-w-[1200px] mx-auto px-5 md:px-8">
         <div className="max-w-2xl mb-12">
@@ -43,11 +43,11 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Left Column: Primary Contact Channels */}
-          <div className="lg:col-span-6 p-6 md:p-8 bg-slate-50 border border-slate-200 rounded-xl flex flex-col justify-between gap-7">
+          {/* Left Column: Direct Contact Block */}
+          <div className="lg:col-span-6 p-6 md:p-8 bg-[#F4F7FC] border border-[#DDE5F4] rounded-xl flex flex-col justify-between gap-7">
             <div className="space-y-6">
               {contactIntent && (
-                <div className="p-4 bg-white border border-blue-200 rounded-lg flex items-start justify-between gap-3">
+                <div className="p-4 bg-white border border-[#C7D2FE] rounded-lg flex items-start justify-between gap-3">
                   <div className="space-y-1 text-sm">
                     <div className="font-semibold text-slate-900">
                       Consulta seleccionada: {contactIntent.label}
@@ -78,7 +78,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={BUSINESS_INFO.phoneHref}
-                    className="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors tabular-nums whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-semibold text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors tabular-nums whitespace-nowrap shrink-0"
                   >
                     <Phone className="w-4 h-4" aria-hidden="true" />
                     <span>Llamar: +34 {BUSINESS_INFO.phoneDisplay}</span>
@@ -87,26 +87,26 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-semibold text-white bg-[#047857] hover:bg-[#065F46] rounded-lg transition-colors whitespace-nowrap shrink-0"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>Escribir por WhatsApp</span>
                   </a>
                 </div>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-slate-700 leading-relaxed">
                   Puedes enviarnos una foto de la pantalla o error por WhatsApp y te orientamos al
                   momento.
                 </p>
               </div>
 
-              <div className="pt-5 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="pt-5 border-t border-[#DDE5F4] grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-slate-500 mt-0.5 shrink-0" aria-hidden="true" />
+                  <MapPin className="w-5 h-5 text-[#4338CA] mt-0.5 shrink-0" aria-hidden="true" />
                   <div>
                     <div className="text-[15px] font-semibold text-slate-900">
                       Taller y base operativa
                     </div>
-                    <address className="not-italic mt-1 text-sm text-slate-600 leading-relaxed">
+                    <address className="not-italic mt-1 text-sm text-slate-700 leading-relaxed">
                       {BUSINESS_INFO.address}
                       <br />
                       {BUSINESS_INFO.cityLine}
@@ -115,16 +115,16 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-slate-500 mt-0.5 shrink-0" aria-hidden="true" />
+                  <Phone className="w-5 h-5 text-[#4338CA] mt-0.5 shrink-0" aria-hidden="true" />
                   <div>
                     <div className="text-[15px] font-semibold text-slate-900">Otros teléfonos</div>
-                    <div className="mt-1 space-y-1 text-sm text-slate-600">
+                    <div className="mt-1 space-y-1 text-sm text-slate-700">
                       {BUSINESS_INFO.secondaryPhones.map((item) => (
                         <div key={item.display}>
                           {item.label}:{' '}
                           <a
                             href={item.href}
-                            className="font-medium text-slate-800 hover:text-[#1D4ED8] tabular-nums whitespace-nowrap transition-colors"
+                            className="font-semibold text-slate-900 hover:text-[#4338CA] tabular-nums whitespace-nowrap transition-colors"
                           >
                             {item.display}
                           </a>
@@ -135,19 +135,19 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 </div>
               </div>
 
-              <div className="pt-5 border-t border-slate-200 flex items-start gap-3">
-                <Mail className="w-5 h-5 text-slate-500 mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="pt-5 border-t border-[#DDE5F4] flex items-start gap-3">
+                <Mail className="w-5 h-5 text-[#4338CA] mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
                   <div className="text-[15px] font-semibold text-slate-900">Correo electrónico</div>
                   <a
                     href={mailtoUrl}
-                    className="mt-1 inline-block text-[15px] font-medium text-[#1D4ED8] hover:text-[#1E40AF] hover:underline transition-colors"
+                    className="mt-1 inline-block text-[15px] font-semibold text-[#4338CA] hover:text-[#3730A3] hover:underline transition-colors"
                   >
                     {BUSINESS_INFO.email}
                   </a>
-                  <div className="text-sm text-slate-500 mt-0.5">
+                  <div className="text-sm text-slate-600 mt-0.5">
                     Ventas:{' '}
-                    <a href={BUSINESS_INFO.salesEmailHref} className="hover:text-slate-800">
+                    <a href={BUSINESS_INFO.salesEmailHref} className="hover:text-slate-900">
                       {BUSINESS_INFO.salesEmail}
                     </a>
                   </div>
@@ -155,25 +155,25 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
               </div>
             </div>
 
-            <p className="pt-4 border-t border-slate-200 text-sm text-slate-600 leading-relaxed">
+            <p className="pt-4 border-t border-[#DDE5F4] text-sm text-slate-700 leading-relaxed">
               {BUSINESS_INFO.accessNote}
             </p>
           </div>
 
-          {/* Right Column: Remote Support Card + Schematic Coverage Map */}
+          {/* Right Column: Matching Remote Support Card + Schematic Coverage Map */}
           <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-            <div className="p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-4">
+            <div className="p-6 bg-[#F4F7FC] border border-[#DDE5F4] rounded-xl space-y-4">
               <div className="flex items-center gap-2.5 text-[15px] font-semibold text-slate-900">
-                <Laptop className="w-5 h-5 text-[#1D4ED8] shrink-0" aria-hidden="true" />
+                <Laptop className="w-5 h-5 text-[#4338CA] shrink-0" aria-hidden="true" />
                 <span>Soporte remoto con {BUSINESS_INFO.remoteToolName}</span>
               </div>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-slate-700 leading-relaxed">
                 Resolvemos incidencias de software, correo, virus o impresoras en remoto mediante
                 una sesión temporal y segura con Splashtop SOS.
               </p>
-              <ol className="space-y-1.5 text-sm text-slate-700">
+              <ol className="space-y-1.5 text-sm text-slate-800">
                 <li className="flex gap-2">
-                  <span className="font-mono font-semibold text-[#1D4ED8]">1.</span>
+                  <span className="font-mono font-semibold text-[#4338CA]">1.</span>
                   <span>
                     Llámanos o escríbenos por WhatsApp al{' '}
                     <strong className="font-semibold tabular-nums whitespace-nowrap">
@@ -183,7 +183,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   </span>
                 </li>
                 <li className="flex gap-2">
-                  <span className="font-mono font-semibold text-[#1D4ED8]">2.</span>
+                  <span className="font-mono font-semibold text-[#4338CA]">2.</span>
                   <span>
                     Abre <strong>Splashtop SOS</strong> y pásanos el código de sesión de 9 dígitos.
                   </span>
@@ -194,7 +194,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   href={BUSINESS_INFO.remoteToolUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors whitespace-nowrap"
                 >
                   <span>Abrir Splashtop SOS</span>
                   <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -203,31 +203,31 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium text-slate-900 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium text-slate-900 bg-white border border-[#DDE5F4] hover:bg-[#EEF2FF] rounded-lg transition-colors whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#15803D]" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4 text-[#047857]" aria-hidden="true" />
                   <span>Pedir sesión por WhatsApp</span>
                 </a>
               </div>
             </div>
 
-            <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 flex-1 flex flex-col justify-between">
+            <div className="border border-[#DDE5F4] rounded-xl overflow-hidden bg-[#F4F7FC] flex-1 flex flex-col justify-between">
               <svg
                 viewBox="0 0 420 220"
                 className="w-full h-auto block"
                 role="img"
                 aria-label="Mapa esquemático de la zona de cobertura de ID Sierra en la Sierra Norte y Sierra Noroeste de Madrid"
               >
-                <rect width="420" height="220" fill="#F1F5F9" />
+                <rect width="420" height="220" fill="#EEF2FF" />
                 <path
                   d="M0 58 Q95 16 210 36 T420 20 L420 0 L0 0 Z"
-                  fill="#E2E8F0"
-                  opacity="0.72"
+                  fill="#DCE5FF"
+                  opacity="0.82"
                 />
                 <path
                   d="M28 54 C96 104 166 156 232 214"
                   fill="none"
-                  stroke="#CBD5E1"
+                  stroke="#C7D2FE"
                   strokeWidth="5"
                 />
                 <path
@@ -236,7 +236,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   stroke="#FFFFFF"
                   strokeWidth="1.8"
                 />
-                <path d="M242 214 L250 116 L246 48" fill="none" stroke="#CBD5E1" strokeWidth="4" />
+                <path d="M242 214 L250 116 L246 48" fill="none" stroke="#C7D2FE" strokeWidth="4" />
                 <path
                   d="M242 214 L250 116 L246 48"
                   fill="none"
@@ -246,7 +246,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 <path
                   d="M322 214 C330 144 338 88 344 16"
                   fill="none"
-                  stroke="#CBD5E1"
+                  stroke="#C7D2FE"
                   strokeWidth="5"
                 />
                 <path
@@ -257,53 +257,53 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 />
                 <path d="M110 92 L250 86 L334 74" fill="none" stroke="#FFFFFF" strokeWidth="2.5" />
                 <g
-                  fill="#475569"
+                  fill="#312E81"
                   fontSize="7.5"
                   fontWeight="600"
                   fontFamily="DM Sans, sans-serif"
                   textAnchor="middle"
                 >
-                  <rect x="148" y="156" width="22" height="12" rx="3" fill="#E2E8F0" />
+                  <rect x="148" y="156" width="22" height="12" rx="3" fill="#E0E7FF" />
                   <text x="159" y="165">A-6</text>
-                  <rect x="234" y="138" width="28" height="12" rx="3" fill="#E2E8F0" />
+                  <rect x="234" y="138" width="28" height="12" rx="3" fill="#E0E7FF" />
                   <text x="248" y="147">M-607</text>
-                  <rect x="319" y="128" width="22" height="12" rx="3" fill="#E2E8F0" />
+                  <rect x="319" y="128" width="22" height="12" rx="3" fill="#E0E7FF" />
                   <text x="330" y="137">A-1</text>
                 </g>
-                <g fill="#475569" fontSize="8.5" fontFamily="DM Sans, sans-serif">
-                  <circle cx="342" cy="30" r="3" fill="#64748B" />
+                <g fill="#334155" fontSize="8.5" fontFamily="DM Sans, sans-serif">
+                  <circle cx="342" cy="30" r="3" fill="#4338CA" />
                   <text x="350" y="33">Buitrago</text>
 
-                  <circle cx="250" cy="64" r="3" fill="#64748B" />
+                  <circle cx="250" cy="64" r="3" fill="#4338CA" />
                   <text x="257" y="67">Soto del Real</text>
 
-                  <circle cx="335" cy="76" r="3" fill="#64748B" />
+                  <circle cx="335" cy="76" r="3" fill="#4338CA" />
                   <text x="342" y="79">El Molar</text>
 
-                  <circle cx="248" cy="108" r="3" fill="#64748B" />
+                  <circle cx="248" cy="108" r="3" fill="#4338CA" />
                   <text x="255" y="111">Colmenar Viejo</text>
 
-                  <circle cx="244" cy="178" r="3" fill="#64748B" />
+                  <circle cx="244" cy="178" r="3" fill="#4338CA" />
                   <text x="252" y="181">Tres Cantos</text>
 
-                  <circle cx="62" cy="76" r="3" fill="#64748B" />
+                  <circle cx="62" cy="76" r="3" fill="#4338CA" />
                   <text x="22" y="67">Guadarrama</text>
 
-                  <circle cx="96" cy="104" r="3" fill="#64748B" />
+                  <circle cx="96" cy="104" r="3" fill="#4338CA" />
                   <text x="45" y="101">Villalba</text>
 
-                  <circle cx="42" cy="144" r="3" fill="#64748B" />
+                  <circle cx="42" cy="144" r="3" fill="#4338CA" />
                   <text x="16" y="160">El Escorial</text>
 
-                  <circle cx="136" cy="138" r="3" fill="#64748B" />
+                  <circle cx="136" cy="138" r="3" fill="#4338CA" />
                   <text x="143" y="135">Torrelodones</text>
 
-                  <circle cx="188" cy="186" r="3" fill="#64748B" />
+                  <circle cx="188" cy="186" r="3" fill="#4338CA" />
                   <text x="140" y="198">Las Rozas</text>
                 </g>
-                <circle cx="88" cy="140" r="20" fill="#1D4ED8" opacity="0.12" />
-                <circle cx="88" cy="140" r="5.5" fill="#1D4ED8" stroke="#FFFFFF" strokeWidth="2" />
-                <rect x="26" y="176" width="114" height="22" rx="5" fill="#0F172A" />
+                <circle cx="88" cy="140" r="20" fill="#4338CA" opacity="0.14" />
+                <circle cx="88" cy="140" r="5.5" fill="#4338CA" stroke="#FFFFFF" strokeWidth="2" />
+                <rect x="26" y="176" width="114" height="22" rx="5" fill="#1E1B4B" />
                 <text
                   x="83"
                   y="190"
@@ -316,9 +316,9 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   Base · Galapagar
                 </text>
               </svg>
-              <div className="px-4 py-2.5 bg-white border-t border-slate-200 flex items-center justify-between text-sm text-slate-600">
+              <div className="px-4 py-2.5 bg-white border-t border-[#DDE5F4] flex items-center justify-between text-sm text-slate-600">
                 <span>Base Galapagar · Sierra y Madrid</span>
-                <span className="font-medium text-slate-500">Y zonas cercanas</span>
+                <span className="font-medium text-[#4338CA]">Y zonas cercanas</span>
               </div>
             </div>
           </div>

@@ -9,7 +9,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="py-20 md:py-24 bg-[#F8FAFC]"
+      className="py-20 md:py-24 bg-[#F4F7FC]"
     >
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
         <div className="lg:col-span-4">
@@ -25,7 +25,7 @@ export function FaqSection() {
           </p>
         </div>
 
-        <div className="lg:col-span-8 border-t border-slate-200 divide-y divide-slate-200">
+        <div className="lg:col-span-8 bg-white border border-[#DDE5F4] rounded-xl px-6 divide-y divide-[#E8EEF9]">
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             return (
@@ -37,12 +37,12 @@ export function FaqSection() {
                   onClick={() => setOpenId(isOpen ? null : item.id)}
                   className="w-full py-5 flex items-center justify-between gap-6 text-left cursor-pointer group"
                 >
-                  <span className="text-[17px] font-medium text-slate-900 group-hover:text-[#1D4ED8] transition-colors">
+                  <span className="text-[17px] font-medium text-slate-900 group-hover:text-[#4338CA] transition-colors">
                     {item.question}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-slate-700' : ''
+                    className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#4338CA]' : 'text-slate-400'
                     }`}
                     aria-hidden="true"
                   />

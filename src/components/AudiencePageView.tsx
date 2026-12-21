@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, MapPin, MessageCircle } fro
 import { SERVICE_ZONES } from '../data/locationsData';
 import { BUSINESS_INFO, FAQ_ITEMS, SERVICES } from '../data/siteData';
 import type { AppRoute, ServiceItem } from '../types/site';
+import { getServiceCategoryPillClass } from '../utils/categoryTheme';
 import { SafeLineText } from './SafeLineText';
 
 interface AudiencePageViewProps {
@@ -42,37 +43,37 @@ export function AudiencePageView({
       ];
 
   return (
-    <div className="bg-[#F8FAFC]">
-      {/* Breadcrumb & Hero */}
-      <section className="bg-white border-b border-slate-200">
+    <div className="bg-[#F4F7FC]">
+      {/* Breadcrumb & Unified Deep Indigo Hero */}
+      <section className="bg-gradient-to-br from-[#1E1B4B] via-[#252262] to-[#17153B] text-white">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-12 md:py-16">
-          <nav aria-label="Migas de pan" className="text-sm text-slate-500 mb-6 flex items-center gap-2">
+          <nav aria-label="Migas de pan" className="text-sm text-indigo-200/80 mb-6 flex items-center gap-2">
             <button
               type="button"
               onClick={() => onNavigate({ page: 'home' })}
-              className="hover:text-slate-900 hover:underline underline-offset-4 cursor-pointer"
+              className="hover:text-white hover:underline underline-offset-4 cursor-pointer"
             >
               Inicio
             </button>
             <span aria-hidden="true">/</span>
-            <span className="text-slate-900 font-medium">
+            <span className="text-white font-medium">
               {isHome ? 'Particulares' : 'Empresas'}
             </span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7">
-              <p className="text-sm font-medium text-slate-600">
+              <p className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-white/10 text-indigo-100 border border-white/15">
                 {isHome
                   ? 'Hogar y teletrabajo · Sierra Norte, Noroeste y Madrid'
                   : 'Pymes, comercios y autónomos · Sierra Norte, Noroeste y Madrid'}
               </p>
-              <h1 className="mt-3 text-[clamp(2rem,3.6vw,3rem)] font-bold tracking-tight text-slate-900 leading-[1.1]">
+              <h1 className="mt-4 text-[clamp(2rem,3.6vw,3rem)] font-bold tracking-tight text-white leading-[1.1]">
                 {isHome
                   ? 'Reparación de ordenadores e informática a domicilio'
                   : 'Mantenimiento informático y soporte IT para empresas'}
               </h1>
-              <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed max-w-[56ch]">
+              <p className="mt-4 text-base md:text-lg text-indigo-100/90 leading-relaxed max-w-[56ch]">
                 {isHome
                   ? 'Arreglamos tu portátil o PC de sobremesa, mejoramos el Wi-Fi de casa y te ayudamos a recuperar fluidez sin desplazamientos ni esperas.'
                   : 'Mantenemos tus equipos, servidores, redes y copias de seguridad bajo control con trato directo, soporte remoto ágil y atención presencial.'}
@@ -82,14 +83,14 @@ export function AudiencePageView({
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'contacto' })}
-                  className="px-5 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-5 py-2.5 text-sm font-semibold text-[#0F172A] bg-[#38BDF8] hover:bg-[#7DD3FC] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {isHome ? 'Pedir reparación a domicilio' : 'Solicitar propuesta para empresa'}
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: isHome ? 'empresas' : 'particulares' })}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-100 hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{isHome ? 'Ver servicios para empresas' : 'Ver servicios para particulares'}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -97,25 +98,25 @@ export function AudiencePageView({
               </div>
             </div>
 
-            <div className="lg:col-span-5 p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-4">
-              <h2 className="text-[15px] font-semibold text-slate-900">
+            <div className="lg:col-span-5 p-6 bg-white/10 border border-white/15 rounded-xl space-y-4">
+              <h2 className="text-[15px] font-semibold text-white">
                 {isHome ? 'Por qué nos llaman particulares' : 'Ventajas para tu negocio'}
               </h2>
               <ul className="space-y-3">
                 {highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-[15px] text-slate-700">
+                  <li key={item} className="flex items-start gap-2.5 text-[15px] text-indigo-100/90">
                     <Check
-                      className="w-4 h-4 text-[#1D4ED8] mt-1 shrink-0"
+                      className="w-4 h-4 text-[#38BDF8] mt-1 shrink-0"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+              <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-sm">
                 <a
                   href={BUSINESS_INFO.phoneHref}
-                  className="font-semibold text-[#1D4ED8] hover:underline tabular-nums"
+                  className="font-semibold text-white hover:text-[#38BDF8] hover:underline tabular-nums"
                 >
                   Tel: {BUSINESS_INFO.phoneDisplay}
                 </a>
@@ -123,7 +124,7 @@ export function AudiencePageView({
                   href={BUSINESS_INFO.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#15803D] hover:underline"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#6EE7B7] hover:underline"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>WhatsApp directo</span>
@@ -154,15 +155,20 @@ export function AudiencePageView({
             {filteredServices.map((service) => (
               <article
                 key={service.id}
-                className="p-6 bg-white border border-slate-200 rounded-xl flex flex-col justify-between gap-6 hover:border-slate-300 transition-colors"
+                className="p-6 bg-white border border-[#DDE5F4] rounded-xl flex flex-col justify-between gap-6 hover:border-[#818CF8] transition-colors"
               >
                 <div>
-                  <div className="flex items-center gap-2 text-sm text-slate-500">
-                    <span className="font-mono tabular-nums font-medium text-slate-700">
+                  <div className="flex items-center justify-between gap-2 text-sm">
+                    <span className="font-mono tabular-nums font-semibold text-[#4338CA]">
                       {service.number}
                     </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{service.category}</span>
+                    <span
+                      className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${getServiceCategoryPillClass(
+                        service.category
+                      )}`}
+                    >
+                      {service.category}
+                    </span>
                   </div>
                   <h3 className="mt-3 text-xl font-semibold text-slate-900 leading-snug">
                     <SafeLineText text={service.title} />
@@ -172,12 +178,12 @@ export function AudiencePageView({
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 space-y-3">
+                <div className="pt-4 border-t border-[#E8EEF9] space-y-3">
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="text-lg font-semibold text-slate-900 tabular-nums">
                       {service.priceLabel}
                     </span>
-                    <span className="text-sm text-slate-500 text-right">{service.turnaround}</span>
+                    <span className="text-sm text-slate-600 text-right">{service.turnaround}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <button
@@ -190,7 +196,7 @@ export function AudiencePageView({
                     <button
                       type="button"
                       onClick={() => onRequestService(service, targetClientType)}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-[#1D4ED8] hover:text-[#1E40AF] cursor-pointer"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#4338CA] hover:text-[#3730A3] cursor-pointer"
                     >
                       <span>Solicitar</span>
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -204,7 +210,7 @@ export function AudiencePageView({
       </section>
 
       {/* Zone Quick Directory */}
-      <section className="py-16 bg-white border-y border-slate-200">
+      <section className="py-16 bg-white border-y border-[#DDE5F4]">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8">
           <div className="max-w-2xl mb-8">
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
@@ -220,10 +226,10 @@ export function AudiencePageView({
                 key={zone.slug}
                 type="button"
                 onClick={() => onNavigate({ page: 'zone', slug: zone.slug })}
-                className="text-left p-4 bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-300 rounded-lg transition-colors cursor-pointer group"
+                className="text-left p-4 bg-[#F4F7FC] hover:bg-[#EEF2FF] border border-[#DDE5F4] hover:border-[#818CF8] rounded-lg transition-colors cursor-pointer group"
               >
-                <div className="flex items-center gap-1.5 text-[15px] font-medium text-slate-900 group-hover:text-[#1D4ED8]">
-                  <MapPin className="w-4 h-4 text-[#1D4ED8] shrink-0" aria-hidden="true" />
+                <div className="flex items-center gap-1.5 text-[15px] font-medium text-slate-900 group-hover:text-[#4338CA]">
+                  <MapPin className="w-4 h-4 text-[#4338CA] shrink-0" aria-hidden="true" />
                   <span className="truncate">{zone.name}</span>
                 </div>
                 <div className="mt-1 text-sm text-slate-500 truncate">{zone.travelNote}</div>
@@ -243,13 +249,13 @@ export function AudiencePageView({
             <button
               type="button"
               onClick={() => onNavigate({ page: 'home' })}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#4338CA] hover:text-[#3730A3] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Volver al inicio</span>
             </button>
           </div>
-          <div className="lg:col-span-8 divide-y divide-slate-200 border-y border-slate-200">
+          <div className="lg:col-span-8 bg-white border border-[#DDE5F4] rounded-xl px-6 divide-y divide-[#E8EEF9]">
             {filteredFaqs.map((faq) => (
               <div key={faq.id} className="py-5 space-y-2">
                 <h3 className="text-lg font-semibold text-slate-900">{faq.question}</h3>

@@ -5,14 +5,15 @@
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #f8fafc;
+  --color-canvas: #f4f7fc;
   --color-surface: #ffffff;
-  --color-subtle: #f1f5f9;
+  --color-subtle: #eef2ff;
   --color-ink: #0f172a;
-  --color-ink-muted: #475569;
-  --color-ink-soft: #64748b;
-  --color-accent: #1d4ed8;
-  --color-accent-hover: #1e40af;
+  --color-ink-muted: #334155;
+  --color-ink-soft: #475569;
+  --color-accent: #4338ca;
+  --color-accent-hover: #3730a3;
+  --color-electric: #38bdf8;
 }
 
 @layer base {
@@ -50,7 +51,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 2px solid #4338ca;
     outline-offset: 2px;
   }
 }

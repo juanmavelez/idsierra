@@ -9,13 +9,14 @@ interface FooterProps {
 
 export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
   return (
-    <footer className="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <footer className="bg-[#1E1B4B] text-indigo-100/85 border-t border-[#312E81]">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="space-y-3">
-          <div className="font-display text-lg font-bold text-white tracking-tight">
-            {BUSINESS_INFO.name}
+          <div className="inline-flex items-center gap-2 font-display text-lg font-bold text-white tracking-tight">
+            <span aria-hidden="true" className="w-2.5 h-2.5 rounded-xs bg-[#38BDF8] shrink-0" />
+            <span>{BUSINESS_INFO.name}</span>
           </div>
-          <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
+          <p className="text-sm text-indigo-200/80 leading-relaxed max-w-xs">
             Servicios informáticos y soporte técnico con más de 20 años de experiencia en
             Galapagar, la Sierra Norte, Noroeste y Madrid.
           </p>
@@ -23,7 +24,7 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
 
         <div>
           <h3 className="text-sm font-semibold text-white mb-3">Navegación</h3>
-          <ul className="space-y-2 text-sm text-slate-400">
+          <ul className="space-y-2 text-sm text-indigo-200/80">
             <li>
               <a
                 href="/sobre-nosotros"
@@ -101,7 +102,7 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
 
         <div>
           <h3 className="text-sm font-semibold text-white mb-3">Servicios principales</h3>
-          <ul className="space-y-2 text-sm text-slate-400">
+          <ul className="space-y-2 text-sm text-indigo-200/80">
             {SERVICES.slice(0, 5).map((service) => (
               <li key={service.id}>
                 <a
@@ -119,14 +120,14 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
           </ul>
         </div>
 
-        <div className="space-y-2 text-[15px] text-slate-400">
+        <div className="space-y-2 text-[15px] text-indigo-200/85">
           <h3 className="text-[15px] font-semibold text-white mb-3">Contacto local</h3>
           <p>{BUSINESS_INFO.address}</p>
           <p>{BUSINESS_INFO.cityLine}</p>
           <p className="pt-1">
             <a
               href={BUSINESS_INFO.phoneHref}
-              className="hover:text-white tabular-nums transition-colors"
+              className="text-white hover:text-[#38BDF8] font-medium tabular-nums transition-colors"
             >
               Tel: +34 {BUSINESS_INFO.phoneDisplay}
             </a>
@@ -136,7 +137,7 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
               href={BUSINESS_INFO.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-emerald-400 hover:text-emerald-300 font-medium tabular-nums transition-colors"
+              className="text-[#6EE7B7] hover:text-emerald-200 font-medium tabular-nums transition-colors"
             >
               WhatsApp: {BUSINESS_INFO.whatsappDisplay}
             </a>
@@ -167,8 +168,8 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
         </div>
       </div>
 
-      <div className="border-t border-slate-800">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-400">
+      <div className="border-t border-[#312E81]">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-indigo-200/75">
           <p>
             © {new Date().getFullYear()} {BUSINESS_INFO.legalName} · Galapagar, Madrid. Todos
             los derechos reservados.
@@ -188,7 +189,7 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
             >
               Política de privacidad
             </button>
-            <span className="hidden md:inline text-slate-500">·</span>
+            <span className="hidden md:inline text-indigo-400/50">·</span>
             <span>Desplazamiento gratuito local · Soporte 7 días</span>
           </div>
         </div>

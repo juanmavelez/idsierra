@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Copy, MapPin, ThumbsUp } from 'lucide-rea
 import { SERVICE_ZONES } from '../data/locationsData';
 import { BLOG_ARTICLES, SERVICES } from '../data/siteData';
 import type { AppRoute, BlogArticle, ServiceItem } from '../types/site';
+import { getBlogTopicPillClass } from '../utils/categoryTheme';
 import { ResilientImage } from './ResilientImage';
 
 interface BlogArticlePageViewProps {
@@ -89,8 +90,13 @@ export function BlogArticlePageView({
 
         <header>
           <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
-            <span className="font-medium text-slate-800">{article.topic}</span>
-            <span aria-hidden="true">·</span>
+            <span
+              className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${getBlogTopicPillClass(
+                article.topic
+              )}`}
+            >
+              {article.topic}
+            </span>
             <time dateTime={article.isoDate}>{article.publishedDate}</time>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">{article.readingMinutes} min de lectura</span>
@@ -104,14 +110,14 @@ export function BlogArticlePageView({
 
           <p className="mt-4 text-lg text-slate-600 leading-relaxed">{article.excerpt}</p>
 
-          <div className="mt-5 pt-4 border-t border-slate-100 text-sm text-slate-500">
+          <div className="mt-5 pt-4 border-t border-[#DDE5F4] text-sm text-slate-500">
             Por <span className="font-medium text-slate-900">{article.author}</span> ·{' '}
             {article.authorRole}
           </div>
         </header>
 
         {article.image && (
-          <div className="mt-8 aspect-[16/9] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+          <div className="mt-8 aspect-[16/9] rounded-xl overflow-hidden border border-[#DDE5F4] bg-[#E8EEF9]">
             <ResilientImage
               src={article.image}
               alt={article.imageAlt || article.title}
@@ -140,7 +146,7 @@ export function BlogArticlePageView({
                       key={step}
                       className="flex items-start gap-3 text-base text-slate-700 leading-relaxed"
                     >
-                      <span className="font-mono text-xs font-medium text-[#1D4ED8] tabular-nums pt-1.5 shrink-0">
+                      <span className="font-mono text-xs font-semibold text-[#4338CA] tabular-nums pt-1.5 shrink-0">
                         {idx + 1}.
                       </span>
                       <span>{step}</span>
@@ -149,17 +155,17 @@ export function BlogArticlePageView({
                 </ol>
               )}
               {section.command && (
-                <div className="mt-3 border border-slate-200 rounded-lg overflow-hidden bg-slate-950 text-slate-100">
-                  <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2 text-sm text-slate-400">
+                <div className="mt-3 border border-[#312E81] rounded-lg overflow-hidden bg-[#1E1B4B] text-slate-100">
+                  <div className="px-4 py-2 bg-[#17153B] border-b border-[#312E81] flex items-center justify-between gap-2 text-sm text-indigo-200">
                     <span>{section.command.label}</span>
                     <button
                       type="button"
                       onClick={() => handleCopyCommand(section.command!.code)}
-                      className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-indigo-100 hover:text-white transition-colors cursor-pointer"
                     >
                       {copiedCode === section.command.code ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <Check className="w-3.5 h-3.5 text-[#6EE7B7]" />
                           <span>Copiado</span>
                         </>
                       ) : (
@@ -178,8 +184,8 @@ export function BlogArticlePageView({
             </section>
           ))}
 
-          <div className="p-5 bg-slate-50 border border-slate-200 rounded-xl">
-            <div className="text-sm font-semibold text-slate-900">
+          <div className="p-5 bg-[#EEF2FF] border border-[#C7D2FE] rounded-xl">
+            <div className="text-sm font-semibold text-[#312E81]">
               Recomendación de ID Sierra
             </div>
             <p className="mt-1.5 text-[15px] text-slate-700 leading-relaxed">
@@ -189,15 +195,15 @@ export function BlogArticlePageView({
         </div>
 
         {/* Utility & Escalation */}
-        <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-10 pt-6 border-t border-[#DDE5F4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <button
             type="button"
             onClick={handleToggleHelpful}
             aria-pressed={isHelpful}
             className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border transition-colors cursor-pointer w-fit ${
               isHelpful
-                ? 'bg-slate-900 text-white border-slate-900'
-                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                ? 'bg-[#1E1B4B] text-white border-[#1E1B4B]'
+                : 'bg-white text-slate-700 border-[#DDE5F4] hover:bg-[#F4F7FC]'
             }`}
           >
             <ThumbsUp className="w-4 h-4" aria-hidden="true" />
@@ -207,7 +213,7 @@ export function BlogArticlePageView({
           <button
             type="button"
             onClick={() => onAskTechnician(relatedService, article.title)}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors cursor-pointer"
           >
             <span>Consultar con un técnico</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -216,7 +222,7 @@ export function BlogArticlePageView({
 
         {/* Related Zones */}
         {relatedZones.length > 0 && (
-          <div className="mt-10 pt-8 border-t border-slate-200">
+          <div className="mt-10 pt-8 border-t border-[#DDE5F4]">
             <h3 className="text-sm font-semibold text-slate-900 mb-3">
               Zonas donde realizamos este servicio
             </h3>
@@ -226,9 +232,9 @@ export function BlogArticlePageView({
                   key={zone.slug}
                   type="button"
                   onClick={() => onNavigate({ page: 'zone', slug: zone.slug })}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-800 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#3730A3] bg-[#EEF2FF] hover:bg-[#E0E7FF] border border-[#C7D2FE] rounded-lg transition-colors cursor-pointer"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-[#1D4ED8]" aria-hidden="true" />
+                  <MapPin className="w-3.5 h-3.5 text-[#4338CA]" aria-hidden="true" />
                   <span>{zone.name}</span>
                 </button>
               ))}
@@ -237,7 +243,7 @@ export function BlogArticlePageView({
         )}
 
         {/* Related Articles */}
-        <div className="mt-10 pt-8 border-t border-slate-200">
+        <div className="mt-10 pt-8 border-t border-[#DDE5F4]">
           <h3 className="text-sm font-semibold text-slate-900 mb-4">Otras guías relacionadas</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {relatedArticles.map((related) => (
@@ -245,7 +251,7 @@ export function BlogArticlePageView({
                 key={related.slug}
                 type="button"
                 onClick={() => onNavigate({ page: 'article', slug: related.slug })}
-                className="text-left p-4 border border-slate-200 rounded-lg hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer"
+                className="text-left p-4 border border-[#DDE5F4] rounded-lg hover:border-[#C7D2FE] hover:bg-[#F4F7FC] transition-colors cursor-pointer"
               >
                 <div className="text-sm text-slate-500">
                   {related.topic} · {related.readingMinutes} min

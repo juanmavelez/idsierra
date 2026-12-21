@@ -133,60 +133,56 @@ export default function App() {
   };
 
   return (
-    <div id="inicio" className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <div id="inicio" className="min-h-screen flex flex-col bg-[#F4F7FC] text-[#0F172A]">
       <Header currentRoute={route} onNavigate={navigate} />
 
       <main className="flex-1">
         {route.page === 'home' && (
           <>
-            {/* Hero Section: 2-Column Balanced Split + Proof Strip + Dual Audience Entry */}
-            <section aria-labelledby="hero-heading" className="bg-[#F8FAFC]">
-              <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-12 pb-14 md:pt-16 md:pb-16">
+            {/* Hero Section: Unified Deep Indigo Canvas + Electric Cyan Primary CTA */}
+            <section
+              aria-labelledby="hero-heading"
+              className="bg-gradient-to-br from-[#1E1B4B] via-[#252262] to-[#17153B] text-white"
+            >
+              <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-12 pb-12 md:pt-16 md:pb-14">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
                   <div className="lg:col-span-6 flex flex-col justify-center">
-                    <p className="text-sm font-medium text-slate-600">
+                    <p className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-white/10 text-indigo-100 border border-white/15 w-fit">
                       Galapagar · Sierra de Madrid y eje A-6 / M-607
                     </p>
                     <h1
                       id="hero-heading"
-                      className="mt-3 text-[clamp(2.25rem,4vw,3.4rem)] font-bold tracking-tight text-slate-900 leading-[1.08]"
+                      className="mt-4 text-[clamp(2.25rem,4vw,3.4rem)] font-bold tracking-tight text-white leading-[1.08]"
                     >
                       Reparación de ordenadores y soporte técnico en la Sierra y Madrid
                     </h1>
-                    <p className="mt-5 text-base md:text-lg text-slate-600 leading-relaxed max-w-[54ch]">
+                    <p className="mt-5 text-base md:text-lg text-indigo-100/85 leading-relaxed max-w-[54ch]">
                       Arreglamos tu portátil o PC de sobremesa, ampliamos a SSD, eliminamos virus,
                       mejoramos tu Wi-Fi y damos mantenimiento a empresas en Galapagar, El Escorial,
                       Villalba, Torrelodones, Sierra Norte y eje Norte / A-6.
                     </p>
 
                     <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                      <button
-                        type="button"
-                        onClick={() => navigate({ page: 'contacto' })}
-                        className="px-5 py-3 text-[15px] font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                      >
-                        Reparar mi equipo
-                      </button>
                       <a
                         href={BUSINESS_INFO.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-3 text-[15px] font-medium text-white bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-2 px-4 py-3 text-[15px] font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg transition-colors whitespace-nowrap shrink-0"
                       >
                         <MessageCircle className="w-4 h-4" aria-hidden="true" />
                         <span>WhatsApp</span>
                       </a>
                       <a
                         href={BUSINESS_INFO.phoneHref}
-                        className="inline-flex items-center gap-2 px-4 py-3 text-[15px] font-medium text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition-colors tabular-nums whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-2 px-4 py-3 text-[15px] font-medium text-white bg-white/10 hover:bg-white/15 border border-white/25 rounded-lg transition-colors tabular-nums whitespace-nowrap shrink-0"
                       >
-                        <Phone className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+                        <Phone className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
                         <span>{BUSINESS_INFO.phoneDisplay}</span>
                       </a>
                     </div>
                   </div>
 
-                  <div className="lg:col-span-6 min-h-[280px] sm:min-h-[340px] lg:min-h-[420px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                  <div className="lg:col-span-6 min-h-[280px] sm:min-h-[340px] lg:min-h-[410px] rounded-xl overflow-hidden border border-white/15 bg-[#17153B] shadow-xl">
                     <ResilientImage
                       src={HERO_IMAGE.src}
                       alt={HERO_IMAGE.alt}
@@ -201,61 +197,70 @@ export default function App() {
                 </div>
 
                 {/* Full-Width 4-Column Quantitative Proof Strip */}
-                <div className="mt-12 pt-8 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div className="mt-10 pt-8 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                   {PROOF_METRICS.map((metric) => (
-                    <div key={metric.label}>
-                      <div className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
+                    <div
+                      key={metric.label}
+                      className="p-4 rounded-xl bg-white/[0.07] border border-white/15"
+                    >
+                      <div className="font-display text-2xl md:text-[28px] font-semibold tracking-tight text-white tabular-nums">
                         {metric.value}
                       </div>
-                      <div className="mt-1 text-sm text-slate-600">{metric.label}</div>
+                      <div className="mt-1 text-sm text-indigo-100/80">{metric.label}</div>
                     </div>
                   ))}
                 </div>
+              </div>
+            </section>
 
-                {/* Two Dedicated Audience Entry Points: Particulares vs Empresas */}
-                <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <button
-                    type="button"
-                    onClick={() => navigate({ page: 'particulares' })}
-                    className="text-left p-6 md:p-7 bg-white border border-slate-200 hover:border-slate-300 rounded-xl transition-colors flex flex-col justify-between gap-4 cursor-pointer group"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2 text-[15px] font-semibold text-slate-900">
-                        <Home className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
-                        <span>Soy particular · Hogar y teletrabajo</span>
-                      </div>
-                      <p className="mt-2 text-[15px] text-slate-600 leading-relaxed">
-                        Reparar ordenador o portátil, cambio a SSD, limpieza de virus y mejora
-                        de Wi-Fi en casa con desplazamiento gratuito en nuestra zona local.
-                      </p>
+            {/* Consistent Audience Entry Blocks: Clean White Cards with Unified Indigo Accents */}
+            <section aria-label="Elige tu perfil" className="bg-[#F4F7FC] py-10 md:py-12">
+              <div className="max-w-[1200px] mx-auto px-5 md:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <button
+                  type="button"
+                  onClick={() => navigate({ page: 'particulares' })}
+                  className="text-left p-6 md:p-7 bg-white border border-[#DDE5F4] hover:border-[#4338CA] rounded-xl transition-colors flex flex-col justify-between gap-4 cursor-pointer group"
+                >
+                  <div>
+                    <div className="flex items-center gap-2.5 text-[15px] font-semibold text-slate-900">
+                      <span className="p-1.5 rounded-lg bg-[#EEF2FF] text-[#4338CA]">
+                        <Home className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                      <span>Soy particular · Hogar y teletrabajo</span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#1D4ED8] group-hover:text-[#1E40AF]">
-                      <span>Entrar a servicios para particulares</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                  </button>
+                    <p className="mt-2.5 text-[15px] text-slate-600 leading-relaxed">
+                      Reparar ordenador o portátil, cambio a SSD, limpieza de virus y mejora
+                      de Wi-Fi en casa con desplazamiento gratuito en nuestra zona local.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#4338CA] group-hover:text-[#3730A3]">
+                    <span>Entrar a servicios para particulares</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={() => navigate({ page: 'empresas' })}
-                    className="text-left p-6 md:p-7 bg-white border border-slate-200 hover:border-slate-300 rounded-xl transition-colors flex flex-col justify-between gap-4 cursor-pointer group"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2 text-[15px] font-semibold text-slate-900">
-                        <Building2 className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
-                        <span>Soy empresa · Pymes y oficinas</span>
-                      </div>
-                      <p className="mt-2 text-[15px] text-slate-600 leading-relaxed">
-                        Igualas de mantenimiento informático, redes y cableado estructurado,
-                        copias de seguridad 3-2-1 y asistencia prioritaria 7 días.
-                      </p>
+                <button
+                  type="button"
+                  onClick={() => navigate({ page: 'empresas' })}
+                  className="text-left p-6 md:p-7 bg-white border border-[#DDE5F4] hover:border-[#4338CA] rounded-xl transition-colors flex flex-col justify-between gap-4 cursor-pointer group"
+                >
+                  <div>
+                    <div className="flex items-center gap-2.5 text-[15px] font-semibold text-slate-900">
+                      <span className="p-1.5 rounded-lg bg-[#EEF2FF] text-[#4338CA]">
+                        <Building2 className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                      <span>Soy empresa · Pymes y oficinas</span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#1D4ED8] group-hover:text-[#1E40AF]">
-                      <span>Entrar a soluciones para empresas</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                  </button>
-                </div>
+                    <p className="mt-2.5 text-[15px] text-slate-600 leading-relaxed">
+                      Igualas de mantenimiento informático, redes y cableado estructurado,
+                      copias de seguridad 3-2-1 y asistencia prioritaria 7 días.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#4338CA] group-hover:text-[#3730A3]">
+                    <span>Entrar a soluciones para empresas</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                </button>
               </div>
             </section>
 

@@ -81,17 +81,17 @@ export function ModalDialog({
       aria-labelledby={labelledBy}
       onClose={onClose}
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] p-0 bg-white border border-slate-200 rounded-xl shadow-xl text-slate-900 overflow-hidden"
+      className="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] p-0 bg-white border border-[#DDE5F4] rounded-xl shadow-xl text-slate-900 overflow-hidden"
     >
       <div className="max-h-[90vh] flex flex-col">
-        <div className="bg-white/95 backdrop-blur-sm border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4 shrink-0">
+        <div className="bg-white/95 backdrop-blur-sm border-b border-[#DDE5F4] px-6 py-4 flex items-center justify-between gap-4 shrink-0">
           <div className="min-w-0">{headerMeta}</div>
           <button
             ref={closeBtnRef}
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label={closeLabel}
-            className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer shrink-0"
+            className="p-1.5 text-slate-500 hover:text-[#4338CA] hover:bg-[#EEF2FF] rounded-lg transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -100,7 +100,7 @@ export function ModalDialog({
         <div className="p-6 md:p-8 overflow-y-auto flex-1">{children}</div>
 
         {footer && (
-          <div className="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3 shrink-0">
+          <div className="bg-[#F4F7FC] border-t border-[#DDE5F4] px-6 py-4 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3 shrink-0">
             {footer}
           </div>
         )}

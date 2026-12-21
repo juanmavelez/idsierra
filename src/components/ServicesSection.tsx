@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import { SERVICES } from '../data/siteData';
 import type { ServiceCategory, ServiceItem } from '../types/site';
+import { getServiceCategoryPillClass } from '../utils/categoryTheme';
 import { ResilientImage } from './ResilientImage';
 import { SafeLineText } from './SafeLineText';
 
@@ -63,7 +64,7 @@ export function ServicesSection({
     <section
       id="servicios"
       aria-labelledby="servicios-heading"
-      className="py-20 md:py-24 bg-white border-y border-slate-200"
+      className="py-20 md:py-24 bg-white border-y border-[#DDE5F4]"
     >
       <div className="max-w-[1200px] mx-auto px-5 md:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -92,7 +93,7 @@ export function ServicesSection({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar servicio (ej. redes, nube)"
               aria-label="Buscar servicio informático"
-              className="w-full h-11 pl-10 pr-9 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#1D4ED8] transition-colors"
+              className="w-full h-11 pl-10 pr-9 text-sm bg-[#F4F7FC] border border-[#DDE5F4] rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-[#4338CA] transition-colors"
             />
             {query && (
               <button
@@ -111,7 +112,7 @@ export function ServicesSection({
         <div
           role="tablist"
           aria-label="Filtrar servicios por categoría"
-          className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto max-w-full w-fit mb-10"
+          className="flex items-center gap-1 p-1 bg-[#EEF2FF] rounded-lg overflow-x-auto max-w-full w-fit mb-10"
         >
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -124,8 +125,8 @@ export function ServicesSection({
                 onClick={() => setActiveCategory(category)}
                 className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#4338CA] text-white shadow-xs'
+                    : 'text-[#312E81] hover:bg-white/70'
                 }`}
               >
                 {category}
@@ -135,7 +136,7 @@ export function ServicesSection({
         </div>
 
         {count === 0 ? (
-          <div className="py-16 px-6 text-center border border-slate-200 rounded-xl bg-slate-50">
+          <div className="py-16 px-6 text-center border border-[#DDE5F4] rounded-xl bg-[#F4F7FC]">
             <p className="text-base font-medium text-slate-900">
               No encontramos servicios que coincidan con “{query}”.
             </p>
@@ -148,50 +149,55 @@ export function ServicesSection({
                 setQuery('');
                 setActiveCategory('Todos');
               }}
-              className="mt-5 px-4 py-2.5 text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer"
+              className="mt-5 px-4 py-2.5 text-sm font-medium text-slate-900 bg-white border border-[#DDE5F4] rounded-lg hover:bg-[#F4F7FC] transition-colors cursor-pointer"
             >
               Mostrar todos los servicios
             </button>
           </div>
         ) : count === 1 ? (
-          <article className="border border-slate-200 rounded-xl bg-slate-50 p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <article className="border border-[#C7D2FE] rounded-xl bg-[#EEF2FF] p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-4">
-              <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
-                <span className="font-mono tabular-nums font-medium text-slate-700">
+              <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+                <span className="font-mono tabular-nums font-semibold text-[#4338CA]">
                   {filteredServices[0].number}
                 </span>
-                <span aria-hidden="true">·</span>
-                <span>{filteredServices[0].category}</span>
+                <span
+                  className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${getServiceCategoryPillClass(
+                    filteredServices[0].category
+                  )}`}
+                >
+                  {filteredServices[0].category}
+                </span>
                 <span aria-hidden="true">·</span>
                 <span>{filteredServices[0].turnaround}</span>
               </div>
               <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
                 <SafeLineText text={filteredServices[0].title} />
               </h3>
-              <p className="text-base text-slate-600 leading-relaxed max-w-[60ch]">
+              <p className="text-base text-slate-700 leading-relaxed max-w-[60ch]">
                 {filteredServices[0].fullDescription}
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => onRequestService(filteredServices[0])}
-                  className="px-5 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-5 py-2.5 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Solicitar este servicio
                 </button>
                 <button
                   type="button"
                   onClick={() => onSelectServiceForDetail(filteredServices[0])}
-                  className="px-4 py-2.5 text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-4 py-2.5 text-sm font-medium text-slate-800 bg-white border border-[#C7D2FE] hover:bg-[#F4F7FC] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Ver todos los detalles
                 </button>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div className="lg:col-span-5 bg-white border border-[#C7D2FE] rounded-xl overflow-hidden">
               {filteredServices[0].image && (
-                <div className="aspect-[16/9] bg-slate-100 border-b border-slate-200">
+                <div className="aspect-[16/9] bg-[#E8EEF9] border-b border-[#C7D2FE]">
                   <ResilientImage
                     src={filteredServices[0].image}
                     alt={filteredServices[0].imageAlt || filteredServices[0].title}
@@ -209,7 +215,7 @@ export function ServicesSection({
                     <li key={item}>— {item}</li>
                   ))}
                 </ul>
-                <div className="pt-4 border-t border-slate-100 flex items-baseline justify-between gap-3">
+                <div className="pt-4 border-t border-[#DDE5F4] flex items-baseline justify-between gap-3">
                   <span className="text-lg font-semibold text-slate-900 tabular-nums">
                     {filteredServices[0].priceLabel}
                   </span>
@@ -227,9 +233,9 @@ export function ServicesSection({
                 return (
                   <article
                     key={service.id}
-                    className={`${spotlightSpanClass} grid grid-cols-1 lg:grid-cols-12 border border-slate-200 rounded-xl overflow-hidden bg-slate-50`}
+                    className={`${spotlightSpanClass} grid grid-cols-1 lg:grid-cols-12 border border-[#DDE5F4] rounded-xl overflow-hidden bg-[#F4F7FC]`}
                   >
-                    <div className="lg:col-span-5 min-h-[250px] lg:min-h-full bg-slate-100">
+                    <div className="lg:col-span-5 min-h-[250px] lg:min-h-full bg-[#E8EEF9]">
                       <ResilientImage
                         src={service.image || ''}
                         alt={service.imageAlt || service.title}
@@ -240,7 +246,7 @@ export function ServicesSection({
                     <div className="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between gap-6">
                       <div>
                         <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
-                          <span className="font-mono tabular-nums text-slate-700 font-medium">
+                          <span className="font-mono tabular-nums text-[#4338CA] font-medium">
                             {service.number}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -263,7 +269,7 @@ export function ServicesSection({
                         </ul>
                       </div>
 
-                      <div className="pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="pt-5 border-t border-[#DDE5F4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                           <div className="text-xl font-semibold text-slate-900 tabular-nums">
                             {service.priceLabel}
@@ -274,14 +280,14 @@ export function ServicesSection({
                           <button
                             type="button"
                             onClick={() => onSelectServiceForDetail(service)}
-                            className="px-4 py-2.5 text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                            className="px-4 py-2.5 text-sm font-medium text-slate-800 bg-white border border-[#DDE5F4] hover:bg-[#EEF2FF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             Ver detalles
                           </button>
                           <button
                             type="button"
                             onClick={() => onRequestService(service)}
-                            className="px-4 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                            className="px-4 py-2.5 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             Solicitar servicio
                           </button>
@@ -295,15 +301,20 @@ export function ServicesSection({
               return (
                 <article
                   key={service.id}
-                  className="p-6 md:p-7 border border-slate-200 rounded-xl bg-white flex flex-col justify-between gap-6 hover:border-slate-300 transition-colors"
+                  className="p-6 md:p-7 border border-[#DDE5F4] rounded-xl bg-[#F9FBFF] hover:bg-white hover:border-[#818CF8] flex flex-col justify-between gap-6 transition-colors"
                 >
                   <div>
-                    <div className="flex items-center gap-2 text-sm text-slate-500">
-                      <span className="font-mono tabular-nums font-medium text-slate-700">
+                    <div className="flex items-center justify-between gap-2 text-sm">
+                      <span className="font-mono tabular-nums font-semibold text-[#4338CA]">
                         {service.number}
                       </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{service.category}</span>
+                      <span
+                        className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${getServiceCategoryPillClass(
+                          service.category
+                        )}`}
+                      >
+                        {service.category}
+                      </span>
                     </div>
                     <h3 className="mt-3 text-xl font-semibold tracking-tight text-slate-900 leading-snug">
                       <SafeLineText text={service.title} />
@@ -313,12 +324,12 @@ export function ServicesSection({
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 space-y-4">
+                  <div className="pt-4 border-t border-[#E8EEF9] space-y-4">
                     <div className="flex items-baseline justify-between gap-3">
                       <span className="text-base font-semibold text-slate-900 tabular-nums">
                         {service.priceLabel}
                       </span>
-                      <span className="text-sm text-slate-500 text-right">
+                      <span className="text-sm text-slate-600 text-right">
                         {service.turnaround}
                       </span>
                     </div>
@@ -334,7 +345,7 @@ export function ServicesSection({
                       <button
                         type="button"
                         onClick={() => onRequestService(service)}
-                        className="inline-flex items-center gap-1 text-sm font-medium text-[#1D4ED8] hover:text-[#1E40AF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-[#4338CA] hover:text-[#3730A3] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <span>Solicitar</span>
                         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
