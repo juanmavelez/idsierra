@@ -1,4 +1,4 @@
-import { ExternalLink, Laptop, Mail, MapPin, MessageCircle, Phone, X } from 'lucide-react';
+import { ExternalLink, Headphones, Laptop, Mail, MapPin, MessageCircle, Phone, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/siteData';
 
 export interface ContactIntent {
@@ -30,9 +30,13 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
     >
       <div className="max-w-[1200px] mx-auto px-5 md:px-8">
         <div className="max-w-2xl mb-12">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-[#EEF2FF] text-[#4338CA] border border-[#C7D2FE]">
+            <Headphones className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Atención directa</span>
+          </div>
           <h2
             id="contacto-heading"
-            className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900"
+            className="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-slate-900"
           >
             Contacto y soporte remoto en Galapagar y la Sierra
           </h2>

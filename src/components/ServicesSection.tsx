@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, Search, X } from 'lucide-react';
+import { ArrowUpRight, Check, Search, Wrench, X } from 'lucide-react';
 import { SERVICES } from '../data/siteData';
 import type { ServiceCategory, ServiceItem } from '../types/site';
 import { getServiceCategoryPillClass } from '../utils/categoryTheme';
@@ -18,6 +18,9 @@ const CATEGORIES: ServiceCategory[] = [
   'Redes y Seguridad',
   'Datos y Nube',
 ];
+
+const FLAGSHIP_IDS = new Set(['reparacion-mantenimiento', 'igualas-mantenimiento']);
+const SPECIALTY_MID_IDS = new Set(['soporte-in-situ-remoto', 'redes-cableado-estructurado']);
 
 export function ServicesSection({
   onSelectServiceForDetail,
@@ -42,23 +45,86 @@ export function ServicesSection({
     });
   }, [activeCategory, query]);
 
+  const isDefaultView = activeCategory === 'Todos' && !query.trim();
   const count = filteredServices.length;
-  const showSpotlight =
-    activeCategory === 'Todos' && !query.trim() && count > 0 && Boolean(filteredServices[0].featured);
-  const gridCardCount = showSpotlight ? count - 1 : count;
 
-  // Adaptive grid columns so 1, 2, 4, or 8 cards never leave awkward blank gaps
-  const gridColsClass =
-    gridCardCount === 1
-      ? 'grid-cols-1'
-      : gridCardCount === 2 || gridCardCount === 4 || gridCardCount === 8
-        ? 'grid-cols-1 md:grid-cols-2'
-        : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
+  const flagshipServices = isDefaultView
+    ? SERVICES.filter((s) => FLAGSHIP_IDS.has(s.id))
+    : [];
+  const midServices = isDefaultView
+    ? SERVICES.filter((s) => SPECIALTY_MID_IDS.has(s.id))
+    : [];
+  const directoryServices = isDefaultView
+    ? SERVICES.filter((s) => !FLAGSHIP_IDS.has(s.id) && !SPECIALTY_MID_IDS.has(s.id))
+    : filteredServices;
 
-  const spotlightSpanClass =
-    gridCardCount === 2 || gridCardCount === 4 || gridCardCount === 8
-      ? 'md:col-span-2'
-      : 'md:col-span-2 lg:col-span-3';
+  const renderDirectoryList = (items: ServiceItem[], headerTitle: string) => (
+    <div className="border border-[#DDE5F4] rounded-xl bg-white overflow-hidden">
+      <div className="px-5 py-3 bg-[#F4F7FC] border-b border-[#DDE5F4] flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm font-semibold text-slate-900">{headerTitle}</span>
+        <span className="text-xs text-slate-500">
+          Pulsa «Ver detalles» para ver todo lo que incluye cada servicio
+        </span>
+      </div>
+      <ul className="divide-y divide-[#E8EEF9]">
+        {items.map((service) => (
+          <li
+            key={service.id}
+            className="p-5 md:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-[#F9FBFF] transition-colors"
+          >
+            <div className="flex items-start gap-4 min-w-0 flex-1">
+              <span className="font-mono text-sm font-semibold text-[#4338CA] tabular-nums pt-1 shrink-0">
+                {service.number}
+              </span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span
+                    className={`px-2.5 py-0.5 font-semibold rounded-full ${getServiceCategoryPillClass(
+                      service.category
+                    )}`}
+                  >
+                    {service.category}
+                  </span>
+                  <span className="text-slate-500 font-medium">{service.turnaround}</span>
+                </div>
+                <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-slate-900 leading-snug">
+                  <SafeLineText text={service.title} />
+                </h3>
+                <p className="mt-1 text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-[66ch]">
+                  {service.shortDescription}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-4 pl-9 lg:pl-0 shrink-0">
+              <span className="text-sm font-semibold text-slate-900 tabular-nums whitespace-nowrap">
+                {service.priceLabel}
+              </span>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onSelectServiceForDetail(service)}
+                  className="px-3 py-1.5 text-sm font-medium text-slate-700 hover:text-slate-900 bg-[#F4F7FC] hover:bg-[#EEF2FF] border border-[#DDE5F4] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Ver detalles<span className="sr-only"> de {service.title}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onRequestService(service)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-semibold text-[#4338CA] hover:text-[#3730A3] hover:bg-[#EEF2FF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>
+                    Solicitar<span className="sr-only"> {service.title}</span>
+                  </span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 
   return (
     <section
@@ -67,11 +133,15 @@ export function ServicesSection({
       className="py-20 md:py-24 bg-white border-y border-[#DDE5F4]"
     >
       <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-[#EEF2FF] text-[#4338CA] border border-[#C7D2FE]">
+              <Wrench className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Qué hacemos · Servicios</span>
+            </div>
             <h2
               id="servicios-heading"
-              className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900"
+              className="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-slate-900"
             >
               Catálogo de servicios informáticos
             </h2>
@@ -108,9 +178,9 @@ export function ServicesSection({
           </search>
         </div>
 
-        {/* Interactive Category Segmented Filter */}
+        {/* Interactive Category Filter Buttons */}
         <div
-          role="tablist"
+          role="group"
           aria-label="Filtrar servicios por categoría"
           className="flex items-center gap-1 p-1 bg-[#EEF2FF] rounded-lg overflow-x-auto max-w-full w-fit mb-10"
         >
@@ -120,13 +190,12 @@ export function ServicesSection({
               <button
                 key={category}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
+                aria-pressed={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-4 py-2 text-sm rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
-                    ? 'bg-[#4338CA] text-white shadow-xs'
-                    : 'text-[#312E81] hover:bg-white/70'
+                    ? 'bg-[#4338CA] text-white font-semibold shadow-xs'
+                    : 'text-[#312E81] font-medium hover:bg-white/70'
                 }`}
               >
                 {category}
@@ -226,82 +295,122 @@ export function ServicesSection({
               </div>
             </div>
           </article>
-        ) : (
-          <div className={`grid ${gridColsClass} gap-6 items-stretch`}>
-            {filteredServices.map((service, index) => {
-              if (showSpotlight && index === 0) {
+        ) : isDefaultView ? (
+          <div className="space-y-6">
+            {/* Tier 1: Flagship Bento Duo */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+              {flagshipServices.map((service) => {
+                const isBusiness = service.id === 'igualas-mantenimiento';
                 return (
                   <article
                     key={service.id}
-                    className={`${spotlightSpanClass} grid grid-cols-1 lg:grid-cols-12 border border-[#DDE5F4] rounded-xl overflow-hidden bg-[#F4F7FC]`}
+                    className={`rounded-xl overflow-hidden flex flex-col justify-between transition-colors ${
+                      isBusiness
+                        ? 'bg-gradient-to-br from-[#EEF2FF] via-[#F5F7FF] to-white border-2 border-[#818CF8]'
+                        : 'bg-[#F9FBFF] border-2 border-[#C7D2FE]'
+                    }`}
                   >
-                    <div className="lg:col-span-5 min-h-[250px] lg:min-h-full bg-[#E8EEF9]">
-                      <ResilientImage
-                        src={service.image || ''}
-                        alt={service.imageAlt || service.title}
-                        fallbackLabel={service.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between gap-6">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
-                          <span className="font-mono tabular-nums text-[#4338CA] font-medium">
-                            {service.number}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span>{service.category}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{service.turnaround}</span>
+                    <div>
+                      {service.image && (
+                        <div className="h-40 sm:h-44 bg-[#E8EEF9] border-b border-[#C7D2FE] overflow-hidden">
+                          <ResilientImage
+                            src={service.image}
+                            alt={service.imageAlt || service.title}
+                            fallbackLabel={service.title}
+                            width={1000}
+                            height={746}
+                            className="w-full h-full object-cover"
+                          />
                         </div>
-                        <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">
+                      )}
+                      <div className="p-6 md:p-7">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono tabular-nums font-semibold text-[#4338CA]">
+                              {service.number}
+                            </span>
+                            <span
+                              className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${getServiceCategoryPillClass(
+                                service.category
+                              )}`}
+                            >
+                              {service.category}
+                            </span>
+                          </div>
+                          <span className="text-xs font-semibold text-slate-600">
+                            {isBusiness ? 'Pymes y oficinas' : 'Hogar y empresa'}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-3 text-xl md:text-2xl font-semibold tracking-tight text-slate-900 leading-snug">
                           <SafeLineText text={service.title} />
                         </h3>
-                        <p className="mt-3 text-base text-slate-600 leading-relaxed max-w-2xl">
+                        <p className="mt-2.5 text-[15px] text-slate-600 leading-relaxed">
                           {service.shortDescription}
                         </p>
-                        <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-slate-700">
-                          {service.includes.slice(0, 4).map((item) => (
-                            <li key={item} className="leading-snug">
-                              — {item}
+
+                        <ul className="mt-4 space-y-2 text-sm text-slate-700">
+                          {service.includes.slice(0, isBusiness ? 2 : 4).map((item) => (
+                            <li key={item} className="flex items-start gap-2">
+                              <Check
+                                className="w-4 h-4 text-[#4338CA] mt-0.5 shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>{item}</span>
                             </li>
                           ))}
                         </ul>
-                      </div>
 
-                      <div className="pt-5 border-t border-[#DDE5F4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                          <div className="text-xl font-semibold text-slate-900 tabular-nums">
-                            {service.priceLabel}
-                          </div>
-                          <div className="text-sm text-slate-500">{service.priceNote}</div>
+                        {!isBusiness && (
+                          <p className="mt-4 px-3.5 py-2.5 rounded-lg bg-white border border-[#DDE5F4] text-xs sm:text-sm text-slate-700">
+                            <span className="font-semibold text-slate-900">Ideal para: </span>
+                            {service.idealFor}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div
+                      className={`px-6 md:px-7 py-4 border-t flex flex-wrap items-center justify-between gap-4 ${
+                        isBusiness
+                          ? 'border-[#C7D2FE] bg-white/70'
+                          : 'border-[#DDE5F4] bg-white'
+                      }`}
+                    >
+                      <div>
+                        <div className="text-base font-semibold text-slate-900 tabular-nums">
+                          {service.priceLabel}
                         </div>
-                        <div className="flex items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={() => onSelectServiceForDetail(service)}
-                            className="px-4 py-2.5 text-sm font-medium text-slate-800 bg-white border border-[#DDE5F4] hover:bg-[#EEF2FF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                          >
-                            Ver detalles
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => onRequestService(service)}
-                            className="px-4 py-2.5 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                          >
-                            Solicitar servicio
-                          </button>
-                        </div>
+                        <div className="text-xs text-slate-500">{service.turnaround}</div>
+                      </div>
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => onSelectServiceForDetail(service)}
+                          className="px-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-[#DDE5F4] hover:bg-[#EEF2FF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        >
+                          Ver detalles<span className="sr-only"> de {service.title}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onRequestService(service)}
+                          className="px-4 py-2 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        >
+                          Solicitar<span className="sr-only"> {service.title}</span>
+                        </button>
                       </div>
                     </div>
                   </article>
                 );
-              }
+              })}
+            </div>
 
-              return (
+            {/* Tier 2: High-Demand Mid Bento Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              {midServices.map((service) => (
                 <article
                   key={service.id}
-                  className="p-6 md:p-7 border border-[#DDE5F4] rounded-xl bg-[#F9FBFF] hover:bg-white hover:border-[#818CF8] flex flex-col justify-between gap-6 transition-colors"
+                  className="p-6 border border-[#DDE5F4] rounded-xl bg-[#F9FBFF] hover:bg-white hover:border-[#818CF8] flex flex-col justify-between gap-5 transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 text-sm">
@@ -319,43 +428,51 @@ export function ServicesSection({
                     <h3 className="mt-3 text-xl font-semibold tracking-tight text-slate-900 leading-snug">
                       <SafeLineText text={service.title} />
                     </h3>
-                    <p className="mt-2.5 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                    <p className="mt-2 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
                       {service.shortDescription}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#E8EEF9] space-y-4">
-                    <div className="flex items-baseline justify-between gap-3">
+                  <div className="pt-4 border-t border-[#E8EEF9] flex flex-wrap items-center justify-between gap-3">
+                    <div>
                       <span className="text-base font-semibold text-slate-900 tabular-nums">
                         {service.priceLabel}
                       </span>
-                      <span className="text-sm text-slate-600 text-right">
-                        {service.turnaround}
-                      </span>
+                      <span className="text-xs text-slate-500 block">{service.turnaround}</span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => onSelectServiceForDetail(service)}
                         className="text-sm font-medium text-slate-700 hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
-                        Ver detalles
+                        Ver detalles<span className="sr-only"> de {service.title}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onRequestService(service)}
                         className="inline-flex items-center gap-1 text-sm font-semibold text-[#4338CA] hover:text-[#3730A3] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
-                        <span>Solicitar</span>
+                        <span>
+                          Solicitar<span className="sr-only"> {service.title}</span>
+                        </span>
                         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
                 </article>
-              );
-            })}
+              ))}
+            </div>
+
+            {/* Tier 3: Scannable Directory Rows */}
+            {renderDirectoryList(directoryServices, 'Más servicios especializados')}
           </div>
+        ) : (
+          renderDirectoryList(
+            filteredServices,
+            `${count} ${count === 1 ? 'servicio encontrado' : 'servicios encontrados'}`
+          )
         )}
       </div>
     </section>

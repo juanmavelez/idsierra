@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { ABOUT_IMAGE, BUSINESS_INFO } from '../data/siteData';
 import type { AppRoute } from '../types/site';
 import { ResilientImage } from './ResilientImage';
@@ -39,9 +39,13 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-white text-[#4338CA] border border-[#DDE5F4]">
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Cómo trabajamos</span>
+              </div>
               <h2
                 id="nosotros-heading"
-                className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900"
+                className="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-slate-900"
               >
                 Más de 20 años dando servicio informático en la Sierra de Madrid
               </h2>

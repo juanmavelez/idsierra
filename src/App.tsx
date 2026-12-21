@@ -274,10 +274,6 @@ export default function App() {
               }
             />
 
-            <ZonesSection
-              onSelectZone={(zone) => navigate({ page: 'zone', slug: zone.slug })}
-            />
-
             <AboutSection onNavigate={(r) => navigate(r)} />
 
             <BlogSection onOpenArticle={handleOpenArticle} />
@@ -287,6 +283,10 @@ export default function App() {
             <ContactSection
               contactIntent={contactIntent}
               onClearIntent={() => setContactIntent(null)}
+            />
+
+            <ZonesSection
+              onSelectZone={(zone) => navigate({ page: 'zone', slug: zone.slug })}
             />
           </>
         )}

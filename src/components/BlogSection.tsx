@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Search, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Search, X } from 'lucide-react';
 import { BLOG_ARTICLES } from '../data/siteData';
 import type { BlogArticle, BlogTopic } from '../types/site';
 import { getBlogTopicPillClass } from '../utils/categoryTheme';
@@ -52,9 +52,13 @@ export function BlogSection({ onOpenArticle }: BlogSectionProps) {
       <div className="max-w-[1200px] mx-auto px-5 md:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-[#EEF2FF] text-[#4338CA] border border-[#C7D2FE]">
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Guías prácticas</span>
+            </div>
             <h2
               id="blog-heading"
-              className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900"
+              className="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-slate-900"
             >
               Blog de soporte técnico
             </h2>
