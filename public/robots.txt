@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+
+# Permitir indexacion y citacion en buscadores e IAs generativas
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.idsierra.com/sitemap.xml
+# Resumen estructurado para asistentes de IA: https://www.idsierra.com/llms.txt

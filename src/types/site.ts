@@ -1,0 +1,129 @@
+export type ServiceCategory =
+  | 'Todos'
+  | 'Reparación'
+  | 'Empresas'
+  | 'Redes y Seguridad'
+  | 'Datos y Nube';
+
+export type AudienceType = 'Particular' | 'Empresa' | 'Ambos';
+
+export interface ServiceItem {
+  id: string;
+  number: string;
+  title: string;
+  category: Exclude<ServiceCategory, 'Todos'>;
+  audience: AudienceType;
+  shortDescription: string;
+  fullDescription: string;
+  priceLabel: string;
+  priceNote: string;
+  turnaround: string;
+  warranty: string;
+  featured?: boolean;
+  image?: string;
+  imageAlt?: string;
+  includes: string[];
+  idealFor: string;
+  faq: {
+    question: string;
+    answer: string;
+  };
+}
+
+export type BlogTopic =
+  | 'Todos'
+  | 'Windows'
+  | 'Hardware'
+  | 'Redes Wi-Fi'
+  | 'Seguridad'
+  | 'Mantenimiento';
+
+export interface BlogSection {
+  heading: string;
+  paragraphs: string[];
+  steps?: string[];
+  command?: {
+    label: string;
+    code: string;
+  };
+}
+
+export interface BlogArticle {
+  slug: string;
+  title: string;
+  seoDescription: string;
+  topic: Exclude<BlogTopic, 'Todos'>;
+  publishedDate: string;
+  isoDate: string;
+  readingMinutes: number;
+  author: string;
+  authorRole: string;
+  excerpt: string;
+  featured?: boolean;
+  image?: string;
+  imageAlt?: string;
+  difficulty: 'Básico' | 'Intermedio' | 'Avanzado';
+  sections: BlogSection[];
+  summaryTip: string;
+  relatedServiceId: string;
+  relatedZoneSlugs: string[];
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  audience?: AudienceType;
+}
+
+export interface InquiryRecord {
+  reference: string;
+  createdAt: string;
+  name: string;
+  email: string;
+  phone: string;
+  clientType: 'Particular' | 'Empresa';
+  serviceName: string;
+  urgency: string;
+  message: string;
+}
+
+export type ZoneRegion =
+  | 'Sierra Noroeste · A-6'
+  | 'Sierra Norte · M-607 / A-1'
+  | 'Madrid Capital · Eje Norte / A-6';
+
+export interface ServiceZone {
+  slug: string;
+  name: string;
+  region: ZoneRegion;
+  postalCodes: string;
+  travelNote: string;
+  seoTitle: string;
+  seoDescription: string;
+  h1: string;
+  summary: string;
+  localContext: string;
+  accessRoute: string;
+  responseEstimate: string;
+  homeTip: string;
+  businessTip: string;
+  commonNeeds: string[];
+  targetKeywords: string[];
+  localFaq: {
+    question: string;
+    answer: string;
+  }[];
+  includedTowns: string[];
+  nearbyZoneSlugs: string[];
+  relatedArticleSlugs: string[];
+}
+
+export type AppRoute =
+  | { page: 'home' }
+  | { page: 'particulares' }
+  | { page: 'empresas' }
+  | { page: 'zone'; slug: string }
+  | { page: 'blog' }
+  | { page: 'article'; slug: string }
+  | { page: 'contacto' };

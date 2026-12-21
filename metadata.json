@@ -1,0 +1,6 @@
+{
+  "name": "Norte Sistemas – Informática y Soporte Técnico Local",
+  "description": "Reparación de ordenadores, mantenimiento informático para pymes, redes Wi-Fi y blog de soporte técnico en Barcelona.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
