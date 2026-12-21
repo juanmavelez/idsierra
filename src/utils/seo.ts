@@ -1,6 +1,6 @@
 import type { BlogArticle, ServiceZone } from '../types/site';
 
-const SITE_ORIGIN = 'https://www.idsierra.com';
+const SITE_ORIGIN = 'https://www.idsierra.net';
 const DEFAULT_TITLE =
   'ID Sierra – Reparación de Ordenadores y Soporte Técnico en Galapagar y Sierra de Madrid';
 const DEFAULT_DESCRIPTION =

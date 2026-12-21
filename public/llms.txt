@@ -42,29 +42,29 @@ Ejemplos de municipios y zonas atendidas con frecuencia:
 - ¿Atendéis tanto a particulares como a empresas? Sí, con páginas y propuestas específicas para cada perfil.
 
 ## Páginas principales
-- Inicio: https://www.idsierra.com/
-- Sobre nosotros: https://www.idsierra.com/sobre-nosotros
-- Servicios para particulares: https://www.idsierra.com/particulares
-- Mantenimiento para empresas: https://www.idsierra.com/empresas
-- Blog de soporte técnico: https://www.idsierra.com/blog
-- Contacto y soporte remoto: https://www.idsierra.com/contacto
+- Inicio: https://www.idsierra.net/
+- Sobre nosotros: https://www.idsierra.net/sobre-nosotros
+- Servicios para particulares: https://www.idsierra.net/particulares
+- Mantenimiento para empresas: https://www.idsierra.net/empresas
+- Blog de soporte técnico: https://www.idsierra.net/blog
+- Contacto y soporte remoto: https://www.idsierra.net/contacto
 
 ## Guías técnicas publicadas
-- Cambio a SSD NVMe en portátiles lentos: https://www.idsierra.com/blog/cuando-cambiar-disco-duro-por-ssd-nvme
-- Mejora de señal Wi-Fi en viviendas y chalets: https://www.idsierra.com/blog/mejorar-cobertura-wifi-chalets-oficinas-sierra
-- Estrategia de copias de seguridad 3-2-1 contra ransomware: https://www.idsierra.com/blog/regla-copias-seguridad-3-2-1-pymes
-- Portátil que enciende pero no da imagen: https://www.idsierra.com/blog/solucionar-ordenador-no-enciende-windows
-- Mantenimiento térmico y limpieza interna de portátiles: https://www.idsierra.com/blog/mantenimiento-termico-portatil-sobrecalentamiento
-- Cómo detectar phishing y facturas falsas en pymes: https://www.idsierra.com/blog/detectar-phishing-facturas-falsas-pymes
+- Cambio a SSD NVMe en portátiles lentos: https://www.idsierra.net/blog/cuando-cambiar-disco-duro-por-ssd-nvme
+- Mejora de señal Wi-Fi en viviendas y chalets: https://www.idsierra.net/blog/mejorar-cobertura-wifi-chalets-oficinas-sierra
+- Estrategia de copias de seguridad 3-2-1 contra ransomware: https://www.idsierra.net/blog/regla-copias-seguridad-3-2-1-pymes
+- Portátil que enciende pero no da imagen: https://www.idsierra.net/blog/solucionar-ordenador-no-enciende-windows
+- Mantenimiento térmico y limpieza interna de portátiles: https://www.idsierra.net/blog/mantenimiento-termico-portatil-sobrecalentamiento
+- Cómo detectar phishing y facturas falsas en pymes: https://www.idsierra.net/blog/detectar-phishing-facturas-falsas-pymes
 
 ## Ejemplos de páginas por zona
-- https://www.idsierra.com/zonas/galapagar
-- https://www.idsierra.com/zonas/el-escorial-san-lorenzo
-- https://www.idsierra.com/zonas/collado-villalba
-- https://www.idsierra.com/zonas/torrelodones
-- https://www.idsierra.com/zonas/las-rozas-majadahonda
-- https://www.idsierra.com/zonas/madrid
-- https://www.idsierra.com/zonas/moralzarzal-alpedrete-guadarrama
-- https://www.idsierra.com/zonas/colmenar-viejo-tres-cantos
-- https://www.idsierra.com/zonas/soto-del-real-guadalix
-- https://www.idsierra.com/zonas/buitrago-sierra-norte
+- https://www.idsierra.net/zonas/galapagar
+- https://www.idsierra.net/zonas/el-escorial-san-lorenzo
+- https://www.idsierra.net/zonas/collado-villalba
+- https://www.idsierra.net/zonas/torrelodones
+- https://www.idsierra.net/zonas/las-rozas-majadahonda
+- https://www.idsierra.net/zonas/madrid
+- https://www.idsierra.net/zonas/moralzarzal-alpedrete-guadarrama
+- https://www.idsierra.net/zonas/colmenar-viejo-tres-cantos
+- https://www.idsierra.net/zonas/soto-del-real-guadalix
+- https://www.idsierra.net/zonas/buitrago-sierra-norte

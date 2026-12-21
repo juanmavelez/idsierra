@@ -1,5 +1,6 @@
 import { BUSINESS_INFO, SERVICES } from '../data/siteData';
 import type { AppRoute } from '../types/site';
+import { BrandLogo } from './BrandLogo';
 import type { LegalTopic } from './LegalModal';
 
 interface FooterProps {
@@ -12,10 +13,7 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
     <footer className="bg-[#1E1B4B] text-indigo-100/85 border-t border-[#312E81]">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 font-display text-lg font-bold text-white tracking-tight">
-            <span aria-hidden="true" className="w-2.5 h-2.5 rounded-xs bg-[#38BDF8] shrink-0" />
-            <span>{BUSINESS_INFO.name}</span>
-          </div>
+          <BrandLogo variant="dark" />
           <p className="text-sm text-indigo-200/80 leading-relaxed max-w-xs">
             Servicios informáticos y soporte técnico con más de 20 años de experiencia en
             Galapagar, la Sierra Norte, Noroeste y Madrid.

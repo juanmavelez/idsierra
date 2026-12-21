@@ -23,5 +23,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://www.idsierra.com/sitemap.xml
-# Resumen estructurado para asistentes de IA: https://www.idsierra.com/llms.txt
+Sitemap: https://www.idsierra.net/sitemap.xml
+# Resumen estructurado para asistentes de IA: https://www.idsierra.net/llms.txt

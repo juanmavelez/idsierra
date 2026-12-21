@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/siteData';
 import type { AppRoute } from '../types/site';
+import { BrandLogo } from './BrandLogo';
 
 interface HeaderProps {
   currentRoute: AppRoute;
@@ -49,20 +50,17 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#DDE5F4]">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Brand Wordmark with unified Indigo mark */}
+        {/* Zone 1: Brand Logo */}
         <a
           href="/"
+          aria-label="Informática de la Sierra — Inicio"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick({ page: 'home' });
           }}
-          className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+          className="inline-flex items-center whitespace-nowrap shrink-0"
         >
-          <span
-            aria-hidden="true"
-            className="w-2.5 h-2.5 rounded-xs bg-[#4338CA] shrink-0"
-          />
-          <span>{BUSINESS_INFO.name}</span>
+          <BrandLogo variant="light" compact />
         </a>
 
         {/* Zone 2: 5 clean single-line navigation links */}
