@@ -1,3 +1,5 @@
+import { SERVICE_ZONES } from '../data/locationsData';
+import { BLOG_ARTICLES, SERVICES } from '../data/siteData';
 import type { AppRoute } from '../types/site';
 
 export function parseRoute(pathname: string): AppRoute {
@@ -35,21 +37,21 @@ export function parseRoute(pathname: string): AppRoute {
   }
 
   const serviceMatch = clean.match(/^(?:\/es)?\/servicios\/([a-z0-9-]+)$/);
-  if (serviceMatch) {
+  if (serviceMatch && SERVICES.some((service) => service.id === serviceMatch[1])) {
     return { page: 'service', slug: serviceMatch[1] };
   }
 
   const zoneMatch = clean.match(/^(?:\/es)?\/zonas\/([a-z0-9-]+)$/);
-  if (zoneMatch) {
+  if (zoneMatch && SERVICE_ZONES.some((zone) => zone.slug === zoneMatch[1])) {
     return { page: 'zone', slug: zoneMatch[1] };
   }
 
   const articleMatch = clean.match(/^(?:\/es)?\/blog\/([a-z0-9-]+)$/);
-  if (articleMatch) {
+  if (articleMatch && BLOG_ARTICLES.some((article) => article.slug === articleMatch[1])) {
     return { page: 'article', slug: articleMatch[1] };
   }
 
-  return { page: 'home' };
+  return { page: 'notFound' };
 }
 
 export function buildPath(route: AppRoute, sectionId?: string): string {
@@ -90,6 +92,9 @@ export function buildPath(route: AppRoute, sectionId?: string): string {
       break;
     case 'legal':
       base = route.topic === 'privacidad' ? '/politica-de-privacidad' : '/aviso-legal';
+      break;
+    case 'notFound':
+      base = '/404';
       break;
   }
 

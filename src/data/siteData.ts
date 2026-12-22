@@ -63,6 +63,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'reparacion-mantenimiento',
     number: '01.',
     title: 'Reparación y mantenimiento de ordenadores y portátiles',
+    seoTitle: 'Reparación de ordenadores y portátiles | ID Sierra',
     category: 'Reparación',
     audience: 'Ambos',
     shortDescription:
@@ -91,6 +92,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'soporte-in-situ-remoto',
     number: '02.',
     title: 'Soporte técnico a domicilio y asistencia remota',
+    seoTitle: 'Soporte técnico a domicilio y asistencia remota | ID Sierra',
     category: 'Reparación',
     audience: 'Ambos',
     shortDescription:
@@ -119,6 +121,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'igualas-mantenimiento',
     number: '03.',
     title: 'Igualas y mantenimiento informático para empresas',
+    seoTitle: 'Igualas de mantenimiento informático para pymes | ID Sierra',
     category: 'Empresas',
     audience: 'Empresa',
     shortDescription:
@@ -147,6 +150,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'redes-cableado-estructurado',
     number: '04.',
     title: 'Instalación de redes Wi-Fi y cableado estructurado',
+    seoTitle: 'Instalación de Wi-Fi y cableado estructurado | ID Sierra',
     category: 'Redes y Seguridad',
     audience: 'Ambos',
     shortDescription:
@@ -175,6 +179,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'internet-comunicaciones',
     number: '05.',
     title: 'Internet y comunicaciones',
+    seoTitle: 'Internet, routers y VPN en la Sierra de Madrid | ID Sierra',
     category: 'Redes y Seguridad',
     audience: 'Empresa',
     shortDescription:
@@ -203,6 +208,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'nube-copias-seguridad',
     number: '06.',
     title: 'Servicios en la nube y copias de seguridad',
+    seoTitle: 'Servicios en la nube y copias de seguridad | ID Sierra',
     category: 'Datos y Nube',
     audience: 'Empresa',
     shortDescription:
@@ -231,6 +237,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'venta-asesoramiento-equipos',
     number: '07.',
     title: 'Venta y asesoramiento de equipos informáticos',
+    seoTitle: 'Venta y asesoramiento de equipos informáticos | ID Sierra',
     category: 'Reparación',
     audience: 'Particular',
     shortDescription:
@@ -259,6 +266,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'equipos-reacondicionados-montaje-medida',
     number: '08.',
     title: 'Equipos reacondicionados y montaje a medida',
+    seoTitle: 'Equipos reacondicionados y montaje a medida | ID Sierra',
     category: 'Reparación',
     audience: 'Ambos',
     shortDescription:
@@ -287,6 +295,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'recuperacion-avanzada-datos',
     number: '09.',
     title: 'Recuperación avanzada de datos',
+    seoTitle: 'Recuperación avanzada de datos en Galapagar | ID Sierra',
     category: 'Datos y Nube',
     audience: 'Ambos',
     shortDescription:
@@ -317,6 +326,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'cuando-cambiar-disco-duro-por-ssd-nvme',
     title: 'Cómo saber si tu portátil necesita un SSD NVMe antes de comprar otro',
+    seoTitle: 'Cómo saber si tu portátil lento necesita un SSD NVMe',
     seoDescription:
       'Señales claras para identificar si tu ordenador lento solo necesita un cambio a disco SSD NVMe o más memoria RAM. Guía práctica de soporte técnico de ID Sierra.',
     topic: 'Hardware',
@@ -369,6 +379,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'mejorar-cobertura-wifi-chalets-oficinas-sierra',
     title: 'Wi-Fi lento o con cortes en chalets y oficinas: 6 ajustes antes de cambiar de router',
+    seoTitle: 'Wi-Fi lento o con cortes: 6 ajustes sin cambiar de router',
     seoDescription:
       'Cómo diagnosticar interferencias Wi-Fi, elegir el canal correcto y cuándo instalar cableado estructurado o puntos de acceso en viviendas y oficinas.',
     topic: 'Redes Wi-Fi',
@@ -414,6 +425,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'regla-copias-seguridad-3-2-1-pymes',
     title: 'La regla 3-2-1 para copias de seguridad: evita perder datos por ransomware o avería',
+    seoTitle: 'Regla 3-2-1 de copias de seguridad para pymes y hogares',
     seoDescription:
       'Guía práctica para aplicar copias de seguridad 3-2-1 en pymes, autónomos y hogares: respaldo local, nube externa y pruebas de restauración.',
     topic: 'Seguridad',
@@ -458,6 +470,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'solucionar-ordenador-no-enciende-windows',
     title: 'Mi ordenador Windows no arranca o se queda en pantalla negra: checklist rápido',
+    seoTitle: 'Windows no arranca o pantalla negra: checklist rápido',
     seoDescription:
       'Comprobaciones seguras cuando un PC o portátil no enciende o muestra pantalla negra tras actualizar Windows.',
     topic: 'Windows',
@@ -506,6 +519,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'mantenimiento-termico-portatil-sobrecalentamiento',
     title: 'Ventilador muy ruidoso y calor excesivo: cada cuánto limpiar tu portátil',
+    seoTitle: 'Portátil ruidoso y caliente: cada cuánto limpiarlo',
     seoDescription:
       'Por qué se sobrecalienta un portátil, qué temperaturas son habituales y cuándo conviene realizar limpieza interna y cambio de pasta térmica.',
     topic: 'Mantenimiento',
@@ -544,6 +558,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'detectar-phishing-facturas-falsas-pymes',
     title: 'Cómo detectar correos de phishing y facturas falsas antes de hacer clic',
+    seoTitle: 'Cómo detectar correos de phishing y facturas falsas',
     seoDescription:
       'Recomendaciones prácticas de ciberseguridad para pymes y particulares frente a fraudes por correo electrónico, suplantación de bancos y enlaces maliciosos.',
     topic: 'Seguridad',

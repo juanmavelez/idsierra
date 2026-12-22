@@ -28,6 +28,7 @@ export function getAllPrerenderRoutes(): AppRoute[] {
     { page: 'contacto' },
     { page: 'legal', topic: 'aviso' },
     { page: 'legal', topic: 'privacidad' },
+    { page: 'notFound' },
   ];
 }
 
@@ -113,75 +114,45 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-export function getSitemapXml(lastmodDate = new Date().toISOString().slice(0, 10)): string {
-  const entries: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [
-    { loc: `${BUSINESS_INFO.domain}/`, lastmod: lastmodDate, changefreq: 'weekly', priority: '1.0' },
-    {
-      loc: `${BUSINESS_INFO.domain}/sobre-nosotros`,
-      lastmod: lastmodDate,
-      changefreq: 'monthly',
-      priority: '0.9',
-    },
-    {
-      loc: `${BUSINESS_INFO.domain}/particulares`,
-      lastmod: lastmodDate,
-      changefreq: 'monthly',
-      priority: '0.9',
-    },
-    {
-      loc: `${BUSINESS_INFO.domain}/empresas`,
-      lastmod: lastmodDate,
-      changefreq: 'monthly',
-      priority: '0.9',
-    },
-    {
-      loc: `${BUSINESS_INFO.domain}/servicios`,
-      lastmod: lastmodDate,
-      changefreq: 'monthly',
-      priority: '0.9',
-    },
+export function getSitemapXml(): string {
+  const latestArticleDate = BLOG_ARTICLES.map((article) => article.isoDate).sort().at(-1);
+  const entries: { loc: string; lastmod?: string; changefreq: string; priority: string }[] = [
+    { loc: `${BUSINESS_INFO.domain}/`, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${BUSINESS_INFO.domain}/sobre-nosotros`, changefreq: 'monthly', priority: '0.9' },
+    { loc: `${BUSINESS_INFO.domain}/particulares`, changefreq: 'monthly', priority: '0.9' },
+    { loc: `${BUSINESS_INFO.domain}/empresas`, changefreq: 'monthly', priority: '0.9' },
+    { loc: `${BUSINESS_INFO.domain}/servicios`, changefreq: 'monthly', priority: '0.9' },
     ...SERVICES.map((service) => ({
       loc: `${BUSINESS_INFO.domain}/servicios/${service.id}`,
-      lastmod: lastmodDate,
       changefreq: 'monthly',
       priority: '0.8',
     })),
-    {
-      loc: `${BUSINESS_INFO.domain}/zonas`,
-      lastmod: lastmodDate,
-      changefreq: 'monthly',
-      priority: '0.9',
-    },
+    { loc: `${BUSINESS_INFO.domain}/zonas`, changefreq: 'monthly', priority: '0.9' },
     ...SERVICE_ZONES.map((zone) => ({
       loc: `${BUSINESS_INFO.domain}/zonas/${zone.slug}`,
-      lastmod: lastmodDate,
       changefreq: 'monthly',
       priority: '0.8',
     })),
     {
       loc: `${BUSINESS_INFO.domain}/blog`,
-      lastmod: lastmodDate,
+      lastmod: latestArticleDate,
       changefreq: 'weekly',
       priority: '0.9',
     },
     ...BLOG_ARTICLES.map((article) => ({
       loc: `${BUSINESS_INFO.domain}/blog/${article.slug}`,
-      lastmod: article.isoDate || lastmodDate,
+      lastmod: article.isoDate,
       changefreq: 'yearly',
       priority: '0.7',
     })),
-    {
-      loc: `${BUSINESS_INFO.domain}/contacto`,
-      lastmod: lastmodDate,
-      changefreq: 'monthly',
-      priority: '0.9',
-    },
+    { loc: `${BUSINESS_INFO.domain}/contacto`, changefreq: 'monthly', priority: '0.9' },
   ];
 
-  const urlNodes = entries.map(
-    (entry) =>
-      `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`
-  );
+  // lastmod only where the date is real: a build date on every URL teaches crawlers to ignore it
+  const urlNodes = entries.map((entry) => {
+    const lastmod = entry.lastmod ? `\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>` : '';
+    return `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>${lastmod}\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`;
+  });
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlNodes.join('\n')}\n</urlset>\n`;
 }
