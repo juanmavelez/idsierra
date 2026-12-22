@@ -11,6 +11,7 @@ export interface ServiceItem {
   id: string;
   number: string;
   title: string;
+  seoTitle: string;
   category: Exclude<ServiceCategory, 'Todos'>;
   audience: AudienceType;
   shortDescription: string;
@@ -51,6 +52,7 @@ export interface BlogSection {
 export interface BlogArticle {
   slug: string;
   title: string;
+  seoTitle: string;
   seoDescription: string;
   topic: Exclude<BlogTopic, 'Todos'>;
   publishedDate: string;
@@ -119,4 +121,5 @@ export type AppRoute =
   | { page: 'blog' }
   | { page: 'article'; slug: string }
   | { page: 'contacto' }
-  | { page: 'legal'; topic: 'aviso' | 'privacidad' };
+  | { page: 'legal'; topic: 'aviso' | 'privacidad' }
+  | { page: 'notFound' };

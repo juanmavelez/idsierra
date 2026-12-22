@@ -137,10 +137,9 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
   switch (route.page) {
     case 'home': {
       return {
-        title:
-          'ID Sierra (Informática de la Sierra) – Reparación de Ordenadores y Soporte Técnico en Galapagar y Sierra de Madrid',
+        title: 'Reparación de ordenadores en Galapagar y Sierra | ID Sierra',
         description:
-          'Reparación de ordenadores, mantenimiento informático para empresas, redes Wi-Fi, recuperación de datos, equipos reacondicionados y soporte remoto con Splashtop SOS en Galapagar, la Sierra de Madrid y toda la Comunidad de Madrid.',
+          'Reparación de ordenadores, mantenimiento informático para empresas, redes Wi-Fi y recuperación de datos en Galapagar y la Sierra de Madrid. Soporte remoto.',
         canonicalUrl: `${SITE_ORIGIN}/`,
         robots: defaultRobots,
         ogType: 'website',
@@ -176,9 +175,9 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
 
     case 'about': {
       const description =
-        'Conoce a Informática de la Sierra (ID Sierra) en Galapagar (Calle Ónice, 24): más de 20 años reparando ordenadores y dando soporte técnico cercano sin desplazamiento local.';
+        'Conoce a Informática de la Sierra (ID Sierra) en Galapagar: más de 20 años reparando ordenadores y dando soporte técnico cercano sin desplazamiento local.';
       return {
-        title: 'Sobre nosotros · Más de 20 años en Galapagar y Sierra de Madrid | ID Sierra',
+        title: 'Sobre nosotros: más de 20 años en Galapagar | ID Sierra',
         description,
         canonicalUrl,
         robots: defaultRobots,
@@ -213,7 +212,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
       const description =
         'Informático a domicilio en Galapagar, El Escorial, Villalba, Torrelodones y Madrid Norte. Reparación de PC y portátiles, cambio a SSD, virus y Wi-Fi en casa.';
       return {
-        title: 'Reparación de ordenadores para particulares en la Sierra y Madrid | ID Sierra',
+        title: 'Reparación de ordenadores para particulares | ID Sierra',
         description,
         canonicalUrl,
         robots: defaultRobots,
@@ -245,9 +244,9 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
 
     case 'empresas': {
       const description =
-        'Igualas de mantenimiento informático, redes, cableado estructurado, copias de seguridad 3-2-1 y soporte prioritario 7 días para pymes en Galapagar, Villalba, Las Rozas, Tres Cantos y Madrid.';
+        'Igualas de mantenimiento informático, redes, copias de seguridad 3-2-1 y soporte prioritario 7 días para pymes en Galapagar, Villalba, Las Rozas y Madrid.';
       return {
-        title: 'Mantenimiento informático para empresas en la Sierra y Madrid | ID Sierra',
+        title: 'Mantenimiento informático para empresas | ID Sierra',
         description,
         canonicalUrl,
         robots: defaultRobots,
@@ -279,9 +278,9 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
 
     case 'services': {
       const description =
-        'Catálogo completo de servicios informáticos de ID Sierra en Galapagar y Madrid: reparación de PC, igualas de mantenimiento, redes Wi-Fi, recuperación de datos y nube.';
+        'Servicios informáticos de ID Sierra en Galapagar y Madrid: reparación de PC, igualas de mantenimiento, redes Wi-Fi, recuperación de datos y nube.';
       return {
-        title: 'Servicios informáticos en Galapagar, Sierra de Madrid y remoto | ID Sierra',
+        title: 'Servicios informáticos en Galapagar y Madrid | ID Sierra',
         description,
         canonicalUrl,
         robots: defaultRobots,
@@ -324,7 +323,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
       const service = SERVICES.find((s) => s.id === route.slug) || SERVICES[0];
       const serviceUrl = `${SITE_ORIGIN}/servicios/${service.id}`;
       return {
-        title: `${service.title} en Galapagar y Sierra de Madrid | ID Sierra`,
+        title: service.seoTitle,
         description: service.shortDescription,
         canonicalUrl: serviceUrl,
         robots: defaultRobots,
@@ -380,9 +379,9 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
 
     case 'zones': {
       const description =
-        'Zonas de cobertura de ID Sierra (Informática de la Sierra): Galapagar, Collado Villalba, El Escorial, Torrelodones, Las Rozas, Majadahonda, Tres Cantos, Sierra Norte y Madrid.';
+        'Zonas de cobertura de ID Sierra: Galapagar, Collado Villalba, El Escorial, Torrelodones, Las Rozas, Majadahonda, Tres Cantos, Sierra Norte y Madrid.';
       return {
-        title: 'Zonas de cobertura técnica en la Sierra y Comunidad de Madrid | ID Sierra',
+        title: 'Zonas de cobertura en la Sierra y Madrid | ID Sierra',
         description,
         canonicalUrl,
         robots: defaultRobots,
@@ -476,7 +475,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
       const description =
         'Guías prácticas escritas por técnicos de ID Sierra para resolver problemas de Windows, SSD, redes Wi-Fi, copias de seguridad y seguridad en casa o empresa.';
       return {
-        title: 'Blog de soporte técnico informático y guías paso a paso | ID Sierra',
+        title: 'Blog de soporte técnico y guías paso a paso | ID Sierra',
         description,
         canonicalUrl,
         robots: defaultRobots,
@@ -512,7 +511,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
       const articleUrl = `${SITE_ORIGIN}/blog/${article.slug}`;
       const imageUrl = resolveAssetUrl(article.image);
       return {
-        title: `${article.title} | ID Sierra`,
+        title: article.seoTitle,
         description: article.seoDescription,
         canonicalUrl: articleUrl,
         robots: defaultRobots,
@@ -532,11 +531,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
               dateModified: article.isoDate,
               inLanguage: 'es-ES',
               mainEntityOfPage: articleUrl,
-              author: {
-                '@type': 'Organization',
-                '@id': ORG_ID,
-                name: article.author,
-              },
+              author: { '@id': ORG_ID },
               publisher: { '@id': ORG_ID },
               articleSection: article.topic,
               timeRequired: `PT${article.readingMinutes}M`,
@@ -560,10 +555,9 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
     }
 
     case 'contacto': {
-      const description =
-        'Contacta con ID Sierra (Informática de la Sierra) en Galapagar (tel. 616 99 17 41, soporte@idsierra.net). Asistencia técnica a domicilio sin desplazamiento local, soporte remoto y presupuesto para empresas.';
+      const description = `Contacta con ID Sierra en Galapagar: tel. ${BUSINESS_INFO.phoneDisplay} o ${BUSINESS_INFO.email}. Asistencia a domicilio, soporte remoto y presupuesto para empresas.`;
       return {
-        title: 'Contacto y soporte remoto en Galapagar y Sierra de Madrid | ID Sierra',
+        title: 'Contacto y soporte remoto en Galapagar | ID Sierra',
         description,
         canonicalUrl,
         robots: defaultRobots,
@@ -627,6 +621,22 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
               ],
             },
           ],
+        },
+      };
+    }
+
+    case 'notFound': {
+      return {
+        title: 'Página no encontrada | ID Sierra',
+        description: 'La página que buscas no existe o ha cambiado de dirección.',
+        canonicalUrl,
+        robots: 'noindex, follow',
+        ogType: 'website',
+        ogImage: DEFAULT_OG_IMAGE,
+        ogImageAlt: DEFAULT_OG_ALT,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [buildOrganizationJsonLd()],
         },
       };
     }

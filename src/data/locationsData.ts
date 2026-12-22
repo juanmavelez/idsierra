@@ -7,9 +7,9 @@ export const SERVICE_ZONES: ServiceZone[] = [
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28260',
     travelNote: 'Base operativa · desplazamiento gratuito',
-    seoTitle: 'Reparación de ordenadores y soporte informático en Galapagar | ID Sierra',
+    seoTitle: 'Reparación de ordenadores en Galapagar | ID Sierra',
     seoDescription:
-      'Servicio técnico informático en Galapagar (28260): reparación de ordenadores y portátiles, redes Wi-Fi, mantenimiento para empresas y soporte a domicilio sin coste de desplazamiento.',
+      'Servicio técnico informático en Galapagar (28260): reparación de ordenadores y portátiles, redes Wi-Fi y soporte a domicilio sin coste de desplazamiento.',
     h1: 'Reparación de ordenadores y soporte informático en Galapagar',
     summary:
       'Nuestra base está en Calle Ónice, 24 (Galapagar), lo que nos permite dar la respuesta más rápida a vecinos, urbanizaciones y negocios del municipio.',
@@ -58,9 +58,9 @@ export const SERVICE_ZONES: ServiceZone[] = [
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28280 · 28200',
     travelNote: 'Cobertura habitual sin sobrecoste',
-    seoTitle: 'Reparar ordenador en El Escorial y San Lorenzo | Servicio técnico ID Sierra',
+    seoTitle: 'Reparar ordenador en El Escorial y San Lorenzo | ID Sierra',
     seoDescription:
-      '¿Necesitas reparar tu ordenador en El Escorial o San Lorenzo de El Escorial? Asistencia técnica a domicilio sin sobrecoste, ampliación SSD, redes Wi-Fi y mantenimiento para empresas.',
+      '¿Necesitas reparar tu ordenador en El Escorial o San Lorenzo? Asistencia a domicilio sin sobrecoste, ampliación SSD, redes Wi-Fi y mantenimiento para empresas.',
     h1: 'Reparar ordenador y soporte técnico en El Escorial y San Lorenzo',
     summary:
       'Soporte informático directo para viviendas, despachos, hostelería y comercios en ambos municipios y Las Zorreras.',
@@ -114,9 +114,9 @@ export const SERVICE_ZONES: ServiceZone[] = [
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28400',
     travelNote: 'Desplazamiento gratuito desde Galapagar',
-    seoTitle: 'Reparación de ordenadores en Collado Villalba | Soporte IT | ID Sierra',
+    seoTitle: 'Reparación de ordenadores en Collado Villalba | ID Sierra',
     seoDescription:
-      'Reparación de portátiles y PC, cableado estructurado e igualas de mantenimiento informático en Collado Villalba (28400) para empresas, Polígono P-29 y particulares.',
+      'Reparación de portátiles y PC, cableado estructurado e igualas de mantenimiento en Collado Villalba (28400) para empresas, Polígono P-29 y particulares.',
     h1: 'Reparación de ordenadores y soporte informático en Collado Villalba',
     summary:
       'Cobertura directa para el tejido comercial, despachos, el Polígono P-29 y viviendas de Collado Villalba.',
@@ -165,7 +165,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28250',
     travelNote: 'Desplazamiento gratuito',
-    seoTitle: 'Informático a domicilio y reparación de ordenadores en Torrelodones | ID Sierra',
+    seoTitle: 'Informático a domicilio en Torrelodones | ID Sierra',
     seoDescription:
       'Reparación de ordenadores, redes Wi-Fi para chalets y soporte informático en Torrelodones (28250). Asistencia presencial sin desplazamiento y soporte remoto.',
     h1: 'Informático a domicilio y reparación de ordenadores en Torrelodones',
@@ -216,7 +216,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28230 – 28232 · 28220',
     travelNote: 'Atención a empresas y domicilios',
-    seoTitle: 'Mantenimiento y reparación de ordenadores en Las Rozas y Majadahonda | ID Sierra',
+    seoTitle: 'Soporte informático en Las Rozas y Majadahonda | ID Sierra',
     seoDescription:
       'Soporte informático, redes empresariales, nube y reparación de ordenadores en Las Rozas y Majadahonda. Atención presencial y remota para pymes y particulares.',
     h1: 'Mantenimiento informático y reparación en Las Rozas y Majadahonda',
@@ -267,9 +267,9 @@ export const SERVICE_ZONES: ServiceZone[] = [
     region: 'Madrid Capital · Eje Norte / A-6',
     postalCodes: '28023 · 28034 · 28035 · 28049 · 28050',
     travelNote: 'Remoto en toda la ciudad · presencial norte/A-6',
-    seoTitle: 'Soporte informático y reparación de ordenadores en Madrid Norte y A-6 | ID Sierra',
+    seoTitle: 'Soporte informático en Madrid Norte y A-6 | ID Sierra',
     seoDescription:
-      'Soporte informático para empresas y particulares en Madrid (Moncloa-Aravaca, Fuencarral, Las Tablas, Sanchinarro, Mirasierra y Tetuán). Asistencia remota rápida y visita concertada.',
+      'Soporte informático para empresas y particulares en Madrid (Moncloa-Aravaca, Fuencarral, Las Tablas, Sanchinarro y Tetuán). Soporte remoto y visita concertada.',
     h1: 'Soporte informático y mantenimiento en Madrid (corredor Norte y A-6)',
     summary:
       'Atención ágil para pymes, despachos y particulares de Madrid conectados con nuestros ejes A-6 y M-607, con soporte remoto inmediato en toda la capital.',
@@ -324,7 +324,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28411 · 28430 · 28440',
     travelNote: 'Cobertura Sierra Alta · consulta cita',
-    seoTitle: 'Reparación de ordenadores en Moralzarzal, Alpedrete y Guadarrama | ID Sierra',
+    seoTitle: 'Reparar ordenador en Moralzarzal, Alpedrete y Guadarrama',
     seoDescription:
       'Técnico informático a domicilio en Moralzarzal, Alpedrete, Guadarrama y Cercedilla. Reparación de PC y portátiles, redes Wi-Fi y mantenimiento para negocios.',
     h1: 'Reparación de ordenadores en Moralzarzal, Alpedrete y Guadarrama',
@@ -375,7 +375,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
     region: 'Sierra Norte · M-607 / A-1',
     postalCodes: '28770 · 28760',
     travelNote: 'Soporte empresas y cita previa presencial',
-    seoTitle: 'Soporte y mantenimiento informático en Colmenar Viejo y Tres Cantos | ID Sierra',
+    seoTitle: 'Informático en Colmenar Viejo y Tres Cantos | ID Sierra',
     seoDescription:
       'Mantenimiento informático para pymes, redes, nube y reparación de equipos en Colmenar Viejo y Tres Cantos (eje M-607). Soporte remoto y presencial.',
     h1: 'Mantenimiento informático y reparación en Colmenar Viejo y Tres Cantos',
@@ -426,7 +426,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
     region: 'Sierra Norte · M-607 / A-1',
     postalCodes: '28791 · 28794',
     travelNote: 'Soporte remoto + visita programada',
-    seoTitle: 'Informática y soporte técnico en Soto del Real y Guadalix | ID Sierra',
+    seoTitle: 'Soporte informático en Soto del Real y Guadalix | ID Sierra',
     seoDescription:
       'Reparación de ordenadores, redes Wi-Fi, copias de seguridad y soporte técnico para empresas y viviendas en Soto del Real, Miraflores y Guadalix de la Sierra.',
     h1: 'Informática y soporte técnico en Soto del Real y Guadalix de la Sierra',
@@ -472,7 +472,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
     region: 'Sierra Norte · M-607 / A-1',
     postalCodes: '28730 · 28720 – 28750',
     travelNote: 'Prioridad soporte remoto + desplazamiento concertado',
-    seoTitle: 'Soporte informático y redes en Buitrago y Sierra Norte de Madrid | ID Sierra',
+    seoTitle: 'Soporte informático en Buitrago y Sierra Norte | ID Sierra',
     seoDescription:
       'Soporte informático remoto y presencial concertado para pymes, comercios y particulares en Buitrago del Lozoya, El Molar, Venturada y la Sierra Norte de Madrid.',
     h1: 'Soporte informático y redes en Buitrago y la Sierra Norte de Madrid',

@@ -14,6 +14,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomeHero } from './components/HomeHero';
 import { LegalPageView } from './components/LegalPageView';
+import { NotFoundPageView } from './components/NotFoundPageView';
 import { PageHeader } from './components/PageHeader';
 import { ServicePageView } from './components/ServicePageView';
 import { ServicesIndexPageView } from './components/ServicesIndexPageView';
@@ -222,6 +223,8 @@ export default function App({ initialRoute }: AppProps) {
         {route.page === 'legal' && (
           <LegalPageView topic={route.topic} onNavigate={navigate} />
         )}
+
+        {route.page === 'notFound' && <NotFoundPageView onNavigate={navigate} />}
         {route.page !== 'contacto' && route.page !== 'legal' && (
           <ClosingBand onNavigate={navigate} />
         )}

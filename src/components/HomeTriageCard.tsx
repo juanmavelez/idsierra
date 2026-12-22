@@ -20,7 +20,7 @@ const SYMPTOMS = [
       'Clonamos tu disco actual a un SSD NVMe y ampliamos RAM conservando tus documentos, fotos, correo y certificados digitales sin reinstalar desde cero.',
   },
   {
-    id: 'No enciende / pantalla negra',
+    id: 'No enciende',
     serviceId: 'reparacion-mantenimiento',
     clientType: 'Particular' as const,
     badge: '24 – 72 h · Diagnóstico en banco',
@@ -29,7 +29,7 @@ const SYMPTOMS = [
       'Diagnosticamos alimentación, memoria y arranque antes de sustituir piezas. Si no compensa reparar frente a un equipo nuevo o reacondicionado, te lo indicamos.',
   },
   {
-    id: 'Wi-Fi débil en chalet',
+    id: 'Wi-Fi débil',
     serviceId: 'redes-cableado-estructurado',
     clientType: 'Particular' as const,
     badge: '1 – 2 jornadas · Estudio in situ',
@@ -66,22 +66,19 @@ export function HomeTriageCard({ onNavigate, onRequestService }: HomeTriageCardP
   const matchedService = SERVICES.find((s) => s.id === activeCase.serviceId) || SERVICES[0];
 
   return (
-    <div className="bg-white text-[#0F172A] rounded-3xl p-6 sm:p-8 shadow-[0_24px_60px_rgba(2,6,23,0.45)]">
+    <div className="bg-white text-[#0F172A] rounded-3xl p-5 sm:p-6 shadow-[0_24px_60px_rgba(2,6,23,0.45)]">
       <div className="text-[15px] font-bold text-[#047857]">Diagnóstico rápido</div>
       <h2
         id="soluciones-heading"
-        className="mt-1.5 text-[26px] leading-[1.15] tracking-[-0.02em] font-bold"
+        className="mt-1 text-[22px] leading-[1.2] tracking-[-0.02em] font-bold"
       >
         ¿Qué problema quieres resolver hoy?
       </h2>
-      <p className="mt-2 text-[15px] leading-relaxed text-[#475569]">
-        Selecciona tu situación para ver plazo habitual, modalidad de atención y presupuesto previo.
-      </p>
 
       <div
         role="group"
         aria-label="Seleccionar síntoma o necesidad informática"
-        className="mt-5 flex flex-wrap gap-2"
+        className="mt-4 flex flex-wrap gap-2"
       >
         {SYMPTOMS.map((symptom) => {
           const isActive = symptom.id === selectedSymptom;
@@ -91,7 +88,7 @@ export function HomeTriageCard({ onNavigate, onRequestService }: HomeTriageCardP
               type="button"
               aria-pressed={isActive}
               onClick={() => setSelectedSymptom(symptom.id)}
-              className={`min-h-11 px-4 rounded-full text-[15px] font-semibold cursor-pointer transition-colors ${
+              className={`min-h-11 lg:min-h-10 px-3.5 rounded-full text-[15px] font-semibold cursor-pointer transition-colors ${
                 isActive
                   ? 'bg-[#0F172A] text-white'
                   : 'bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0]'
@@ -103,24 +100,41 @@ export function HomeTriageCard({ onNavigate, onRequestService }: HomeTriageCardP
         })}
       </div>
 
-      <div role="status" aria-live="polite" className="mt-5 rounded-2xl bg-[#EFF6FF] p-5 sm:p-[22px]">
-        <div className="text-[15px] font-bold text-[#1D4ED8]">{activeCase.badge}</div>
-        <p className="mt-2.5 text-base leading-relaxed">{activeCase.summary}</p>
-        <div className="mt-3 flex items-start gap-2 text-[15px] leading-snug text-[#334155]">
-          <Check
-            className="w-[18px] h-[18px] shrink-0 mt-0.5 text-[#047857]"
-            strokeWidth={2.4}
-            aria-hidden="true"
-          />
-          <span>{activeCase.channel}</span>
-        </div>
+      {/* Every case shares one grid cell, so the card keeps the height of the longest one. */}
+      <div className="mt-4 grid">
+        {SYMPTOMS.map((symptom) => {
+          const isActive = symptom.id === selectedSymptom;
+          return (
+            <div
+              key={symptom.id}
+              aria-hidden={!isActive}
+              className={`col-start-1 row-start-1 rounded-2xl bg-[#EFF6FF] p-4 sm:p-[18px] ${
+                isActive ? '' : 'invisible'
+              }`}
+            >
+              <div className="text-[15px] font-bold text-[#1D4ED8]">{symptom.badge}</div>
+              <p className="mt-2 text-[15px] leading-normal">{symptom.summary}</p>
+              <div className="mt-2 flex items-start gap-2 text-[15px] leading-snug text-[#334155]">
+                <Check
+                  className="w-[18px] h-[18px] shrink-0 mt-0.5 text-[#047857]"
+                  strokeWidth={2.4}
+                  aria-hidden="true"
+                />
+                <span>{symptom.channel}</span>
+              </div>
+            </div>
+          );
+        })}
       </div>
+      <p role="status" className="sr-only">
+        {activeCase.id}: {activeCase.badge}
+      </p>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
         <button
           type="button"
           onClick={() => onRequestService(matchedService, activeCase.clientType)}
-          className={buttonClass({ kind: 'primary', size: 'lg' })}
+          className={buttonClass({ kind: 'primary', size: 'md' })}
         >
           <span>Consultar este caso</span>
           <ForwardArrow className="w-[18px] h-[18px]" />

@@ -19,26 +19,30 @@ function metricClass(index: number): string {
 export function HomeHero({ onNavigate, onRequestService }: HomeHeroProps) {
   return (
     <>
-      <section aria-labelledby="hero-heading" className="bg-[#0F172A] text-white">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-10 md:pt-[72px] pb-6 md:pb-10 flex flex-wrap items-center gap-x-12 gap-y-10">
-          <div className="flex-[1_1_520px] min-w-0">
+      {/* 69px is the sticky header, so the hero ends at the bottom of the first screen. */}
+      <section
+        aria-labelledby="hero-heading"
+        className="bg-[#0F172A] text-white flex flex-col lg:min-h-[min(calc(100svh-69px),860px)]"
+      >
+        <div className="flex-1 w-full max-w-[1200px] mx-auto px-5 md:px-8 pt-8 pb-6 lg:py-[clamp(12px,2.5vh,56px)] grid items-center gap-8 lg:grid-cols-2 xl:gap-x-12 xl:grid-cols-[1.1fr_1fr]">
+          <div className="min-w-0">
             <div className="flex items-center gap-2.5 text-base font-semibold text-[#6EE7B7]">
               <span aria-hidden="true" className="w-2.5 h-2.5 rounded-[3px] bg-[#10B981]" />
               Galapagar y Sierra de Madrid · desde 2004
             </div>
             <h1
               id="hero-heading"
-              className="mt-5 text-[clamp(34px,4.6vw,62px)] leading-[1.04] tracking-[-0.03em] font-extrabold"
+              className="mt-4 text-[clamp(34px,min(4.4vw,7.4vh),60px)] leading-[1.04] tracking-[-0.03em] font-extrabold text-balance"
             >
               Reparación de ordenadores y soporte técnico{' '}
               <span className="text-[#7DD3FC]">en la Sierra y Madrid</span>
             </h1>
-            <p className="mt-5 max-w-[54ch] text-lg md:text-[19px] leading-relaxed text-[#CBD5E1]">
+            <p className="mt-4 max-w-[58ch] text-base md:text-[17px] leading-[1.6] text-[#CBD5E1]">
               En {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}) reparamos tu portátil o PC,
               ampliamos a SSD sin borrar tus datos, estabilizamos redes Wi-Fi y llevamos el
               mantenimiento IT de empresas. Trato directo sin centralitas.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <AppLink
                 route={{ page: 'contacto' }}
                 onNavigate={onNavigate}
@@ -49,12 +53,12 @@ export function HomeHero({ onNavigate, onRequestService }: HomeHeroProps) {
               </AppLink>
               <WhatsAppButton onDark />
             </div>
-            <div className="mt-5">
+            <div className="mt-4 lg:hidden">
               <PhoneLine onDark />
             </div>
           </div>
 
-          <div className="flex-[1_1_420px] max-w-[520px] min-w-0">
+          <div className="min-w-0 w-full max-w-[560px]">
             <HomeTriageCard onNavigate={onNavigate} onRequestService={onRequestService} />
           </div>
         </div>
