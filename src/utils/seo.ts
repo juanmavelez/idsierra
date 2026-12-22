@@ -5,7 +5,8 @@ import { buildPath } from './router';
 
 export const SITE_ORIGIN = 'https://www.idsierra.net';
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
-const DEFAULT_OG_ALT = 'Informática de la Sierra (ID Sierra) – Soporte técnico en Galapagar y Madrid';
+const DEFAULT_OG_ALT =
+  'ID Sierra (Informática de la Sierra) – Reparación de ordenadores, redes Wi-Fi y soporte IT en Galapagar y Sierra de Madrid';
 const ORG_ID = `${SITE_ORIGIN}/#organization`;
 const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 

@@ -152,7 +152,7 @@ export default function App({ initialRoute }: AppProps) {
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#10B981]/15 text-[#6EE7B7] border border-[#10B981]/30">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
-                        <span>Taller en Galapagar · Calle Ónice, 24</span>
+                        <span>Base en Galapagar · Con cita previa</span>
                       </span>
                       <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-[#E2E8F0] border border-white/15">
                         0 € desplazamiento local

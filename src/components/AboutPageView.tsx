@@ -53,7 +53,7 @@ const WORK_MODES = [
   {
     number: '02.',
     icon: MapPin,
-    title: 'En nuestra base de Galapagar (Calle Ónice, 24, Bajo)',
+    title: 'En nuestra base de Galapagar (con cita previa)',
     description:
       'Contamos con banco de taller para averías de placa base, fuentes, limpieza térmica interna, recuperación lógica de discos, equipos reacondicionados y montaje a medida.',
   },
@@ -91,7 +91,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6">
               <p className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">
-                {BUSINESS_INFO.address} · {BUSINESS_INFO.cityLine}
+                {BUSINESS_INFO.address} · {BUSINESS_INFO.cityLine} · Cita previa
               </p>
               <h1 className="mt-4 text-[clamp(2rem,3.6vw,3rem)] font-bold tracking-tight text-[#0F172A] leading-[1.1]">
                 Más de 20 años reparando ordenadores en la Sierra de Madrid

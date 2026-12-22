@@ -115,13 +115,16 @@ export function ContactSection({
                   <MapPin className="w-5 h-5 text-[#059669] mt-0.5 shrink-0" aria-hidden="true" />
                   <div>
                     <div className="text-[15px] font-semibold text-[#0F172A]">
-                      Taller y base operativa
+                      Base operativa (con cita previa)
                     </div>
                     <address className="not-italic mt-1 text-sm text-[#334155] leading-relaxed">
                       {BUSINESS_INFO.address}
                       <br />
                       {BUSINESS_INFO.cityLine}
                     </address>
+                    <p className="mt-1 text-xs text-[#475569]">
+                      Atención presencial con cita previa o recogida y entrega.
+                    </p>
                   </div>
                 </div>
 

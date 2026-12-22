@@ -35,7 +35,7 @@ export const BUSINESS_INFO = {
     lng: -4.0311901,
   },
   accessNote:
-    'Asistencia técnica a domicilio e in situ sin coste de desplazamiento en Galapagar y área cercana de la Sierra Noroeste de Madrid.',
+    'Asistencia técnica a domicilio e in situ sin coste de desplazamiento en Galapagar y área cercana, más recogida o atención presencial en base con cita previa.',
   serviceAreas: [
     'Galapagar',
     'Torrelodones',
