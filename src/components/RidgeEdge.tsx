@@ -36,7 +36,7 @@ export function RidgeEdge({ variant, to = 'white' }: RidgeEdgeProps) {
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="block w-full h-12 md:h-[120px] -mb-px"
+        className="block w-full h-12 md:h-[clamp(44px,10vh,120px)] -mb-px"
       >
         <path
           d="M0 120 L0 62 L180 22 L320 70 L520 12 L680 64 L860 20 L1010 62 L1180 10 L1330 52 L1440 28 L1440 120 Z"
