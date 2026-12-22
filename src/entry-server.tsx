@@ -73,7 +73,7 @@ export function getLlmsFullMarkdown(): string {
       `- Resumen: ${service.fullDescription}`,
       `- Incluye:`,
       ...service.includes.map((item) => `  - ${item}`),
-      `- Pregunta frecuente: ${service.faq.question} -> ${service.faq.answer}`,
+      ...service.faqs.map((item) => `- Pregunta frecuente: ${item.question} -> ${item.answer}`),
       ''
     );
   }

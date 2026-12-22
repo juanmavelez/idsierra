@@ -348,16 +348,14 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
             },
             {
               '@type': 'FAQPage',
-              mainEntity: [
-                {
-                  '@type': 'Question',
-                  name: service.faq.question,
-                  acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: service.faq.answer,
-                  },
+              mainEntity: service.faqs.map((item) => ({
+                '@type': 'Question',
+                name: item.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: item.answer,
                 },
-              ],
+              })),
             },
             {
               '@type': 'BreadcrumbList',

@@ -32,15 +32,48 @@ export function ServicePageView({
   const relatedArticles = BLOG_ARTICLES.filter(
     (article) => article.relatedServiceId === service.id
   );
-  const siblingServices = SERVICES.filter((item) => item.id !== service.id).slice(0, 3);
+  const relevance = (item: ServiceItem) =>
+    (item.category === service.category ? 4 : 0) +
+    (item.audience === service.audience
+      ? 2
+      : item.audience === 'Ambos' || service.audience === 'Ambos'
+        ? 1
+        : 0);
+  const siblingServices = SERVICES.filter((item) => item.id !== service.id)
+    .sort((a, b) => relevance(b) - relevance(a))
+    .slice(0, 3);
   const keyZones = SERVICE_ZONES.slice(0, 6);
 
   const theme = getServiceCategoryTheme(service.category);
-  const steps = [
+  const steps = service.process ?? [
     { title: 'Toma de contacto', text: 'Teléfono, WhatsApp o sesión remota SOS.' },
     { title: 'Diagnóstico', text: service.priceNote },
     { title: 'Plazo y entrega', text: `${service.turnaround} · ${service.warranty}` },
   ];
+  const zones = (
+    <div className="flex-[1_1_360px] min-w-0">
+      <h2 className="text-[26px] leading-tight tracking-[-0.02em] font-bold">
+        Zonas habituales de atención
+      </h2>
+      <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-1">
+        {keyZones.map((zone) => (
+          <li key={zone.slug}>
+            <AppLink
+              route={{ page: 'zone', slug: zone.slug }}
+              onNavigate={onNavigate}
+              className="inline-flex items-center gap-2 min-h-11 text-base font-bold text-[#047857] hover:text-[#065F46] transition-colors"
+            >
+              <MapPin className="w-[18px] h-[18px]" strokeWidth={2.2} aria-hidden="true" />
+              <span>{zone.name}</span>
+            </AppLink>
+          </li>
+        ))}
+      </ul>
+      <TextLink route={{ page: 'zones' }} onNavigate={onNavigate} tone="green" className="mt-2">
+        Ver todas las zonas de cobertura
+      </TextLink>
+    </div>
+  );
 
   return (
     <>
@@ -100,7 +133,6 @@ export function ServicePageView({
               label="Qué incluye"
               id="incluye-heading"
               title={`Qué incluye este servicio en ${BUSINESS_INFO.name}`}
-              lead={`Trabajamos con presupuesto previo y contacto directo por teléfono, WhatsApp o en nuestra base de ${BUSINESS_INFO.address}, ${BUSINESS_INFO.cityLine}.`}
             />
             <ul className="mt-7 border-y-2 border-[#E2E8F0] divide-y-2 divide-[#E2E8F0] text-[17px] leading-snug">
               {service.includes.map((item) => (
@@ -151,42 +183,46 @@ export function ServicePageView({
         </div>
       </section>
 
-      <section aria-label="Pregunta frecuente y zonas" className="bg-[#F1F5F9]">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-20 flex flex-wrap items-start gap-x-16 gap-y-10">
-          <div className="flex-[1.2_1_440px] min-w-0">
-            <h2 className="text-[26px] leading-tight tracking-[-0.02em] font-bold">
-              Pregunta frecuente
-            </h2>
-            <div className="mt-5">
-              <FaqItem
-                question={service.faq.question}
-                answer={service.faq.answer}
-                defaultOpen
-              />
+      <section aria-label="Preguntas frecuentes y zonas" className="bg-[#F1F5F9]">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-20">
+          <div className="flex flex-wrap items-start gap-x-16 gap-y-10">
+            {service.commonCases && (
+              <div className="flex-[1_1_380px] min-w-0">
+                <h2 className="text-[26px] leading-tight tracking-[-0.02em] font-bold">
+                  Casos que resolvemos a menudo
+                </h2>
+                <ul className="mt-6 border-y-2 border-[#CBD5E1] divide-y-2 divide-[#CBD5E1]">
+                  {service.commonCases.map((item) => (
+                    <li key={item} className="flex gap-3.5 py-4 text-[17px] leading-snug">
+                      <Check
+                        className="w-[22px] h-[22px] shrink-0 mt-px text-[#047857]"
+                        strokeWidth={2.8}
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="flex-[1.2_1_440px] min-w-0">
+              <h2 className="text-[26px] leading-tight tracking-[-0.02em] font-bold">
+                {service.faqs.length > 1 ? 'Preguntas frecuentes' : 'Pregunta frecuente'}
+              </h2>
+              <div className="mt-5 flex flex-col gap-3">
+                {service.faqs.map((item, index) => (
+                  <FaqItem
+                    key={item.question}
+                    question={item.question}
+                    answer={item.answer}
+                    defaultOpen={index === 0}
+                  />
+                ))}
+              </div>
             </div>
+            {!service.commonCases && zones}
           </div>
-          <div className="flex-[1_1_360px] min-w-0">
-            <h2 className="text-[26px] leading-tight tracking-[-0.02em] font-bold">
-              Zonas habituales de atención
-            </h2>
-            <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-1">
-              {keyZones.map((zone) => (
-                <li key={zone.slug}>
-                  <AppLink
-                    route={{ page: 'zone', slug: zone.slug }}
-                    onNavigate={onNavigate}
-                    className="inline-flex items-center gap-2 min-h-11 text-base font-bold text-[#047857] hover:text-[#065F46] transition-colors"
-                  >
-                    <MapPin className="w-[18px] h-[18px]" strokeWidth={2.2} aria-hidden="true" />
-                    <span>{zone.name}</span>
-                  </AppLink>
-                </li>
-              ))}
-            </ul>
-            <TextLink route={{ page: 'zones' }} onNavigate={onNavigate} tone="green" className="mt-2">
-              Ver todas las zonas de cobertura
-            </TextLink>
-          </div>
+          {service.commonCases && <div className="mt-12">{zones}</div>}
         </div>
       </section>
 
