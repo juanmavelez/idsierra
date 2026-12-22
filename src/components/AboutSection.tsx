@@ -41,11 +41,11 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
           lead={`En ${BUSINESS_INFO.brandFullName} (${BUSINESS_INFO.name}) trabajamos con cercanía y trato directo para particulares, autónomos y empresas de Galapagar y toda la Sierra Noroeste de Madrid. Sin centralitas ni desplazamientos facturados aparte.`}
         />
 
-        <ol className="m-0 p-0 list-none flex flex-wrap gap-8">
+        <ol className="m-0 p-0 list-none grid gap-8 lg:grid-cols-3">
           {WORKFLOW_STEPS.map((step, index) => {
             const last = index === WORKFLOW_STEPS.length - 1;
             return (
-              <li key={step.title} className="flex-[1_1_300px] min-w-0">
+              <li key={step.title} className="min-w-0">
                 <div aria-hidden="true" className="flex items-center gap-4">
                   <span
                     className={`inline-flex items-center justify-center w-[60px] h-[60px] rounded-full text-white font-display text-[26px] font-extrabold shrink-0 ${
@@ -54,9 +54,9 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                   >
                     {index + 1}
                   </span>
-                  {!last && <span className="flex-1 h-1 rounded-sm bg-[#BFDBFE]" />}
+                  {!last && <span className="flex-1 h-1 rounded-sm bg-[#BFDBFE] lg:-mr-4" />}
                 </div>
-                <h3 className="mt-5 text-[22px] leading-tight tracking-[-0.015em] font-bold">
+                <h3 className="mt-5 text-[22px] leading-tight tracking-[-0.015em] font-bold text-balance">
                   {step.title}
                 </h3>
                 <p className="mt-2.5 text-base leading-relaxed text-[#334155]">{step.description}</p>
@@ -65,7 +65,7 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
           })}
         </ol>
 
-        <div className="mt-14">
+        <div className="mt-12">
           <CommitmentsPanel />
         </div>
 

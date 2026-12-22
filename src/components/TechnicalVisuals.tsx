@@ -195,11 +195,14 @@ const COMMITMENTS = [
 
 export function CommitmentsPanel() {
   return (
-    <div className="bg-white rounded-[28px] px-6 py-8 md:px-10 md:py-9 flex flex-wrap gap-x-10 gap-y-7">
+    <div className="grid gap-4 lg:grid-cols-3 lg:gap-8">
       {COMMITMENTS.map((item) => {
         const Icon = item.icon;
         return (
-          <div key={item.title} className="flex-[1_1_280px] min-w-0 flex gap-4">
+          <div
+            key={item.title}
+            className="min-w-0 bg-white rounded-3xl p-6 flex gap-4 lg:flex-col lg:p-7"
+          >
             <span
               aria-hidden="true"
               className={`inline-flex items-center justify-center w-12 h-12 rounded-[14px] shrink-0 ${item.tone}`}
@@ -207,7 +210,9 @@ export function CommitmentsPanel() {
               <Icon className="w-6 h-6" strokeWidth={2} />
             </span>
             <div>
-              <h3 className="text-lg leading-tight font-bold text-[#0F172A]">{item.title}</h3>
+              <h3 className="text-lg leading-tight font-bold text-[#0F172A] text-balance">
+                {item.title}
+              </h3>
               <p className="mt-1.5 text-base leading-relaxed text-[#475569]">{item.detail}</p>
             </div>
           </div>
