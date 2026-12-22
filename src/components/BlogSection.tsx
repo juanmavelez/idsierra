@@ -1,17 +1,17 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { BLOG_ARTICLES } from '../data/siteData';
 import type { AppRoute, BlogArticle, BlogTopic } from '../types/site';
-import { getBlogTopicPillClass } from '../utils/categoryTheme';
+import { getBlogTopicTextClass } from '../utils/categoryTheme';
 import { AppLink } from './AppLink';
+import { buttonClass, TextLink } from './Button';
 import { SafeLineText } from './SafeLineText';
 import { ScrollableTabs } from './ScrollableTabs';
+import { SectionHeader } from './SectionHeader';
 import { TopicSchematic } from './TechnicalVisuals';
 
 interface BlogSectionProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void;
-  onOpenArticle: (article: BlogArticle) => void;
-  headingAs?: 'h1' | 'h2';
   variant?: 'home' | 'full';
 }
 
@@ -24,12 +24,26 @@ const TOPICS: BlogTopic[] = [
   'Mantenimiento',
 ];
 
-export function BlogSection({
-  onNavigate,
-  headingAs = 'h2',
-  variant = 'full',
-}: BlogSectionProps) {
-  const HeadingTag = headingAs;
+function ArticleMeta({
+  article,
+  withLevel = false,
+}: {
+  article: BlogArticle;
+  withLevel?: boolean;
+}) {
+  return (
+    <div className="text-[15px] text-[#475569]">
+      <span className={`font-bold ${getBlogTopicTextClass(article.topic)}`}>{article.topic}</span>
+      {' · '}
+      <time dateTime={article.isoDate}>{article.publishedDate}</time>
+      {' · '}
+      <span className="tabular-nums">{article.readingMinutes} min</span>
+      {withLevel && <> · Nivel {article.difficulty.toLowerCase()}</>}
+    </div>
+  );
+}
+
+export function BlogSection({ onNavigate, variant = 'full' }: BlogSectionProps) {
   const [activeTopic, setActiveTopic] = useState<BlogTopic>('Todos');
   const [query, setQuery] = useState('');
 
@@ -52,133 +66,73 @@ export function BlogSection({
     const secondaryArticles = BLOG_ARTICLES.slice(1, 3);
 
     return (
-      <section
-        id="blog"
-        aria-labelledby="blog-heading"
-        className="py-16 md:py-20 bg-[#F8FAFC] border-t border-[#E2E8F0]"
-      >
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-[#047857]">
-                <BookOpen className="w-4 h-4" aria-hidden="true" />
-                <span>Guías técnicas del taller</span>
-              </div>
-              <HeadingTag
-                id="blog-heading"
-                className="mt-2 text-3xl md:text-4xl font-semibold tracking-tight text-[#0F172A]"
-              >
-                Blog de soporte técnico
-              </HeadingTag>
-              <p className="mt-2.5 text-base text-[#475569] leading-relaxed">
-                Guías paso a paso para diagnosticar discos SSD, cobertura Wi-Fi y copias de
-                seguridad antes de llamar al técnico.
-              </p>
-            </div>
-            <AppLink
-              route={{ page: 'blog' }}
-              onNavigate={onNavigate}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap shrink-0"
-            >
-              <span>Ver las {BLOG_ARTICLES.length} guías y buscador</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </AppLink>
-          </div>
+      <section id="blog" aria-labelledby="blog-heading" className="bg-white">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-24">
+          <SectionHeader
+            className="mb-10"
+            label="Guías técnicas del taller"
+            id="blog-heading"
+            title="Blog de soporte técnico"
+            lead="Guías paso a paso para diagnosticar discos SSD, cobertura Wi-Fi y copias de seguridad antes de llamar al técnico."
+            action={
+              <TextLink route={{ page: 'blog' }} onNavigate={onNavigate}>
+                Ver las {BLOG_ARTICLES.length} guías y buscador
+              </TextLink>
+            }
+          />
 
-          <article className="grid grid-cols-1 lg:grid-cols-12 border border-[#E2E8F0] rounded-2xl overflow-hidden bg-white">
-            <div className="lg:col-span-5">
+          <div className="flex flex-wrap gap-x-10 gap-y-10">
+            <article className="flex-[1.3_1_460px] min-w-0">
               <TopicSchematic topic={leadArticle.topic} />
-            </div>
-            <div className="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between gap-5">
-              <div>
-                <div className="flex flex-wrap items-center gap-2 text-sm text-[#475569]">
-                  <span
-                    className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${getBlogTopicPillClass(
-                      leadArticle.topic
-                    )}`}
-                  >
-                    {leadArticle.topic}
-                  </span>
-                  <time dateTime={leadArticle.isoDate}>{leadArticle.publishedDate}</time>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{leadArticle.readingMinutes} min de lectura</span>
-                </div>
-                <h3 className="mt-3 text-xl md:text-2xl font-semibold tracking-tight text-[#0F172A] leading-snug">
-                  <AppLink
-                    route={{ page: 'article', slug: leadArticle.slug }}
-                    onNavigate={onNavigate}
-                    className="hover:text-[#2563EB] transition-colors"
-                  >
-                    {leadArticle.title}
-                  </AppLink>
-                </h3>
-                <p className="mt-2.5 text-[15px] text-[#475569] leading-relaxed">
-                  {leadArticle.excerpt}
-                </p>
+              <div className="mt-5">
+                <ArticleMeta article={leadArticle} />
               </div>
-              <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between gap-4">
-                <span className="text-sm text-[#475569]">
-                  Nivel {leadArticle.difficulty.toLowerCase()} · Incluye comando PowerShell
-                </span>
+              <h3 className="mt-2.5 text-[28px] leading-[1.15] tracking-[-0.02em] font-bold">
                 <AppLink
                   route={{ page: 'article', slug: leadArticle.slug }}
                   onNavigate={onNavigate}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap shrink-0"
+                  className="hover:text-[#1D4ED8] transition-colors"
                 >
-                  <span>Leer guía</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  {leadArticle.title}
                 </AppLink>
-              </div>
-            </div>
-          </article>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {secondaryArticles.map((article) => (
-              <article
-                key={article.slug}
-                className="p-6 border border-[#E2E8F0] rounded-2xl bg-white hover:border-[#2563EB] transition-colors flex flex-col justify-between gap-5"
+              </h3>
+              <p className="mt-3 text-[17px] leading-relaxed text-[#475569]">{leadArticle.excerpt}</p>
+              <TextLink
+                route={{ page: 'article', slug: leadArticle.slug }}
+                onNavigate={onNavigate}
+                className="mt-1"
               >
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 text-sm text-[#475569]">
-                    <span
-                      className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${getBlogTopicPillClass(
-                        article.topic
-                      )}`}
-                    >
-                      {article.topic}
-                    </span>
-                    <time dateTime={article.isoDate}>{article.publishedDate}</time>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{article.readingMinutes} min</span>
-                  </div>
-                  <h3 className="mt-3 text-lg md:text-xl font-semibold tracking-tight text-[#0F172A] leading-snug">
+                Leer guía
+              </TextLink>
+            </article>
+
+            <div className="flex-[1_1_380px] min-w-0 flex flex-col divide-y-2 divide-[#E2E8F0]">
+              {secondaryArticles.map((article, index) => (
+                <article
+                  key={article.slug}
+                  className={`${index === 0 ? 'pb-7' : 'pt-7'}`}
+                >
+                  <ArticleMeta article={article} />
+                  <h3 className="mt-2.5 text-[22px] leading-tight tracking-[-0.015em] font-bold">
                     <AppLink
                       route={{ page: 'article', slug: article.slug }}
                       onNavigate={onNavigate}
-                      className="hover:text-[#2563EB] transition-colors"
+                      className="hover:text-[#1D4ED8] transition-colors"
                     >
                       <SafeLineText text={article.title} />
                     </AppLink>
                   </h3>
-                  <p className="mt-2 text-[15px] text-[#475569] leading-relaxed">
-                    {article.excerpt}
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between gap-3">
-                  <span className="text-xs font-mono text-[#475569]">
-                    Nivel {article.difficulty.toLowerCase()}
-                  </span>
-                  <AppLink
+                  <p className="mt-2.5 text-base leading-relaxed text-[#475569]">{article.excerpt}</p>
+                  <TextLink
                     route={{ page: 'article', slug: article.slug }}
                     onNavigate={onNavigate}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap shrink-0"
+                    className="mt-1"
                   >
-                    <span>Leer guía</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </AppLink>
-                </div>
-              </article>
-            ))}
+                    Leer guía
+                  </TextLink>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -190,29 +144,18 @@ export function BlogSection({
   const restArticles = showLead ? filteredArticles.slice(1) : filteredArticles;
 
   return (
-    <section
-      id="blog"
-      aria-labelledby="blog-heading"
-      className="py-16 md:py-20 bg-white border-b border-[#E2E8F0]"
-    >
-      <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div className="max-w-2xl">
-            <HeadingTag
-              id="blog-heading"
-              className="text-3xl md:text-4xl font-semibold tracking-tight text-[#0F172A]"
-            >
-              Blog de soporte técnico
-            </HeadingTag>
-            <p className="mt-3 text-base text-[#475569] leading-relaxed">
-              Guías paso a paso escritas por nuestro equipo técnico para resolver incidencias
-              frecuentes de Windows, redes Wi-Fi, copias de seguridad y mantenimiento.
-            </p>
-          </div>
-
+    <section id="blog" aria-label="Guías del blog técnico" className="bg-white">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-6 pb-14 md:pb-24">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 mb-10">
+          <ScrollableTabs
+            items={TOPICS}
+            activeItem={activeTopic}
+            onSelect={setActiveTopic}
+            ariaLabel="Filtrar guías técnicas por tema"
+          />
           <search className="relative w-full lg:w-80 shrink-0">
             <Search
-              className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-5 h-5 text-[#475569] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -221,14 +164,14 @@ export function BlogSection({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar guía o error"
               aria-label="Buscar artículos del blog técnico"
-              className="w-full h-11 pl-10 pr-9 text-[15px] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#2563EB] transition-colors"
+              className="w-full min-h-12 pl-11 pr-11 text-base bg-white border-2 border-[#94A3B8] rounded-xl text-[#0F172A] placeholder:text-[#64748B] focus:border-[#2563EB] transition-colors"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Limpiar búsqueda del blog"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+                className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-[#475569] hover:text-[#0F172A] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -236,18 +179,9 @@ export function BlogSection({
           </search>
         </div>
 
-        <div className="mb-10">
-          <ScrollableTabs
-            items={TOPICS}
-            activeItem={activeTopic}
-            onSelect={setActiveTopic}
-            ariaLabel="Filtrar guías técnicas por tema"
-          />
-        </div>
-
         {filteredArticles.length === 0 ? (
-          <div className="py-16 px-6 text-center border border-[#E2E8F0] rounded-xl bg-[#F8FAFC]">
-            <p className="text-base font-medium text-[#0F172A]">
+          <div className="py-14 px-6 text-center rounded-3xl bg-[#F1F5F9]">
+            <p className="text-lg font-bold text-[#0F172A]">
               No hay guías que coincidan con “{query}”.
             </p>
             <button
@@ -256,60 +190,43 @@ export function BlogSection({
                 setQuery('');
                 setActiveTopic('Todos');
               }}
-              className="mt-4 px-4 py-2.5 text-sm font-medium text-[#0F172A] bg-white border border-[#E2E8F0] rounded-lg hover:bg-[#F1F5F9] transition-colors cursor-pointer"
+              className={`mt-5 ${buttonClass({ kind: 'nav', size: 'md' })}`}
             >
               Ver todas las guías
             </button>
           </div>
         ) : (
-          <div className="space-y-8">
+          <div className="space-y-12">
             {leadArticle && (
-              <article className="grid grid-cols-1 lg:grid-cols-12 border border-[#E2E8F0] rounded-2xl overflow-hidden bg-[#F8FAFC]">
-                <div className="lg:col-span-5">
+              <article className="flex flex-wrap items-center gap-x-12 gap-y-8">
+                <div className="flex-[1_1_380px] min-w-0">
                   <TopicSchematic topic={leadArticle.topic} />
                 </div>
-                <div className="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between gap-6">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-sm text-[#475569]">
-                      <span
-                        className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${getBlogTopicPillClass(
-                          leadArticle.topic
-                        )}`}
-                      >
-                        {leadArticle.topic}
-                      </span>
-                      <time dateTime={leadArticle.isoDate}>{leadArticle.publishedDate}</time>
-                      <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">{leadArticle.readingMinutes} min de lectura</span>
-                    </div>
-                    <h2 className="mt-3 text-2xl md:text-[28px] font-semibold tracking-tight text-[#0F172A] leading-snug">
-                      <AppLink
-                        route={{ page: 'article', slug: leadArticle.slug }}
-                        onNavigate={onNavigate}
-                        className="hover:text-[#2563EB] transition-colors"
-                      >
-                        {leadArticle.title}
-                      </AppLink>
-                    </h2>
-                    <p className="mt-3 text-base text-[#334155] leading-relaxed">
-                      {leadArticle.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="pt-5 border-t border-[#E2E8F0] flex items-center justify-between gap-4">
-                    <div className="text-sm text-[#475569]">
-                      Por <span className="font-medium text-[#0F172A]">{leadArticle.author}</span> ·{' '}
-                      Nivel {leadArticle.difficulty.toLowerCase()}
-                    </div>
+                <div className="flex-[1.1_1_420px] min-w-0">
+                  <ArticleMeta article={leadArticle} />
+                  <h2 className="mt-3 text-[clamp(26px,2.6vw,34px)] leading-[1.15] tracking-[-0.02em] font-bold">
                     <AppLink
                       route={{ page: 'article', slug: leadArticle.slug }}
                       onNavigate={onNavigate}
-                      className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0"
+                      className="hover:text-[#1D4ED8] transition-colors"
                     >
-                      <span>Leer guía</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      {leadArticle.title}
                     </AppLink>
-                  </div>
+                  </h2>
+                  <p className="mt-3 text-[17px] leading-relaxed text-[#334155]">
+                    {leadArticle.excerpt}
+                  </p>
+                  <p className="mt-3 text-[15px] text-[#475569]">
+                    Por <span className="font-bold text-[#0F172A]">{leadArticle.author}</span> ·
+                    Nivel {leadArticle.difficulty.toLowerCase()}
+                  </p>
+                  <TextLink
+                    route={{ page: 'article', slug: leadArticle.slug }}
+                    onNavigate={onNavigate}
+                    className="mt-2"
+                  >
+                    Leer guía
+                  </TextLink>
                 </div>
               </article>
             )}
@@ -318,43 +235,29 @@ export function BlogSection({
               {restArticles.map((article) => (
                 <article
                   key={article.slug}
-                  className="p-6 border border-[#E2E8F0] rounded-2xl bg-[#F8FAFC] hover:bg-white hover:border-[#2563EB] transition-colors flex flex-col justify-between gap-5"
+                  className="card-lift flex flex-col gap-3 rounded-3xl bg-[#F1F5F9] p-7"
                 >
-                  <div>
-                    <div className="flex items-center gap-2 text-sm text-[#475569]">
-                      <span
-                        className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${getBlogTopicPillClass(
-                          article.topic
-                        )}`}
-                      >
-                        {article.topic}
-                      </span>
-                      <time dateTime={article.isoDate}>{article.publishedDate}</time>
-                    </div>
-                    <h3 className="mt-3 text-lg font-semibold tracking-tight text-[#0F172A] leading-snug">
-                      <AppLink
-                        route={{ page: 'article', slug: article.slug }}
-                        onNavigate={onNavigate}
-                        className="hover:text-[#2563EB] transition-colors"
-                      >
-                        <SafeLineText text={article.title} />
-                      </AppLink>
-                    </h3>
-                    <p className="mt-2 text-[15px] text-[#475569] leading-relaxed">
-                      {article.excerpt}
-                    </p>
-                  </div>
-                  <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between gap-2 text-sm">
-                    <span className="text-[#475569] tabular-nums">
-                      {article.readingMinutes} min · {article.difficulty}
-                    </span>
+                  <ArticleMeta article={article} />
+                  <h3 className="text-xl leading-snug tracking-[-0.015em] font-bold">
                     <AppLink
                       route={{ page: 'article', slug: article.slug }}
                       onNavigate={onNavigate}
-                      className="font-semibold text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap shrink-0"
+                      className="hover:text-[#1D4ED8] transition-colors"
                     >
-                      Abrir guía →
+                      <SafeLineText text={article.title} />
                     </AppLink>
+                  </h3>
+                  <p className="text-base leading-relaxed text-[#475569]">{article.excerpt}</p>
+                  <div className="mt-auto pt-3 border-t-2 border-[#CBD5E1] flex flex-wrap items-center justify-between gap-x-4 text-[15px] text-[#475569]">
+                    <span className="tabular-nums">
+                      {article.readingMinutes} min · {article.difficulty}
+                    </span>
+                    <TextLink
+                      route={{ page: 'article', slug: article.slug }}
+                      onNavigate={onNavigate}
+                    >
+                      Abrir guía
+                    </TextLink>
                   </div>
                 </article>
               ))}

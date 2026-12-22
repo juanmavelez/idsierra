@@ -1,6 +1,8 @@
 import { useId, useState } from 'react';
-import { ArrowRight, Building2, Check, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { buttonClass, ForwardArrow, WhatsAppButton } from './Button';
 import type { ContactIntent } from './ContactSection';
+import { SectionHeader } from './SectionHeader';
 
 interface BusinessPlanEstimatorProps {
   onRequestPlan: (intent: ContactIntent) => void;
@@ -86,28 +88,21 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
   const whatsappUrl = `https://wa.me/34616991741?text=${encodeURIComponent(customMessage)}`;
 
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 md:p-8 shadow-xs">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 space-y-6">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-[#047857]">
-              <Building2 className="w-4 h-4" aria-hidden="true" />
-              <span>Configurador orientativo de iguala IT</span>
-            </div>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0F172A]">
-              Calcula el alcance de soporte para tu empresa
-            </h2>
-            <p className="mt-1.5 text-[15px] text-[#475569] leading-relaxed">
-              Selecciona el tamaño de tu equipo y las capas críticas de infraestructura para
-              recibir una propuesta transparente sin servicios innecesarios.
-            </p>
-          </div>
+    <div>
+      <SectionHeader
+        className="mb-10"
+        label="Configurador orientativo de iguala IT"
+        title="Calcula el alcance de soporte para tu empresa"
+        lead="Selecciona el tamaño de tu equipo y las capas críticas de infraestructura para recibir una propuesta transparente sin servicios innecesarios."
+      />
 
-          <fieldset className="space-y-2.5">
-            <legend className="text-sm font-semibold text-[#0F172A]">
+      <div className="flex flex-wrap items-start gap-x-10 gap-y-8">
+        <div className="flex-[1.3_1_420px] min-w-0 space-y-8">
+          <fieldset className="space-y-3">
+            <legend className="text-[17px] font-bold text-[#0F172A]">
               1. Número de puestos de trabajo (PC / portátiles)
             </legend>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               {SEAT_TIERS.map((tier) => {
                 const inputId = `${baseId}-tier-${tier.id}`;
                 const selected = tierId === tier.id;
@@ -115,14 +110,14 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
                   <label
                     key={tier.id}
                     htmlFor={inputId}
-                    className={`min-h-[76px] p-3.5 rounded-xl border cursor-pointer transition-colors flex flex-col justify-between gap-1 ${
+                    className={`min-h-[88px] p-4 rounded-2xl cursor-pointer transition-colors flex flex-col justify-between gap-1.5 ${
                       selected
-                        ? 'bg-[#EFF6FF] border-[#2563EB] text-[#0F172A]'
-                        : 'bg-[#F8FAFC] border-[#CBD5E1] text-[#334155] hover:border-[#2563EB]'
+                        ? 'bg-[#0F172A] text-white'
+                        : 'bg-white text-[#0F172A] hover:bg-[#E2E8F0]'
                     }`}
                   >
                     <span className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold text-[#0F172A]">{tier.label}</span>
+                      <span className="text-base font-bold">{tier.label}</span>
                       <input
                         id={inputId}
                         type="radio"
@@ -130,95 +125,99 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
                         value={tier.id}
                         checked={selected}
                         onChange={() => setTierId(tier.id)}
-                        className="accent-[#2563EB] w-4 h-4 shrink-0 cursor-pointer"
+                        className={`w-5 h-5 shrink-0 cursor-pointer ${
+                          selected ? 'accent-[#7DD3FC]' : 'accent-[#2563EB]'
+                        }`}
                       />
                     </span>
-                    <span className="text-xs text-[#475569] leading-snug">{tier.sublabel}</span>
+                    <span
+                      className={`text-[15px] leading-snug ${
+                        selected ? 'text-[#CBD5E1]' : 'text-[#475569]'
+                      }`}
+                    >
+                      {tier.sublabel}
+                    </span>
                   </label>
                 );
               })}
             </div>
           </fieldset>
 
-          <fieldset className="space-y-2.5">
-            <legend className="text-sm font-semibold text-[#0F172A]">
+          <fieldset className="space-y-3">
+            <legend className="text-[17px] font-bold text-[#0F172A]">
               2. Infraestructura y horario operativo
             </legend>
-            <div className="space-y-2 pt-1">
-              <label
-                htmlFor={`${baseId}-nas`}
-                className="min-h-[48px] p-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#2563EB] transition-colors flex items-center gap-3 cursor-pointer"
-              >
-                <input
-                  id={`${baseId}-nas`}
-                  type="checkbox"
-                  checked={includeNasBackup}
-                  onChange={(e) => setIncludeNasBackup(e.target.checked)}
-                  className="accent-[#059669] w-4 h-4 shrink-0 cursor-pointer"
-                />
-                <span className="text-sm text-[#0F172A] font-medium">
-                  Servidor local / NAS y copia 3-2-1 antiransomware verificada
-                </span>
-              </label>
-
-              <label
-                htmlFor={`${baseId}-net`}
-                className="min-h-[48px] p-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#2563EB] transition-colors flex items-center gap-3 cursor-pointer"
-              >
-                <input
-                  id={`${baseId}-net`}
-                  type="checkbox"
-                  checked={includeNetworkVpn}
-                  onChange={(e) => setIncludeNetworkVpn(e.target.checked)}
-                  className="accent-[#059669] w-4 h-4 shrink-0 cursor-pointer"
-                />
-                <span className="text-sm text-[#0F172A] font-medium">
-                  Gestión de red Wi-Fi corporativa, VLAN invitados y VPN teletrabajo
-                </span>
-              </label>
-
-              <label
-                htmlFor={`${baseId}-weekend`}
-                className="min-h-[48px] p-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#2563EB] transition-colors flex items-center gap-3 cursor-pointer"
-              >
-                <input
-                  id={`${baseId}-weekend`}
-                  type="checkbox"
-                  checked={includeWeekend}
-                  onChange={(e) => setIncludeWeekend(e.target.checked)}
-                  className="accent-[#059669] w-4 h-4 shrink-0 cursor-pointer"
-                />
-                <span className="text-sm text-[#0F172A] font-medium">
-                  Disponibilidad extendida 7 días (comercios, clínicas y hostelería)
-                </span>
-              </label>
+            <div className="space-y-2.5 pt-1">
+              {[
+                {
+                  id: `${baseId}-nas`,
+                  checked: includeNasBackup,
+                  set: setIncludeNasBackup,
+                  text: 'Servidor local / NAS y copia 3-2-1 antiransomware verificada',
+                },
+                {
+                  id: `${baseId}-net`,
+                  checked: includeNetworkVpn,
+                  set: setIncludeNetworkVpn,
+                  text: 'Gestión de red Wi-Fi corporativa, VLAN invitados y VPN teletrabajo',
+                },
+                {
+                  id: `${baseId}-weekend`,
+                  checked: includeWeekend,
+                  set: setIncludeWeekend,
+                  text: 'Disponibilidad extendida 7 días (comercios, clínicas y hostelería)',
+                },
+              ].map((option) => (
+                <label
+                  key={option.id}
+                  htmlFor={option.id}
+                  className={`min-h-14 px-4 py-3 rounded-2xl transition-colors flex items-center gap-3.5 cursor-pointer ${
+                    option.checked ? 'bg-[#DBEAFE]' : 'bg-white hover:bg-[#E2E8F0]'
+                  }`}
+                >
+                  <input
+                    id={option.id}
+                    type="checkbox"
+                    checked={option.checked}
+                    onChange={(e) => option.set(e.target.checked)}
+                    className="accent-[#047857] w-5 h-5 shrink-0 cursor-pointer"
+                  />
+                  <span className="text-base font-semibold text-[#0F172A]">{option.text}</span>
+                </label>
+              ))}
             </div>
           </fieldset>
         </div>
 
-        {/* Live SLA Scope Summary Card */}
-        <div className="lg:col-span-5 bg-[#0F172A] text-white border border-[#1E293B] rounded-2xl p-6 space-y-5 sierra-topo-dark">
-          <div role="status" aria-live="polite" className="space-y-1 pb-4 border-b border-white/15">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#6EE7B7]">
-              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-              <span>ALCANCE RECOMENDADO</span>
-            </div>
-            <h3 className="text-xl font-bold text-white">{planTitle}</h3>
-            <p className="text-xs text-[#CBD5E1]">
+        <div className="flex-[1_1_360px] min-w-0 bg-white rounded-[28px] p-7 sm:p-8 shadow-[0_18px_40px_rgba(30,64,175,0.14)]">
+          <div
+            role="status"
+            aria-live="polite"
+            className="pb-5 border-b-2 border-[#E2E8F0] space-y-1"
+          >
+            <div className="text-[15px] font-bold text-[#1D4ED8]">Alcance recomendado</div>
+            <h3 className="text-2xl leading-tight tracking-[-0.015em] font-extrabold text-[#0F172A]">
+              {planTitle}
+            </h3>
+            <p className="text-[15px] text-[#475569]">
               {activeTier.label} · Presupuesto mensual cerrado tras breve inventario inicial
             </p>
           </div>
 
-          <ul className="space-y-2.5 text-sm text-[#E2E8F0]">
+          <ul className="mt-5 space-y-3 text-base leading-snug text-[#0F172A]">
             {deliverables.map((item) => (
-              <li key={item} className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#6EE7B7] mt-0.5 shrink-0" aria-hidden="true" />
+              <li key={item} className="flex items-start gap-3">
+                <Check
+                  className="w-5 h-5 text-[#047857] mt-0.5 shrink-0"
+                  strokeWidth={2.6}
+                  aria-hidden="true"
+                />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
 
-          <div className="pt-2 space-y-2.5">
+          <div className="mt-7 flex flex-col gap-3.5">
             <button
               type="button"
               onClick={() =>
@@ -227,20 +226,14 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
                   message: customMessage,
                 })
               }
-              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors cursor-pointer"
+              className={`w-full ${buttonClass({ kind: 'primary', size: 'lg' })}`}
             >
               <span>Solicitar propuesta con esta configuración</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ForwardArrow />
             </button>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-white/10 border border-white/20 hover:bg-white/15 rounded-lg transition-colors"
-            >
-              <MessageCircle className="w-4 h-4 text-[#6EE7B7]" aria-hidden="true" />
-              <span>Enviar resumen por WhatsApp</span>
-            </a>
+            <WhatsAppButton href={whatsappUrl} className="w-full">
+              Enviar resumen por WhatsApp
+            </WhatsAppButton>
           </div>
         </div>
       </div>
