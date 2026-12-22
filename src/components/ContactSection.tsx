@@ -9,9 +9,15 @@ export interface ContactIntent {
 interface ContactSectionProps {
   contactIntent?: ContactIntent | null;
   onClearIntent?: () => void;
+  headingAs?: 'h1' | 'h2';
 }
 
-export function ContactSection({ contactIntent, onClearIntent }: ContactSectionProps) {
+export function ContactSection({
+  contactIntent,
+  onClearIntent,
+  headingAs = 'h2',
+}: ContactSectionProps) {
+  const HeadingTag = headingAs;
   const whatsappUrl = contactIntent
     ? `https://wa.me/34616991741?text=${encodeURIComponent(contactIntent.message)}`
     : BUSINESS_INFO.whatsappHref;
@@ -34,12 +40,12 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
             <Headphones className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Atención directa</span>
           </div>
-          <h2
+          <HeadingTag
             id="contacto-heading"
             className="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-slate-900"
           >
             Contacto y soporte remoto en Galapagar y la Sierra
-          </h2>
+          </HeadingTag>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
             Llámanos directamente o escríbenos por WhatsApp para concertar reparación, visita a
             domicilio sin coste de desplazamiento local o iniciar una sesión de soporte remoto.
@@ -150,18 +156,25 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                     {BUSINESS_INFO.email}
                   </a>
                   <div className="text-sm text-slate-600 mt-0.5">
-                    Ventas:{' '}
-                    <a href={BUSINESS_INFO.salesEmailHref} className="hover:text-slate-900">
-                      {BUSINESS_INFO.salesEmail}
+                    Contacto directo:{' '}
+                    <a
+                      href={BUSINESS_INFO.directEmailHref}
+                      className="hover:text-slate-900 hover:underline"
+                    >
+                      {BUSINESS_INFO.directEmail}
                     </a>
                   </div>
                 </div>
               </div>
             </div>
 
-            <p className="pt-4 border-t border-[#DDE5F4] text-sm text-slate-700 leading-relaxed">
-              {BUSINESS_INFO.accessNote}
-            </p>
+            <div className="pt-4 border-t border-[#DDE5F4] space-y-2 text-sm text-slate-700 leading-relaxed">
+              <p>
+                <strong className="text-slate-900">Horario:</strong> {BUSINESS_INFO.hoursSummary}.{' '}
+                {BUSINESS_INFO.weekendHoursNote}.
+              </p>
+              <p>{BUSINESS_INFO.accessNote}</p>
+            </div>
           </div>
 
           {/* Right Column: Matching Remote Support Card + Schematic Coverage Map */}

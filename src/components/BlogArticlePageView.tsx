@@ -4,11 +4,12 @@ import { SERVICE_ZONES } from '../data/locationsData';
 import { BLOG_ARTICLES, SERVICES } from '../data/siteData';
 import type { AppRoute, BlogArticle, ServiceItem } from '../types/site';
 import { getBlogTopicPillClass } from '../utils/categoryTheme';
+import { AppLink } from './AppLink';
 import { ResilientImage } from './ResilientImage';
 
 interface BlogArticlePageViewProps {
   article: BlogArticle;
-  onNavigate: (route: AppRoute) => void;
+  onNavigate: (route: AppRoute, sectionId?: string) => void;
   onAskTechnician: (service: ServiceItem | undefined, articleTitle: string) => void;
 }
 
@@ -69,21 +70,21 @@ export function BlogArticlePageView({
           aria-label="Migas de pan"
           className="text-sm text-slate-500 mb-6 flex flex-wrap items-center gap-2"
         >
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'home' })}
-            className="hover:text-slate-900 hover:underline underline-offset-4 cursor-pointer"
+          <AppLink
+            route={{ page: 'home' }}
+            onNavigate={onNavigate}
+            className="hover:text-slate-900 hover:underline underline-offset-4"
           >
             Inicio
-          </button>
+          </AppLink>
           <span aria-hidden="true">/</span>
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'blog' })}
-            className="hover:text-slate-900 hover:underline underline-offset-4 cursor-pointer"
+          <AppLink
+            route={{ page: 'blog' }}
+            onNavigate={onNavigate}
+            className="hover:text-slate-900 hover:underline underline-offset-4"
           >
             Blog técnico
-          </button>
+          </AppLink>
           <span aria-hidden="true">/</span>
           <span className="text-slate-900 font-medium">{article.topic}</span>
         </nav>
@@ -123,6 +124,9 @@ export function BlogArticlePageView({
               alt={article.imageAlt || article.title}
               fallbackLabel={article.title}
               loading="eager"
+              fetchPriority="high"
+              width={1000}
+              height={563}
               className="w-full h-full object-cover"
             />
           </div>
@@ -194,7 +198,6 @@ export function BlogArticlePageView({
           </div>
         </div>
 
-        {/* Utility & Escalation */}
         <div className="mt-10 pt-6 border-t border-[#DDE5F4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <button
             type="button"
@@ -210,48 +213,57 @@ export function BlogArticlePageView({
             <span>{isHelpful ? 'Marcada como útil' : '¿Te ha resultado útil?'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => onAskTechnician(relatedService, article.title)}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors cursor-pointer"
-          >
-            <span>Consultar con un técnico</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            {relatedService && (
+              <AppLink
+                route={{ page: 'service', slug: relatedService.id }}
+                onNavigate={onNavigate}
+                className="px-4 py-2 text-sm font-medium text-[#312E81] bg-[#EEF2FF] hover:bg-[#E0E7FF] border border-[#C7D2FE] rounded-lg transition-colors"
+              >
+                Ver servicio relacionado
+              </AppLink>
+            )}
+            <button
+              type="button"
+              onClick={() => onAskTechnician(relatedService, article.title)}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors cursor-pointer"
+            >
+              <span>Consultar con un técnico</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        {/* Related Zones */}
         {relatedZones.length > 0 && (
           <div className="mt-10 pt-8 border-t border-[#DDE5F4]">
-            <h3 className="text-sm font-semibold text-slate-900 mb-3">
+            <h2 className="text-sm font-semibold text-slate-900 mb-3">
               Zonas donde realizamos este servicio
-            </h3>
+            </h2>
             <div className="flex flex-wrap gap-3">
               {relatedZones.map((zone) => (
-                <button
+                <AppLink
                   key={zone.slug}
-                  type="button"
-                  onClick={() => onNavigate({ page: 'zone', slug: zone.slug })}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#3730A3] bg-[#EEF2FF] hover:bg-[#E0E7FF] border border-[#C7D2FE] rounded-lg transition-colors cursor-pointer"
+                  route={{ page: 'zone', slug: zone.slug }}
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#3730A3] bg-[#EEF2FF] hover:bg-[#E0E7FF] border border-[#C7D2FE] rounded-lg transition-colors"
                 >
                   <MapPin className="w-3.5 h-3.5 text-[#4338CA]" aria-hidden="true" />
                   <span>{zone.name}</span>
-                </button>
+                </AppLink>
               ))}
             </div>
           </div>
         )}
 
-        {/* Related Articles */}
         <div className="mt-10 pt-8 border-t border-[#DDE5F4]">
-          <h3 className="text-sm font-semibold text-slate-900 mb-4">Otras guías relacionadas</h3>
+          <h2 className="text-sm font-semibold text-slate-900 mb-4">Otras guías relacionadas</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {relatedArticles.map((related) => (
-              <button
+              <AppLink
                 key={related.slug}
-                type="button"
-                onClick={() => onNavigate({ page: 'article', slug: related.slug })}
-                className="text-left p-4 border border-[#DDE5F4] rounded-lg hover:border-[#C7D2FE] hover:bg-[#F4F7FC] transition-colors cursor-pointer"
+                route={{ page: 'article', slug: related.slug }}
+                onNavigate={onNavigate}
+                className="block text-left p-4 border border-[#DDE5F4] rounded-lg hover:border-[#C7D2FE] hover:bg-[#F4F7FC] transition-colors"
               >
                 <div className="text-sm text-slate-500">
                   {related.topic} · {related.readingMinutes} min
@@ -259,17 +271,17 @@ export function BlogArticlePageView({
                 <div className="mt-1 text-[15px] font-semibold text-slate-900 leading-snug">
                   {related.title}
                 </div>
-              </button>
+              </AppLink>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'blog' })}
-            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+          <AppLink
+            route={{ page: 'blog' }}
+            onNavigate={onNavigate}
+            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Ver todas las guías del blog</span>
-          </button>
+          </AppLink>
         </div>
       </article>
     </div>

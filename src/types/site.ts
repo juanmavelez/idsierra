@@ -112,7 +112,11 @@ export type AppRoute =
   | { page: 'about' }
   | { page: 'particulares' }
   | { page: 'empresas' }
+  | { page: 'services' }
+  | { page: 'service'; slug: string }
+  | { page: 'zones' }
   | { page: 'zone'; slug: string }
   | { page: 'blog' }
   | { page: 'article'; slug: string }
-  | { page: 'contacto' };
+  | { page: 'contacto' }
+  | { page: 'legal'; topic: 'aviso' | 'privacidad' };

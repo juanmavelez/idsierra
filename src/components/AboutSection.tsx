@@ -1,6 +1,7 @@
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { ABOUT_IMAGE, BUSINESS_INFO } from '../data/siteData';
 import type { AppRoute } from '../types/site';
+import { AppLink } from './AppLink';
 import { ResilientImage } from './ResilientImage';
 
 interface AboutSectionProps {
@@ -50,9 +51,9 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                 Más de 20 años dando servicio informático en la Sierra de Madrid
               </h2>
               <p className="mt-4 text-base text-slate-600 leading-relaxed max-w-[60ch]">
-                En {BUSINESS_INFO.name} trabajamos con cercanía y trato directo para particulares,
-                autónomos y empresas de Galapagar y toda la Sierra Noroeste de Madrid. Sin
-                centralitas ni desplazamientos facturados aparte.
+                En {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}) trabajamos con cercanía y
+                trato directo para particulares, autónomos y empresas de Galapagar y toda la Sierra
+                Noroeste de Madrid. Sin centralitas ni desplazamientos facturados aparte.
               </p>
 
               <ol className="mt-8 bg-white border border-[#DDE5F4] rounded-xl px-5 divide-y divide-[#E8EEF9]">
@@ -74,14 +75,14 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
               </ol>
 
               {onNavigate && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'about' })}
-                  className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#4338CA] hover:text-[#3730A3] transition-colors cursor-pointer"
+                <AppLink
+                  route={{ page: 'about' }}
+                  onNavigate={onNavigate}
+                  className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#4338CA] hover:text-[#3730A3] transition-colors"
                 >
                   <span>Conocer más sobre ID Sierra</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </AppLink>
               )}
             </div>
           </div>
@@ -91,7 +92,7 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
               src={ABOUT_IMAGE.src}
               alt={ABOUT_IMAGE.alt}
               fallbackLabel="Atención directa de ID Sierra a empresas y particulares"
-              loading="eager"
+              loading="lazy"
               width={ABOUT_IMAGE.width}
               height={ABOUT_IMAGE.height}
               className="w-full h-full object-cover object-center"

@@ -1,9 +1,11 @@
 import { MapPin } from 'lucide-react';
 import { SERVICE_ZONES } from '../data/locationsData';
 import { BUSINESS_INFO } from '../data/siteData';
-import type { ServiceZone, ZoneRegion } from '../types/site';
+import type { AppRoute, ServiceZone, ZoneRegion } from '../types/site';
+import { AppLink } from './AppLink';
 
 interface ZonesSectionProps {
+  onNavigate: (route: AppRoute, sectionId?: string) => void;
   onSelectZone: (zone: ServiceZone) => void;
 }
 
@@ -13,7 +15,7 @@ const CORRIDOR_GROUPS: { region: ZoneRegion; shortLabel: string }[] = [
   { region: 'Madrid Capital · Eje Norte / A-6', shortLabel: 'Madrid Capital' },
 ];
 
-export function ZonesSection({ onSelectZone }: ZonesSectionProps) {
+export function ZonesSection({ onNavigate }: ZonesSectionProps) {
   return (
     <section
       id="zonas"
@@ -35,9 +37,13 @@ export function ZonesSection({ onSelectZone }: ZonesSectionProps) {
               {BUSINESS_INFO.remoteToolName} en cualquier ubicación.
             </p>
           </div>
-          <span className="text-xs font-medium text-slate-500 shrink-0">
+          <AppLink
+            route={{ page: 'zones' }}
+            onNavigate={onNavigate}
+            className="text-xs font-semibold text-[#4338CA] hover:text-[#3730A3] hover:underline underline-offset-4 shrink-0"
+          >
             Guías de cobertura local
-          </span>
+          </AppLink>
         </div>
 
         <div className="space-y-3.5">
@@ -54,16 +60,13 @@ export function ZonesSection({ onSelectZone }: ZonesSectionProps) {
                 <ul className="flex flex-wrap gap-2">
                   {zones.map((zone) => (
                     <li key={zone.slug}>
-                      <a
-                        href={`/zonas/${zone.slug}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onSelectZone(zone);
-                        }}
+                      <AppLink
+                        route={{ page: 'zone', slug: zone.slug }}
+                        onNavigate={onNavigate}
                         className="inline-flex items-center min-h-[36px] px-3 py-1.5 text-sm font-medium text-slate-700 bg-white border border-[#DDE5F4] hover:border-[#4338CA] hover:text-[#4338CA] rounded-lg transition-colors"
                       >
                         {zone.name}
-                      </a>
+                      </AppLink>
                     </li>
                   ))}
                 </ul>

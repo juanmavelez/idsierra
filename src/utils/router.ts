@@ -15,11 +15,28 @@ export function parseRoute(pathname: string): AppRoute {
   if (clean === '/empresas' || clean === '/es/empresas') {
     return { page: 'empresas' };
   }
+  if (clean === '/servicios' || clean === '/es/servicios') {
+    return { page: 'services' };
+  }
+  if (clean === '/zonas' || clean === '/es/zonas') {
+    return { page: 'zones' };
+  }
   if (clean === '/blog' || clean === '/es/blog') {
     return { page: 'blog' };
   }
   if (clean === '/contacto' || clean === '/es/contacto') {
     return { page: 'contacto' };
+  }
+  if (clean === '/aviso-legal' || clean === '/es/aviso-legal') {
+    return { page: 'legal', topic: 'aviso' };
+  }
+  if (clean === '/politica-de-privacidad' || clean === '/es/politica-de-privacidad') {
+    return { page: 'legal', topic: 'privacidad' };
+  }
+
+  const serviceMatch = clean.match(/^(?:\/es)?\/servicios\/([a-z0-9-]+)$/);
+  if (serviceMatch) {
+    return { page: 'service', slug: serviceMatch[1] };
   }
 
   const zoneMatch = clean.match(/^(?:\/es)?\/zonas\/([a-z0-9-]+)$/);
@@ -35,23 +52,47 @@ export function parseRoute(pathname: string): AppRoute {
   return { page: 'home' };
 }
 
-export function buildPath(route: AppRoute): string {
+export function buildPath(route: AppRoute, sectionId?: string): string {
+  let base: string;
   switch (route.page) {
     case 'home':
-      return '/';
+      base = '/';
+      break;
     case 'about':
-      return '/sobre-nosotros';
+      base = '/sobre-nosotros';
+      break;
     case 'particulares':
-      return '/particulares';
+      base = '/particulares';
+      break;
     case 'empresas':
-      return '/empresas';
-    case 'blog':
-      return '/blog';
-    case 'contacto':
-      return '/contacto';
+      base = '/empresas';
+      break;
+    case 'services':
+      base = '/servicios';
+      break;
+    case 'service':
+      base = `/servicios/${route.slug}`;
+      break;
+    case 'zones':
+      base = '/zonas';
+      break;
     case 'zone':
-      return `/zonas/${route.slug}`;
+      base = `/zonas/${route.slug}`;
+      break;
+    case 'blog':
+      base = '/blog';
+      break;
     case 'article':
-      return `/blog/${route.slug}`;
+      base = `/blog/${route.slug}`;
+      break;
+    case 'contacto':
+      base = '/contacto';
+      break;
+    case 'legal':
+      base = route.topic === 'privacidad' ? '/politica-de-privacidad' : '/aviso-legal';
+      break;
   }
+
+  if (!sectionId) return base;
+  return base === '/' ? `/#${sectionId}` : `${base}#${sectionId}`;
 }

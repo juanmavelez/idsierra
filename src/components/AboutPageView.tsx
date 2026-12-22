@@ -14,10 +14,11 @@ import {
 import { SERVICE_ZONES } from '../data/locationsData';
 import { ABOUT_IMAGE, BUSINESS_INFO } from '../data/siteData';
 import type { AppRoute } from '../types/site';
+import { AppLink } from './AppLink';
 import { ResilientImage } from './ResilientImage';
 
 interface AboutPageViewProps {
-  onNavigate: (route: AppRoute) => void;
+  onNavigate: (route: AppRoute, sectionId?: string) => void;
 }
 
 const COMMITMENTS = [
@@ -70,20 +71,19 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
 
   return (
     <div className="bg-[#F4F7FC]">
-      {/* Breadcrumb & Unified Deep Indigo Hero */}
       <section className="bg-gradient-to-br from-[#1E1B4B] via-[#252262] to-[#17153B] text-white">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-12 md:py-16">
           <nav
             aria-label="Migas de pan"
             className="text-sm text-indigo-200/80 mb-6 flex items-center gap-2"
           >
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'home' })}
-              className="hover:text-white hover:underline underline-offset-4 cursor-pointer"
+            <AppLink
+              route={{ page: 'home' }}
+              onNavigate={onNavigate}
+              className="hover:text-white hover:underline underline-offset-4"
             >
               Inicio
-            </button>
+            </AppLink>
             <span aria-hidden="true">/</span>
             <span className="text-white font-medium">Sobre nosotros</span>
           </nav>
@@ -97,9 +97,9 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
                 Más de 20 años reparando ordenadores en la Sierra de Madrid
               </h1>
               <p className="mt-4 text-base md:text-lg text-indigo-100/90 leading-relaxed max-w-[56ch]">
-                En {BUSINESS_INFO.name} ayudamos a particulares, autónomos y pymes de Galapagar y
-                toda la Sierra a resolver averías informáticas de forma clara, rápida y sin
-                intermediarios ni centralitas.
+                En {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}) ayudamos a particulares,
+                autónomos y pymes de Galapagar y toda la Sierra a resolver averías informáticas de
+                forma clara, rápida y sin intermediarios ni centralitas.
               </p>
               <p className="mt-3 text-[15px] text-indigo-100/80 leading-relaxed max-w-[56ch]">
                 Sabemos que cuando tu portátil no arranca o falla la red de la oficina necesitas
@@ -107,13 +107,13 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'contacto' })}
-                  className="px-5 py-2.5 text-[15px] font-semibold text-[#0F172A] bg-[#38BDF8] hover:bg-[#7DD3FC] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                <AppLink
+                  route={{ page: 'contacto' }}
+                  onNavigate={onNavigate}
+                  className="px-5 py-2.5 text-[15px] font-semibold text-[#0F172A] bg-[#38BDF8] hover:bg-[#7DD3FC] rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   Reparar mi equipo
-                </button>
+                </AppLink>
                 <a
                   href={BUSINESS_INFO.whatsappHref}
                   target="_blank"
@@ -147,15 +147,14 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
                 />
               </div>
               <p className="mt-3 text-sm text-indigo-200/80">
-                Base operativa en Galapagar con atención presencial en la Sierra Norte, Noroeste,
-                eje A-6 / M-607 y soporte remoto en toda España.
+                Base operativa en Galapagar ({BUSINESS_INFO.hoursSummary}) con atención presencial
+                en la Sierra y soporte remoto en toda España.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Core Commitments (Color Blocks) */}
       <section className="py-16 md:py-20">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8">
           <div className="max-w-2xl mb-10">
@@ -190,7 +189,6 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
         </div>
       </section>
 
-      {/* 3 Ways We Work */}
       <section className="py-16 md:py-20 bg-white border-y border-[#DDE5F4]">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
@@ -210,14 +208,14 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
               </p>
               <div className="pt-2 flex flex-wrap gap-2">
                 {featuredZones.map((zone) => (
-                  <button
+                  <AppLink
                     key={zone.slug}
-                    type="button"
-                    onClick={() => onNavigate({ page: 'zone', slug: zone.slug })}
-                    className="px-2.5 py-1 text-xs font-medium text-[#312E81] bg-white border border-[#C7D2FE] hover:border-[#4338CA] hover:text-[#4338CA] rounded-md transition-colors cursor-pointer"
+                    route={{ page: 'zone', slug: zone.slug }}
+                    onNavigate={onNavigate}
+                    className="px-2.5 py-1 text-xs font-medium text-[#312E81] bg-white border border-[#C7D2FE] hover:border-[#4338CA] hover:text-[#4338CA] rounded-md transition-colors"
                   >
                     {zone.name}
-                  </button>
+                  </AppLink>
                 ))}
               </div>
             </div>
@@ -247,7 +245,6 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
         </div>
       </section>
 
-      {/* Audience Routing & Final Contact Prompt */}
       <section className="py-16 md:py-20">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -268,14 +265,14 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
                   </li>
                 </ul>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'particulares' })}
-                className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#4338CA] hover:text-[#3730A3] w-fit cursor-pointer"
+              <AppLink
+                route={{ page: 'particulares' }}
+                onNavigate={onNavigate}
+                className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#4338CA] hover:text-[#3730A3] w-fit"
               >
                 <span>Ver servicios para particulares</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </AppLink>
             </div>
 
             <div className="p-6 md:p-7 bg-white border border-[#DDE5F4] rounded-xl flex flex-col justify-between gap-5">
@@ -295,35 +292,35 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
                   </li>
                 </ul>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'empresas' })}
-                className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#4338CA] hover:text-[#3730A3] w-fit cursor-pointer"
+              <AppLink
+                route={{ page: 'empresas' }}
+                onNavigate={onNavigate}
+                className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#4338CA] hover:text-[#3730A3] w-fit"
               >
                 <span>Ver soluciones para empresas</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </AppLink>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'home' })}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+            <AppLink
+              route={{ page: 'home' }}
+              onNavigate={onNavigate}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Volver a portada</span>
-            </button>
+            </AppLink>
 
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'contacto' })}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors cursor-pointer"
+            <AppLink
+              route={{ page: 'contacto' }}
+              onNavigate={onNavigate}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors"
             >
               <span>Solicitar diagnóstico o presupuesto</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </AppLink>
           </div>
         </div>
       </section>

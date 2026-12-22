@@ -2,17 +2,17 @@
   <g transform="translate(0, 6)">
     <path
       d="M6.5 29.5L22.5 6.8L32 23.2L40 12.8L52 29.5"
-      stroke="#4338CA"
+      stroke="#1D4ED8"
       stroke-width="5.8"
       stroke-linecap="round"
       stroke-linejoin="round"
     />
-    <rect x="47.5" y="3.8" width="8.5" height="8.5" rx="1.6" fill="#38BDF8" />
+    <rect x="47.5" y="3.8" width="8.5" height="8.5" rx="1.6" fill="#B45309" />
   </g>
   <text
     x="70"
     y="22"
-    fill="#0F172A"
+    fill="#141E2B"
     font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
     font-size="22"
     font-weight="700"
@@ -23,7 +23,7 @@
   <text
     x="70"
     y="40"
-    fill="#4338CA"
+    fill="#1D4ED8"
     font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
     font-size="16"
     font-weight="500"

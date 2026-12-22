@@ -1,8 +1,16 @@
 import type { BlogArticle, FaqItem, ServiceItem } from '../types/site';
+import aboutTechnicianImg from '../assets/images/about_technician_team_1797719889449.jpg';
+import blogSecurityImg from '../assets/images/blog_cybersecurity_backup_1797719889113.jpg';
+import blogSsdImg from '../assets/images/blog_ssd_upgrade_1797719890772.jpg';
+import blogWifiImg from '../assets/images/blog_wifi_router_1797719891932.jpg';
+import heroWorkshopImg from '../assets/images/hero_it_workshop_1797719890226.jpg';
+import serviceServerImg from '../assets/images/service_server_maintenance_1797719888655.jpg';
 
 export const BUSINESS_INFO = {
   name: 'ID Sierra',
-  legalName: 'ID Sierra Informática',
+  brandFullName: 'Informática de la Sierra',
+  legalName: 'Informática de la Sierra (ID Sierra)',
+  domain: 'https://www.idsierra.net',
   tagline: 'Soporte informático y reparación de equipos en Galapagar y la Sierra de Madrid',
   address: 'Calle Ónice, 24, Bajo',
   cityLine: '28260 Galapagar, Madrid',
@@ -16,12 +24,14 @@ export const BUSINESS_INFO = {
   remoteToolUrl: 'https://www.splashtop.com/sos',
   secondaryPhones: [
     { label: 'Soporte fijo', display: '91 858 82 04', href: 'tel:+34918588204' },
-    { label: 'Atención / ventas', display: '690 82 84 20', href: 'tel:+34690828420' },
+    { label: 'Atención / móvil', display: '690 82 84 20', href: 'tel:+34690828420' },
   ],
-  email: 'juanpvelez@idsierra.com',
-  emailHref: 'mailto:juanpvelez@idsierra.com',
-  salesEmail: 'ventas@idsierra.net',
-  salesEmailHref: 'mailto:ventas@idsierra.net',
+  email: 'soporte@idsierra.net',
+  emailHref: 'mailto:soporte@idsierra.net',
+  directEmail: 'juanpvelez@idsierra.net',
+  directEmailHref: 'mailto:juanpvelez@idsierra.net',
+  hoursSummary: 'Lunes a viernes: 09:00 – 20:00',
+  weekendHoursNote: 'Sábados y domingos: urgencias y empresas con iguala',
   coordinates: {
     lat: 40.5782,
     lng: -4.0033,
@@ -44,14 +54,14 @@ export const BUSINESS_INFO = {
 };
 
 export const HERO_IMAGE = {
-  src: '/src/assets/images/hero_it_workshop_1797719890226.jpg',
+  src: heroWorkshopImg,
   alt: 'Taller y banco de soporte técnico de ID Sierra con técnicos diagnosticando portátiles y equipos informáticos',
   width: 1280,
   height: 714,
 };
 
 export const ABOUT_IMAGE = {
-  src: '/src/assets/images/about_technician_team_1797719889449.jpg',
+  src: aboutTechnicianImg,
   alt: 'Especialista informático explicando el funcionamiento y puesta a punto de un portátil recién reparado a una clienta',
   width: 1000,
   height: 750,
@@ -135,7 +145,7 @@ export const SERVICES: ServiceItem[] = [
     priceNote: 'Según número de equipos y nivel de cobertura',
     turnaround: 'Atención prioritaria 7 días',
     warranty: 'Acuerdo de mantenimiento sin sorpresas',
-    image: '/src/assets/images/service_server_maintenance_1797719888655.jpg',
+    image: serviceServerImg,
     imageAlt: 'Armario rack de red y switches profesionales con cableado Ethernet estructurado para empresa',
     includes: [
       'Asistencia técnica remota e in situ en tus instalaciones sin coste de desplazamiento',
@@ -336,7 +346,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'Antes de jubilar un ordenador de cuatro o cinco años, revisa el uso de disco y memoria en el Administrador de tareas. En muchos casos basta una ampliación para recuperar fluidez.',
     featured: true,
-    image: '/src/assets/images/blog_ssd_upgrade_1797719890772.jpg',
+    image: blogSsdImg,
     imageAlt:
       'Técnico instalando una unidad SSD NVMe M.2 en la placa base de un portátil abierto sobre alfombrilla antiestática',
     difficulty: 'Básico',
@@ -390,7 +400,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorRole: 'Especialistas en redes y cableado',
     excerpt:
       'En viviendas amplias y chalets de la Sierra con muros gruesos o varias plantas, contratar más megas de fibra no resuelve las zonas muertas. Así se diagnostica correctamente.',
-    image: '/src/assets/images/blog_wifi_router_1797719891932.jpg',
+    image: blogWifiImg,
     imageAlt: 'Punto de acceso Wi-Fi Mesh blanco minimalista colocado sobre escritorio de madera en un despacho luminoso',
     difficulty: 'Básico',
     relatedServiceId: 'redes-cableado-estructurado',
@@ -437,7 +447,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorRole: 'Nube y copias de seguridad',
     excerpt:
       'Tener un disco duro externo enchufado permanentemente al ordenador no te protege frente a un cifrado por ransomware ni frente a una subida de tensión. Así se estructura un respaldo seguro.',
-    image: '/src/assets/images/blog_cybersecurity_backup_1797719889113.jpg',
+    image: blogSecurityImg,
     imageAlt: 'Portátil conectado mediante cable a un disco externo SSD compacto de copia de seguridad sobre un escritorio claro',
     difficulty: 'Intermedio',
     relatedServiceId: 'nube-copias-seguridad',

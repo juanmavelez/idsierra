@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Building2, Home, MessageCircle, Phone } from 'lucide-react';
 import { AboutPageView } from './components/AboutPageView';
 import { AboutSection } from './components/AboutSection';
+import { AppLink } from './components/AppLink';
 import { AudiencePageView } from './components/AudiencePageView';
 import { BlogArticlePageView } from './components/BlogArticlePageView';
 import { BlogSection } from './components/BlogSection';
@@ -9,35 +10,31 @@ import { ContactSection, type ContactIntent } from './components/ContactSection'
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { LegalModal, type LegalTopic } from './components/LegalModal';
+import { LegalPageView } from './components/LegalPageView';
 import { ResilientImage } from './components/ResilientImage';
-import { ServiceDetailModal } from './components/ServiceDetailModal';
+import { ServicePageView } from './components/ServicePageView';
+import { ServicesIndexPageView } from './components/ServicesIndexPageView';
 import { ServicesSection } from './components/ServicesSection';
 import { ZonePageView } from './components/ZonePageView';
+import { ZonesIndexPageView } from './components/ZonesIndexPageView';
 import { ZonesSection } from './components/ZonesSection';
 import { SERVICE_ZONES } from './data/locationsData';
-import { BLOG_ARTICLES, BUSINESS_INFO, HERO_IMAGE, PROOF_METRICS } from './data/siteData';
+import { BLOG_ARTICLES, BUSINESS_INFO, HERO_IMAGE, PROOF_METRICS, SERVICES } from './data/siteData';
 import type { AppRoute, BlogArticle, ServiceItem, ServiceZone } from './types/site';
 import { buildPath, parseRoute } from './utils/router';
-import {
-  clearDynamicSeo,
-  updateSeoForAbout,
-  updateSeoForArticle,
-  updateSeoForAudience,
-  updateSeoForBlogIndex,
-  updateSeoForContact,
-  updateSeoForZone,
-} from './utils/seo';
+import { applySeoToDocument } from './utils/seo';
 
-export default function App() {
+interface AppProps {
+  initialRoute?: AppRoute;
+}
+
+export default function App({ initialRoute }: AppProps) {
   const [route, setRoute] = useState<AppRoute>(() =>
-    typeof window !== 'undefined' ? parseRoute(window.location.pathname) : { page: 'home' }
+    initialRoute ??
+    (typeof window !== 'undefined' ? parseRoute(window.location.pathname) : { page: 'home' })
   );
-  const [selectedServiceDetail, setSelectedServiceDetail] = useState<ServiceItem | null>(null);
-  const [legalTopic, setLegalTopic] = useState<LegalTopic>(null);
   const [contactIntent, setContactIntent] = useState<ContactIntent | null>(null);
 
-  // Keep state synced with browser Back/Forward buttons
   useEffect(() => {
     const handlePopState = () => {
       setRoute(parseRoute(window.location.pathname));
@@ -46,43 +43,26 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Update SEO metadata, canonical URL and JSON-LD for active route
   useEffect(() => {
-    if (route.page === 'home') {
-      clearDynamicSeo();
-    } else if (route.page === 'about') {
-      updateSeoForAbout();
-    } else if (route.page === 'particulares' || route.page === 'empresas') {
-      updateSeoForAudience(route.page);
-    } else if (route.page === 'blog') {
-      updateSeoForBlogIndex();
-    } else if (route.page === 'contacto') {
-      updateSeoForContact();
-    } else if (route.page === 'zone') {
-      const zone = SERVICE_ZONES.find((z) => z.slug === route.slug);
-      if (zone) updateSeoForZone(zone);
-      else clearDynamicSeo();
-    } else if (route.page === 'article') {
-      const article = BLOG_ARTICLES.find((a) => a.slug === route.slug);
-      if (article) updateSeoForArticle(article);
-      else clearDynamicSeo();
-    }
+    applySeoToDocument(route);
   }, [route]);
 
   const navigate = (nextRoute: AppRoute, sectionId?: string) => {
-    const nextPath = buildPath(nextRoute);
-    if (window.location.pathname !== nextPath) {
-      window.history.pushState({}, '', nextPath);
+    const nextPath = buildPath(nextRoute, sectionId);
+    if (typeof window !== 'undefined') {
+      const currentFull = `${window.location.pathname}${window.location.hash}`;
+      if (currentFull !== nextPath) {
+        window.history.pushState({}, '', nextPath);
+      }
+      if (sectionId) {
+        window.setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
     setRoute(nextRoute);
-
-    if (sectionId) {
-      window.setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
   };
 
   const handleRequestService = (
@@ -118,6 +98,11 @@ export default function App() {
     navigate({ page: 'contacto' });
   };
 
+  const activeService =
+    route.page === 'service'
+      ? SERVICES.find((s) => s.id === route.slug) || SERVICES[0]
+      : null;
+
   const activeZone =
     route.page === 'zone'
       ? SERVICE_ZONES.find((z) => z.slug === route.slug) || SERVICE_ZONES[0]
@@ -136,10 +121,9 @@ export default function App() {
     <div id="inicio" className="min-h-screen flex flex-col bg-[#F4F7FC] text-[#0F172A]">
       <Header currentRoute={route} onNavigate={navigate} />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {route.page === 'home' && (
           <>
-            {/* Hero Section: Unified Deep Indigo Canvas + Electric Cyan Primary CTA */}
             <section
               aria-labelledby="hero-heading"
               className="bg-gradient-to-br from-[#1E1B4B] via-[#252262] to-[#17153B] text-white"
@@ -157,9 +141,10 @@ export default function App() {
                       Reparación de ordenadores y soporte técnico en la Sierra y Madrid
                     </h1>
                     <p className="mt-5 text-base md:text-lg text-indigo-100/85 leading-relaxed max-w-[54ch]">
-                      Arreglamos tu portátil o PC de sobremesa, ampliamos a SSD, eliminamos virus,
-                      mejoramos tu Wi-Fi y damos mantenimiento a empresas en Galapagar, El Escorial,
-                      Villalba, Torrelodones, Sierra Norte y eje Norte / A-6.
+                      En {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}) arreglamos tu
+                      portátil o PC de sobremesa, ampliamos a SSD, eliminamos virus, mejoramos tu
+                      Wi-Fi y damos mantenimiento a empresas en Galapagar, El Escorial, Villalba,
+                      Torrelodones, Sierra Norte y eje Norte / A-6.
                     </p>
 
                     <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -196,7 +181,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Full-Width 4-Column Quantitative Proof Strip */}
                 <div className="mt-10 pt-8 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                   {PROOF_METRICS.map((metric) => (
                     <div
@@ -213,13 +197,12 @@ export default function App() {
               </div>
             </section>
 
-            {/* Consistent Audience Entry Blocks: Clean White Cards with Unified Indigo Accents */}
             <section aria-label="Elige tu perfil" className="bg-[#F4F7FC] py-10 md:py-12">
               <div className="max-w-[1200px] mx-auto px-5 md:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-                <button
-                  type="button"
-                  onClick={() => navigate({ page: 'particulares' })}
-                  className="text-left p-6 md:p-7 bg-white border border-[#DDE5F4] hover:border-[#4338CA] rounded-xl transition-colors flex flex-col justify-between gap-4 cursor-pointer group"
+                <AppLink
+                  route={{ page: 'particulares' }}
+                  onNavigate={navigate}
+                  className="text-left p-6 md:p-7 bg-white border border-[#DDE5F4] hover:border-[#4338CA] rounded-xl transition-colors flex flex-col justify-between gap-4 group"
                 >
                   <div>
                     <div className="flex items-center gap-2.5 text-[15px] font-semibold text-slate-900">
@@ -237,12 +220,12 @@ export default function App() {
                     <span>Entrar a servicios para particulares</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </span>
-                </button>
+                </AppLink>
 
-                <button
-                  type="button"
-                  onClick={() => navigate({ page: 'empresas' })}
-                  className="text-left p-6 md:p-7 bg-white border border-[#DDE5F4] hover:border-[#4338CA] rounded-xl transition-colors flex flex-col justify-between gap-4 cursor-pointer group"
+                <AppLink
+                  route={{ page: 'empresas' }}
+                  onNavigate={navigate}
+                  className="text-left p-6 md:p-7 bg-white border border-[#DDE5F4] hover:border-[#4338CA] rounded-xl transition-colors flex flex-col justify-between gap-4 group"
                 >
                   <div>
                     <div className="flex items-center gap-2.5 text-[15px] font-semibold text-slate-900">
@@ -260,12 +243,12 @@ export default function App() {
                     <span>Entrar a soluciones para empresas</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </span>
-                </button>
+                </AppLink>
               </div>
             </section>
 
             <ServicesSection
-              onSelectServiceForDetail={setSelectedServiceDetail}
+              onNavigate={navigate}
               onRequestService={(service) =>
                 handleRequestService(
                   service,
@@ -274,9 +257,14 @@ export default function App() {
               }
             />
 
-            <AboutSection onNavigate={(r) => navigate(r)} />
+            <ZonesSection
+              onNavigate={navigate}
+              onSelectZone={(zone) => navigate({ page: 'zone', slug: zone.slug })}
+            />
 
-            <BlogSection onOpenArticle={handleOpenArticle} />
+            <AboutSection onNavigate={navigate} />
+
+            <BlogSection onNavigate={navigate} onOpenArticle={handleOpenArticle} />
 
             <FaqSection />
 
@@ -284,22 +272,15 @@ export default function App() {
               contactIntent={contactIntent}
               onClearIntent={() => setContactIntent(null)}
             />
-
-            <ZonesSection
-              onSelectZone={(zone) => navigate({ page: 'zone', slug: zone.slug })}
-            />
           </>
         )}
 
-        {route.page === 'about' && (
-          <AboutPageView onNavigate={(r) => navigate(r)} />
-        )}
+        {route.page === 'about' && <AboutPageView onNavigate={navigate} />}
 
         {route.page === 'particulares' && (
           <AudiencePageView
             audience="particulares"
-            onNavigate={(r) => navigate(r)}
-            onSelectServiceDetail={setSelectedServiceDetail}
+            onNavigate={navigate}
             onRequestService={handleRequestService}
           />
         )}
@@ -307,16 +288,37 @@ export default function App() {
         {route.page === 'empresas' && (
           <AudiencePageView
             audience="empresas"
-            onNavigate={(r) => navigate(r)}
-            onSelectServiceDetail={setSelectedServiceDetail}
+            onNavigate={navigate}
             onRequestService={handleRequestService}
+          />
+        )}
+
+        {route.page === 'services' && (
+          <ServicesIndexPageView
+            onNavigate={navigate}
+            onRequestService={handleRequestService}
+          />
+        )}
+
+        {route.page === 'service' && activeService && (
+          <ServicePageView
+            service={activeService}
+            onNavigate={navigate}
+            onRequestService={handleRequestService}
+          />
+        )}
+
+        {route.page === 'zones' && (
+          <ZonesIndexPageView
+            onNavigate={navigate}
+            onSelectZone={(zone) => navigate({ page: 'zone', slug: zone.slug })}
           />
         )}
 
         {route.page === 'zone' && activeZone && (
           <ZonePageView
             zone={activeZone}
-            onNavigate={(r) => navigate(r)}
+            onNavigate={navigate}
             onRequestInZone={handleRequestInZone}
           />
         )}
@@ -325,25 +327,25 @@ export default function App() {
           <div className="bg-white">
             <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-10">
               <nav aria-label="Migas de pan" className="text-sm text-slate-500 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => navigate({ page: 'home' })}
-                  className="hover:text-slate-900 hover:underline underline-offset-4 cursor-pointer"
+                <AppLink
+                  route={{ page: 'home' }}
+                  onNavigate={navigate}
+                  className="hover:text-slate-900 hover:underline underline-offset-4"
                 >
                   Inicio
-                </button>
+                </AppLink>
                 <span aria-hidden="true">/</span>
                 <span className="text-slate-900 font-medium">Blog técnico</span>
               </nav>
             </div>
-            <BlogSection onOpenArticle={handleOpenArticle} />
+            <BlogSection onNavigate={navigate} onOpenArticle={handleOpenArticle} headingAs="h1" />
           </div>
         )}
 
         {route.page === 'article' && activeArticle && (
           <BlogArticlePageView
             article={activeArticle}
-            onNavigate={(r) => navigate(r)}
+            onNavigate={navigate}
             onAskTechnician={handleAskTechnicianFromArticle}
           />
         )}
@@ -352,13 +354,13 @@ export default function App() {
           <div className="bg-white">
             <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-10">
               <nav aria-label="Migas de pan" className="text-sm text-slate-500 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => navigate({ page: 'home' })}
-                  className="hover:text-slate-900 hover:underline underline-offset-4 cursor-pointer"
+                <AppLink
+                  route={{ page: 'home' }}
+                  onNavigate={navigate}
+                  className="hover:text-slate-900 hover:underline underline-offset-4"
                 >
                   Inicio
-                </button>
+                </AppLink>
                 <span aria-hidden="true">/</span>
                 <span className="text-slate-900 font-medium">Contacto</span>
               </nav>
@@ -366,29 +368,17 @@ export default function App() {
             <ContactSection
               contactIntent={contactIntent}
               onClearIntent={() => setContactIntent(null)}
+              headingAs="h1"
             />
           </div>
         )}
+
+        {route.page === 'legal' && (
+          <LegalPageView topic={route.topic} onNavigate={navigate} />
+        )}
       </main>
 
-      <Footer onNavigate={navigate} onOpenLegal={setLegalTopic} />
-
-      <ServiceDetailModal
-        service={selectedServiceDetail}
-        onClose={() => setSelectedServiceDetail(null)}
-        onRequestService={(service) =>
-          handleRequestService(
-            service,
-            service.audience === 'Empresa' ? 'Empresa' : 'Particular'
-          )
-        }
-      />
-
-      <LegalModal
-        topic={legalTopic}
-        onChangeTopic={setLegalTopic}
-        onClose={() => setLegalTopic(null)}
-      />
+      <Footer onNavigate={navigate} />
     </div>
   );
 }

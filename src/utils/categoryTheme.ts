@@ -9,16 +9,31 @@ export function getServiceCategoryPillClass(
 ): string {
   switch (category) {
     case 'Reparación':
-      return 'bg-emerald-50 text-emerald-800 border border-emerald-200';
+      return 'bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]';
     case 'Empresas':
-      return 'bg-[#EEF2FF] text-[#3730A3] border border-[#C7D2FE]';
+      return 'bg-[#DBEAFE] text-[#1E40AF] border border-[#BFDBFE]';
     case 'Redes y Seguridad':
-      return 'bg-sky-50 text-sky-800 border border-sky-200';
+      return 'bg-[#E0F2FE] text-[#075985] border border-[#BAE6FD]';
     case 'Datos y Nube':
-      return 'bg-amber-50 text-amber-900 border border-amber-200';
+      return 'bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0]';
   }
 }
 
-export function getBlogTopicPillClass(_topic: BlogArticle['topic']): string {
-  return 'bg-[#EEF2FF] text-[#3730A3] border border-[#C7D2FE]';
+/**
+ * Semantic pill badge styles per blog topic so users immediately distinguish
+ * hardware, networking, security, Windows, and preventive maintenance guides.
+ */
+export function getBlogTopicPillClass(topic: BlogArticle['topic']): string {
+  switch (topic) {
+    case 'Hardware':
+      return 'bg-[#FFEDD5] text-[#9A3412] border border-[#FED7AA]';
+    case 'Redes Wi-Fi':
+      return 'bg-[#E0F2FE] text-[#075985] border border-[#BAE6FD]';
+    case 'Seguridad':
+      return 'bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0]';
+    case 'Windows':
+      return 'bg-[#DBEAFE] text-[#1E40AF] border border-[#BFDBFE]';
+    case 'Mantenimiento':
+      return 'bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]';
+  }
 }

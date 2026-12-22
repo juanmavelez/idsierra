@@ -3,19 +3,18 @@ import { SERVICE_ZONES } from '../data/locationsData';
 import { BUSINESS_INFO, FAQ_ITEMS, SERVICES } from '../data/siteData';
 import type { AppRoute, ServiceItem } from '../types/site';
 import { getServiceCategoryPillClass } from '../utils/categoryTheme';
+import { AppLink } from './AppLink';
 import { SafeLineText } from './SafeLineText';
 
 interface AudiencePageViewProps {
   audience: 'particulares' | 'empresas';
-  onNavigate: (route: AppRoute) => void;
-  onSelectServiceDetail: (service: ServiceItem) => void;
+  onNavigate: (route: AppRoute, sectionId?: string) => void;
   onRequestService: (service: ServiceItem, clientType: 'Particular' | 'Empresa') => void;
 }
 
 export function AudiencePageView({
   audience,
   onNavigate,
-  onSelectServiceDetail,
   onRequestService,
 }: AudiencePageViewProps) {
   const isHome = audience === 'particulares';
@@ -44,17 +43,19 @@ export function AudiencePageView({
 
   return (
     <div className="bg-[#F4F7FC]">
-      {/* Breadcrumb & Unified Deep Indigo Hero */}
       <section className="bg-gradient-to-br from-[#1E1B4B] via-[#252262] to-[#17153B] text-white">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-12 md:py-16">
-          <nav aria-label="Migas de pan" className="text-sm text-indigo-200/80 mb-6 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'home' })}
-              className="hover:text-white hover:underline underline-offset-4 cursor-pointer"
+          <nav
+            aria-label="Migas de pan"
+            className="text-sm text-indigo-200/80 mb-6 flex items-center gap-2"
+          >
+            <AppLink
+              route={{ page: 'home' }}
+              onNavigate={onNavigate}
+              className="hover:text-white hover:underline underline-offset-4"
             >
               Inicio
-            </button>
+            </AppLink>
             <span aria-hidden="true">/</span>
             <span className="text-white font-medium">
               {isHome ? 'Particulares' : 'Empresas'}
@@ -80,21 +81,23 @@ export function AudiencePageView({
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'contacto' })}
-                  className="px-5 py-2.5 text-sm font-semibold text-[#0F172A] bg-[#38BDF8] hover:bg-[#7DD3FC] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                <AppLink
+                  route={{ page: 'contacto' }}
+                  onNavigate={onNavigate}
+                  className="px-5 py-2.5 text-sm font-semibold text-[#0F172A] bg-[#38BDF8] hover:bg-[#7DD3FC] rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   {isHome ? 'Pedir reparación a domicilio' : 'Solicitar propuesta para empresa'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: isHome ? 'empresas' : 'particulares' })}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-100 hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                </AppLink>
+                <AppLink
+                  route={{ page: isHome ? 'empresas' : 'particulares' }}
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-100 hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>{isHome ? 'Ver servicios para empresas' : 'Ver servicios para particulares'}</span>
+                  <span>
+                    {isHome ? 'Ver servicios para empresas' : 'Ver servicios para particulares'}
+                  </span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </AppLink>
               </div>
             </div>
 
@@ -135,7 +138,6 @@ export function AudiencePageView({
         </div>
       </section>
 
-      {/* Filtered Services */}
       <section className="py-16 md:py-20">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8">
           <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-slate-900 mb-8">
@@ -148,8 +150,8 @@ export function AudiencePageView({
                 : filteredServices.length === 2 ||
                     filteredServices.length === 4 ||
                     filteredServices.length === 8
-                ? 'md:grid-cols-2'
-                : 'md:grid-cols-2 lg:grid-cols-3'
+                  ? 'md:grid-cols-2'
+                  : 'md:grid-cols-2 lg:grid-cols-3'
             }`}
           >
             {filteredServices.map((service) => (
@@ -171,7 +173,13 @@ export function AudiencePageView({
                     </span>
                   </div>
                   <h3 className="mt-3 text-xl font-semibold text-slate-900 leading-snug">
-                    <SafeLineText text={service.title} />
+                    <AppLink
+                      route={{ page: 'service', slug: service.id }}
+                      onNavigate={onNavigate}
+                      className="hover:text-[#4338CA] transition-colors"
+                    >
+                      <SafeLineText text={service.title} />
+                    </AppLink>
                   </h3>
                   <p className="mt-2 text-[15px] text-slate-600 leading-relaxed">
                     {service.shortDescription}
@@ -186,13 +194,13 @@ export function AudiencePageView({
                     <span className="text-sm text-slate-600 text-right">{service.turnaround}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => onSelectServiceDetail(service)}
-                      className="text-sm font-medium text-slate-700 hover:text-slate-900 hover:underline underline-offset-4 cursor-pointer"
+                    <AppLink
+                      route={{ page: 'service', slug: service.id }}
+                      onNavigate={onNavigate}
+                      className="text-sm font-medium text-slate-700 hover:text-slate-900 hover:underline underline-offset-4"
                     >
                       Ver detalles
-                    </button>
+                    </AppLink>
                     <button
                       type="button"
                       onClick={() => onRequestService(service, targetClientType)}
@@ -209,7 +217,6 @@ export function AudiencePageView({
         </div>
       </section>
 
-      {/* Zone Quick Directory */}
       <section className="py-16 bg-white border-y border-[#DDE5F4]">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8">
           <div className="max-w-2xl mb-8">
@@ -222,38 +229,37 @@ export function AudiencePageView({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {SERVICE_ZONES.map((zone) => (
-              <button
+              <AppLink
                 key={zone.slug}
-                type="button"
-                onClick={() => onNavigate({ page: 'zone', slug: zone.slug })}
-                className="text-left p-4 bg-[#F4F7FC] hover:bg-[#EEF2FF] border border-[#DDE5F4] hover:border-[#818CF8] rounded-lg transition-colors cursor-pointer group"
+                route={{ page: 'zone', slug: zone.slug }}
+                onNavigate={onNavigate}
+                className="text-left p-4 bg-[#F4F7FC] hover:bg-[#EEF2FF] border border-[#DDE5F4] hover:border-[#818CF8] rounded-lg transition-colors group block"
               >
                 <div className="flex items-center gap-1.5 text-[15px] font-medium text-slate-900 group-hover:text-[#4338CA]">
                   <MapPin className="w-4 h-4 text-[#4338CA] shrink-0" aria-hidden="true" />
                   <span className="truncate">{zone.name}</span>
                 </div>
                 <div className="mt-1 text-sm text-slate-500 truncate">{zone.travelNote}</div>
-              </button>
+              </AppLink>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Audience FAQs */}
       <section className="py-16">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4">
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
               Dudas frecuentes
             </h2>
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'home' })}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#4338CA] hover:text-[#3730A3] cursor-pointer"
+            <AppLink
+              route={{ page: 'home' }}
+              onNavigate={onNavigate}
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#4338CA] hover:text-[#3730A3]"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Volver al inicio</span>
-            </button>
+            </AppLink>
           </div>
           <div className="lg:col-span-8 bg-white border border-[#DDE5F4] rounded-xl px-6 divide-y divide-[#E8EEF9]">
             {filteredFaqs.map((faq) => (
