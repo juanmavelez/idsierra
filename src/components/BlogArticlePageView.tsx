@@ -5,7 +5,7 @@ import { BLOG_ARTICLES, SERVICES } from '../data/siteData';
 import type { AppRoute, BlogArticle, ServiceItem } from '../types/site';
 import { getBlogTopicPillClass } from '../utils/categoryTheme';
 import { AppLink } from './AppLink';
-import { ResilientImage } from './ResilientImage';
+import { TopicSchematic } from './TechnicalVisuals';
 
 interface BlogArticlePageViewProps {
   article: BlogArticle;
@@ -68,12 +68,12 @@ export function BlogArticlePageView({
       <article className="max-w-[820px] mx-auto px-5 md:px-8 py-12 md:py-16">
         <nav
           aria-label="Migas de pan"
-          className="text-sm text-slate-500 mb-6 flex flex-wrap items-center gap-2"
+          className="text-sm text-[#475569] mb-6 flex flex-wrap items-center gap-2"
         >
           <AppLink
             route={{ page: 'home' }}
             onNavigate={onNavigate}
-            className="hover:text-slate-900 hover:underline underline-offset-4"
+            className="hover:text-[#0F172A] hover:underline underline-offset-4"
           >
             Inicio
           </AppLink>
@@ -81,16 +81,16 @@ export function BlogArticlePageView({
           <AppLink
             route={{ page: 'blog' }}
             onNavigate={onNavigate}
-            className="hover:text-slate-900 hover:underline underline-offset-4"
+            className="hover:text-[#0F172A] hover:underline underline-offset-4"
           >
             Blog técnico
           </AppLink>
           <span aria-hidden="true">/</span>
-          <span className="text-slate-900 font-medium">{article.topic}</span>
+          <span className="text-[#0F172A] font-medium">{article.topic}</span>
         </nav>
 
         <header>
-          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-[#475569]">
             <span
               className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${getBlogTopicPillClass(
                 article.topic
@@ -105,41 +105,30 @@ export function BlogArticlePageView({
             <span>Nivel {article.difficulty.toLowerCase()}</span>
           </div>
 
-          <h1 className="mt-3 text-[clamp(1.85rem,3.4vw,2.6rem)] font-bold tracking-tight text-slate-900 leading-tight">
+          <h1 className="mt-3 text-[clamp(1.85rem,3.4vw,2.6rem)] font-bold tracking-tight text-[#0F172A] leading-tight">
             {article.title}
           </h1>
 
-          <p className="mt-4 text-lg text-slate-600 leading-relaxed">{article.excerpt}</p>
+          <p className="mt-4 text-lg text-[#475569] leading-relaxed">{article.excerpt}</p>
 
-          <div className="mt-5 pt-4 border-t border-[#DDE5F4] text-sm text-slate-500">
-            Por <span className="font-medium text-slate-900">{article.author}</span> ·{' '}
+          <div className="mt-5 pt-4 border-t border-[#E2E8F0] text-sm text-[#475569]">
+            Por <span className="font-medium text-[#0F172A]">{article.author}</span> ·{' '}
             {article.authorRole}
           </div>
         </header>
 
-        {article.image && (
-          <div className="mt-8 aspect-[16/9] rounded-xl overflow-hidden border border-[#DDE5F4] bg-[#E8EEF9]">
-            <ResilientImage
-              src={article.image}
-              alt={article.imageAlt || article.title}
-              fallbackLabel={article.title}
-              loading="eager"
-              fetchPriority="high"
-              width={1000}
-              height={563}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        )}
+        <div className="mt-8 rounded-2xl overflow-hidden border border-[#1E293B]">
+          <TopicSchematic topic={article.topic} />
+        </div>
 
         <div className="mt-10 space-y-8">
           {article.sections.map((section) => (
             <section key={section.heading} className="space-y-3">
-              <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">
+              <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-[#0F172A]">
                 {section.heading}
               </h2>
               {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="text-base text-slate-700 leading-7">
+                <p key={paragraph} className="text-base text-[#334155] leading-7">
                   {paragraph}
                 </p>
               ))}
@@ -148,9 +137,9 @@ export function BlogArticlePageView({
                   {section.steps.map((step, idx) => (
                     <li
                       key={step}
-                      className="flex items-start gap-3 text-base text-slate-700 leading-relaxed"
+                      className="flex items-start gap-3 text-base text-[#334155] leading-relaxed"
                     >
-                      <span className="font-mono text-xs font-semibold text-[#4338CA] tabular-nums pt-1.5 shrink-0">
+                      <span className="font-mono text-xs font-bold text-[#2563EB] tabular-nums pt-1.5 shrink-0">
                         {idx + 1}.
                       </span>
                       <span>{step}</span>
@@ -159,13 +148,13 @@ export function BlogArticlePageView({
                 </ol>
               )}
               {section.command && (
-                <div className="mt-3 border border-[#312E81] rounded-lg overflow-hidden bg-[#1E1B4B] text-slate-100">
-                  <div className="px-4 py-2 bg-[#17153B] border-b border-[#312E81] flex items-center justify-between gap-2 text-sm text-indigo-200">
+                <div className="mt-3 border border-[#1E293B] rounded-xl overflow-hidden bg-[#0F172A] text-slate-100">
+                  <div className="px-4 py-2 bg-[#090E17] border-b border-white/10 flex items-center justify-between gap-2 text-sm text-[#CBD5E1]">
                     <span>{section.command.label}</span>
                     <button
                       type="button"
                       onClick={() => handleCopyCommand(section.command!.code)}
-                      className="inline-flex items-center gap-1.5 text-indigo-100 hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-[#E2E8F0] hover:text-white transition-colors cursor-pointer"
                     >
                       {copiedCode === section.command.code ? (
                         <>
@@ -180,7 +169,7 @@ export function BlogArticlePageView({
                       )}
                     </button>
                   </div>
-                  <pre className="p-4 text-sm font-mono overflow-x-auto">
+                  <pre className="p-4 text-sm font-mono overflow-x-auto text-[#F8FAFC]">
                     <code>{section.command.code}</code>
                   </pre>
                 </div>
@@ -188,25 +177,25 @@ export function BlogArticlePageView({
             </section>
           ))}
 
-          <div className="p-5 bg-[#EEF2FF] border border-[#C7D2FE] rounded-xl">
-            <div className="text-sm font-semibold text-[#312E81]">
+          <div className="p-5 bg-[#ECFDF5]/75 border border-[#A7F3D0] rounded-xl">
+            <div className="text-sm font-semibold text-[#065F46]">
               Recomendación de ID Sierra
             </div>
-            <p className="mt-1.5 text-[15px] text-slate-700 leading-relaxed">
+            <p className="mt-1.5 text-[15px] text-[#334155] leading-relaxed">
               {article.summaryTip}
             </p>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-[#DDE5F4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-10 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <button
             type="button"
             onClick={handleToggleHelpful}
             aria-pressed={isHelpful}
             className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border transition-colors cursor-pointer w-fit ${
               isHelpful
-                ? 'bg-[#1E1B4B] text-white border-[#1E1B4B]'
-                : 'bg-white text-slate-700 border-[#DDE5F4] hover:bg-[#F4F7FC]'
+                ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:bg-[#F1F5F9]'
             }`}
           >
             <ThumbsUp className="w-4 h-4" aria-hidden="true" />
@@ -218,7 +207,7 @@ export function BlogArticlePageView({
               <AppLink
                 route={{ page: 'service', slug: relatedService.id }}
                 onNavigate={onNavigate}
-                className="px-4 py-2 text-sm font-medium text-[#312E81] bg-[#EEF2FF] hover:bg-[#E0E7FF] border border-[#C7D2FE] rounded-lg transition-colors"
+                className="px-4 py-2 text-sm font-medium text-[#0F172A] bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] rounded-lg transition-colors"
               >
                 Ver servicio relacionado
               </AppLink>
@@ -226,7 +215,7 @@ export function BlogArticlePageView({
             <button
               type="button"
               onClick={() => onAskTechnician(relatedService, article.title)}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors cursor-pointer"
             >
               <span>Consultar con un técnico</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -235,8 +224,8 @@ export function BlogArticlePageView({
         </div>
 
         {relatedZones.length > 0 && (
-          <div className="mt-10 pt-8 border-t border-[#DDE5F4]">
-            <h2 className="text-sm font-semibold text-slate-900 mb-3">
+          <div className="mt-10 pt-8 border-t border-[#E2E8F0]">
+            <h2 className="text-sm font-semibold text-[#0F172A] mb-3">
               Zonas donde realizamos este servicio
             </h2>
             <div className="flex flex-wrap gap-3">
@@ -245,9 +234,9 @@ export function BlogArticlePageView({
                   key={zone.slug}
                   route={{ page: 'zone', slug: zone.slug }}
                   onNavigate={onNavigate}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#3730A3] bg-[#EEF2FF] hover:bg-[#E0E7FF] border border-[#C7D2FE] rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#0F172A] bg-[#F8FAFC] hover:border-[#2563EB] hover:text-[#2563EB] border border-[#E2E8F0] rounded-lg transition-colors"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-[#4338CA]" aria-hidden="true" />
+                  <MapPin className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
                   <span>{zone.name}</span>
                 </AppLink>
               ))}
@@ -255,20 +244,20 @@ export function BlogArticlePageView({
           </div>
         )}
 
-        <div className="mt-10 pt-8 border-t border-[#DDE5F4]">
-          <h2 className="text-sm font-semibold text-slate-900 mb-4">Otras guías relacionadas</h2>
+        <div className="mt-10 pt-8 border-t border-[#E2E8F0]">
+          <h2 className="text-sm font-semibold text-[#0F172A] mb-4">Otras guías relacionadas</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {relatedArticles.map((related) => (
               <AppLink
                 key={related.slug}
                 route={{ page: 'article', slug: related.slug }}
                 onNavigate={onNavigate}
-                className="block text-left p-4 border border-[#DDE5F4] rounded-lg hover:border-[#C7D2FE] hover:bg-[#F4F7FC] transition-colors"
+                className="block text-left p-4 border border-[#E2E8F0] rounded-xl hover:border-[#2563EB] hover:bg-[#F8FAFC] transition-colors"
               >
-                <div className="text-sm text-slate-500">
+                <div className="text-sm text-[#475569]">
                   {related.topic} · {related.readingMinutes} min
                 </div>
-                <div className="mt-1 text-[15px] font-semibold text-slate-900 leading-snug">
+                <div className="mt-1 text-[15px] font-semibold text-[#0F172A] leading-snug">
                   {related.title}
                 </div>
               </AppLink>
@@ -277,7 +266,7 @@ export function BlogArticlePageView({
           <AppLink
             route={{ page: 'blog' }}
             onNavigate={onNavigate}
-            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] hover:text-[#0F172A]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Ver todas las guías del blog</span>

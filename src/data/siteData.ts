@@ -1,10 +1,4 @@
 import type { BlogArticle, FaqItem, ServiceItem } from '../types/site';
-import aboutTechnicianImg from '../assets/images/about_technician_team_1797719889449.jpg';
-import blogSecurityImg from '../assets/images/blog_cybersecurity_backup_1797719889113.jpg';
-import blogSsdImg from '../assets/images/blog_ssd_upgrade_1797719890772.jpg';
-import blogWifiImg from '../assets/images/blog_wifi_router_1797719891932.jpg';
-import heroWorkshopImg from '../assets/images/hero_it_workshop_1797719890226.jpg';
-import serviceServerImg from '../assets/images/service_server_maintenance_1797719888655.jpg';
 
 export const BUSINESS_INFO = {
   name: 'ID Sierra',
@@ -51,20 +45,6 @@ export const BUSINESS_INFO = {
     'Moralzarzal',
     'Majadahonda',
   ],
-};
-
-export const HERO_IMAGE = {
-  src: heroWorkshopImg,
-  alt: 'Taller y banco de soporte técnico de ID Sierra con técnicos diagnosticando portátiles y equipos informáticos',
-  width: 1280,
-  height: 714,
-};
-
-export const ABOUT_IMAGE = {
-  src: aboutTechnicianImg,
-  alt: 'Especialista informático explicando el funcionamiento y puesta a punto de un portátil recién reparado a una clienta',
-  width: 1000,
-  height: 750,
 };
 
 export const PROOF_METRICS = [
@@ -145,8 +125,6 @@ export const SERVICES: ServiceItem[] = [
     priceNote: 'Según número de equipos y nivel de cobertura',
     turnaround: 'Atención prioritaria 7 días',
     warranty: 'Acuerdo de mantenimiento sin sorpresas',
-    image: serviceServerImg,
-    imageAlt: 'Armario rack de red y switches profesionales con cableado Ethernet estructurado para empresa',
     includes: [
       'Asistencia técnica remota e in situ en tus instalaciones sin coste de desplazamiento',
       'Mantenimiento preventivo de ordenadores, portátiles, servidores y TPV',
@@ -346,9 +324,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'Antes de jubilar un ordenador de cuatro o cinco años, revisa el uso de disco y memoria en el Administrador de tareas. En muchos casos basta una ampliación para recuperar fluidez.',
     featured: true,
-    image: blogSsdImg,
-    imageAlt:
-      'Técnico instalando una unidad SSD NVMe M.2 en la placa base de un portátil abierto sobre alfombrilla antiestática',
     difficulty: 'Básico',
     relatedServiceId: 'reparacion-mantenimiento',
     relatedZoneSlugs: ['galapagar', 'el-escorial-san-lorenzo', 'collado-villalba'],
@@ -400,8 +375,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorRole: 'Especialistas en redes y cableado',
     excerpt:
       'En viviendas amplias y chalets de la Sierra con muros gruesos o varias plantas, contratar más megas de fibra no resuelve las zonas muertas. Así se diagnostica correctamente.',
-    image: blogWifiImg,
-    imageAlt: 'Punto de acceso Wi-Fi Mesh blanco minimalista colocado sobre escritorio de madera en un despacho luminoso',
     difficulty: 'Básico',
     relatedServiceId: 'redes-cableado-estructurado',
     relatedZoneSlugs: ['torrelodones', 'el-escorial-san-lorenzo', 'soto-del-real-guadalix'],
@@ -447,8 +420,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorRole: 'Nube y copias de seguridad',
     excerpt:
       'Tener un disco duro externo enchufado permanentemente al ordenador no te protege frente a un cifrado por ransomware ni frente a una subida de tensión. Así se estructura un respaldo seguro.',
-    image: blogSecurityImg,
-    imageAlt: 'Portátil conectado mediante cable a un disco externo SSD compacto de copia de seguridad sobre un escritorio claro',
     difficulty: 'Intermedio',
     relatedServiceId: 'nube-copias-seguridad',
     relatedZoneSlugs: ['collado-villalba', 'colmenar-viejo-tres-cantos', 'madrid'],

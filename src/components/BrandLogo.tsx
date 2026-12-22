@@ -4,7 +4,7 @@ interface BrandLogoProps {
 }
 
 /**
- * Geometric twin-peak Sierra + warm amber digital pixel icon.
+ * Geometric twin-peak Sierra + emerald pixel mark.
  */
 export function BrandMark({
   variant = 'light',
@@ -13,8 +13,8 @@ export function BrandMark({
   variant?: 'light' | 'dark';
   className?: string;
 }) {
-  const peakColor = variant === 'dark' ? '#93C5FD' : '#1D4ED8';
-  const pixelColor = variant === 'dark' ? '#F59E0B' : '#B45309';
+  const peakColor = variant === 'dark' ? '#60A5FA' : '#2563EB';
+  const pixelColor = variant === 'dark' ? '#34D399' : '#059669';
 
   return (
     <svg
@@ -41,8 +41,8 @@ export function BrandMark({
  * the two-line "Informática / de la Sierra" wordmark.
  */
 export function BrandLogo({ variant = 'light', compact = false }: BrandLogoProps) {
-  const titleColor = variant === 'dark' ? 'text-white' : 'text-[#141E2B]';
-  const subtitleColor = variant === 'dark' ? 'text-[#FCD34D]' : 'text-[#1D4ED8]';
+  const titleColor = variant === 'dark' ? 'text-white' : 'text-[#0F172A]';
+  const subtitleColor = variant === 'dark' ? 'text-[#60A5FA]' : 'text-[#2563EB]';
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">

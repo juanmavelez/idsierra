@@ -5,18 +5,18 @@
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #f7f5f0;
+  --color-canvas: #f8fafc;
   --color-surface: #ffffff;
-  --color-subtle: #efece6;
-  --color-border: #e2ddd3;
-  --color-mineral: #141e2b;
-  --color-mineral-deep: #0f172a;
-  --color-ink: #141e2b;
+  --color-subtle: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-mineral: #0f172a;
+  --color-mineral-deep: #090e17;
+  --color-ink: #0f172a;
   --color-ink-muted: #334155;
   --color-ink-soft: #475569;
-  --color-accent: #1d4ed8;
-  --color-accent-hover: #1e40af;
-  --color-amber: #b45309;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-emerald: #047857;
   --color-electric: #38bdf8;
 }
 
@@ -67,69 +67,35 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 2px solid #2563eb;
     outline-offset: 2px;
   }
 }
 
-/* Subtle Sierra topographic contour textures (pure CSS vector, zero photo assets) */
+/* Subtle Sierra topographic contour textures (clean blue/green/slate vectors) */
 .sierra-topo-dark {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='220' viewBox='0 0 440 220' fill='none'%3E%3Cpath d='M-20 185 Q 90 120 200 155 T 460 125' stroke='%23F59E0B' stroke-opacity='0.09' stroke-width='1.2'/%3E%3Cpath d='M-20 148 Q 105 90 225 128 T 460 92' stroke='%2338BDF8' stroke-opacity='0.07' stroke-width='1'/%3E%3Cpath d='M-20 108 Q 130 58 260 95 T 460 58' stroke='%2394A3B8' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E");
-  background-repeat: repeat;
+  background-color: #0f172a;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='220' viewBox='0 0 440 220' fill='none'%3E%3Cpath d='M-20 185 Q 90 120 200 155 T 460 125' stroke='%2338BDF8' stroke-opacity='0.07' stroke-width='1.2'/%3E%3Cpath d='M-20 148 Q 105 90 225 128 T 460 92' stroke='%2310B981' stroke-opacity='0.06' stroke-width='1'/%3E%3Cpath d='M-20 108 Q 130 58 260 95 T 460 58' stroke='%2394A3B8' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #0f172a 0%, #131c2e 55%, #090e17 100%);
+  background-repeat: repeat, no-repeat;
 }
 
 .sierra-topo-light {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='220' viewBox='0 0 440 220' fill='none'%3E%3Cpath d='M-20 185 Q 90 120 200 155 T 460 125' stroke='%23B45309' stroke-opacity='0.07' stroke-width='1.2'/%3E%3Cpath d='M-20 148 Q 105 90 225 128 T 460 92' stroke='%231D4ED8' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='220' viewBox='0 0 440 220' fill='none'%3E%3Cpath d='M-20 185 Q 90 120 200 155 T 460 125' stroke='%232563EB' stroke-opacity='0.05' stroke-width='1.2'/%3E%3Cpath d='M-20 148 Q 105 90 225 128 T 460 92' stroke='%23059669' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 
-/* Smooth horizontal tab scroller with scroll-driven edge fade + IntersectionObserver fallback */
+/* Smooth horizontal tab scroller with deterministic scroll edge fades */
 .tab-scroller {
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: inline proximity;
-  scroll-padding-inline: 2.25rem;
-  --fade-size: 2.25rem;
-  mask:
-    linear-gradient(black, black) no-clip subtract,
-    linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
-    linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+  scroll-padding-inline: 2rem;
 }
 
 .tab-scroller::-webkit-scrollbar {
   display: none;
-}
-
-@supports (animation-timeline: scroll(self inline)) {
-  .tab-scroller {
-    animation: reveal-fade-start linear both, hide-fade-end linear both;
-    animation-timeline: scroll(self inline);
-    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
-  }
-
-  @keyframes reveal-fade-start {
-    to {
-      --fade-start: var(--fade-size);
-    }
-  }
-
-  @keyframes hide-fade-end {
-    from {
-      --fade-end: var(--fade-size);
-    }
-  }
-}
-
-@supports not (animation-timeline: scroll(self inline)) {
-  .tab-scroller {
-    transition: --fade-start 0.2s, --fade-end 0.2s;
-  }
-  .tab-scroller.more-start {
-    --fade-start: var(--fade-size);
-  }
-  .tab-scroller.more-end {
-    --fade-end: var(--fade-size);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
