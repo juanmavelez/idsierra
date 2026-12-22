@@ -15,7 +15,7 @@ export const BUSINESS_INFO = {
   whatsappHref:
     'https://wa.me/34616991741?text=Hola%20ID%20Sierra%2C%20necesito%20ayuda%20inform%C3%A1tica.',
   remoteToolName: 'Splashtop SOS',
-  remoteToolUrl: 'https://www.splashtop.com/sos',
+  remoteToolUrl: 'https://sos.splashtop.eu',
   secondaryPhones: [
     { label: 'Soporte fijo', display: '91 858 82 04', href: 'tel:+34918588204' },
     { label: 'Atención / móvil', display: '690 82 84 20', href: 'tel:+34690828420' },
