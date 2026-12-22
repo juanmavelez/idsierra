@@ -82,11 +82,54 @@ export const SERVICES: ServiceItem[] = [
       'Eliminación de virus, malware y ventanas emergentes',
     ],
     idealFor: 'Equipos lentos, portátiles que se calientan o PC que no encienden.',
-    faq: {
-      question: '¿Perderé mis documentos y fotos al ampliar o reparar el equipo?',
-      answer:
-        'No. Realizamos respaldo o clonación de tus datos antes de intervenir el almacenamiento para que conserves tus carpetas, correos y programas.',
-    },
+    commonCases: [
+      'El ordenador tarda minutos en arrancar o el disco aparece al 100 % en el Administrador de tareas',
+      'El portátil no enciende o se queda en pantalla negra tras una actualización de Windows',
+      'El ventilador suena sin parar y el equipo se apaga por temperatura',
+      'Aparecen ventanas emergentes, virus o programas que no has instalado',
+      'Errores al guardar archivos o bloqueos de varios segundos por un disco que empieza a fallar',
+      'Pantalla dañada o batería que ya no aguanta',
+    ],
+    process: [
+      {
+        title: 'Nos cuentas el síntoma',
+        text: 'Por teléfono o WhatsApp. Si el fallo es de software, podemos revisarlo en remoto sin mover el equipo.',
+      },
+      {
+        title: 'Diagnóstico en taller',
+        text: 'Revisamos alimentación, memoria, disco y temperatura en nuestra base de Galapagar, con recogida sin coste en la zona local.',
+      },
+      {
+        title: 'Presupuesto antes de reparar',
+        text: 'Antes de sustituir ninguna pieza te decimos qué falla y si compensa reparar, ampliar o renovar.',
+      },
+      {
+        title: 'Reparación y entrega',
+        text: 'Respaldamos o clonamos tus datos antes de intervenir y te devolvemos el equipo probado y listo para usar.',
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Perderé mis documentos y fotos al ampliar o reparar el equipo?',
+        answer:
+          'No. Realizamos respaldo o clonación de tus datos antes de intervenir el almacenamiento para que conserves tus carpetas, correos y programas.',
+      },
+      {
+        question: '¿Compensa reparar un ordenador de hace varios años?',
+        answer:
+          'Depende del procesador y del estado general. Si sigue siendo válido para tu uso diario y la pantalla y la batería responden bien, pasar a SSD y ampliar la memoria alarga su vida útil varios años por mucho menos que un equipo nuevo. Si acumula varias averías físicas, te lo decimos antes de que gastes en él.',
+      },
+      {
+        question: '¿Tengo que llevar el equipo al taller?',
+        answer:
+          'No necesariamente. Recogemos y entregamos sin coste de desplazamiento en Galapagar y nuestra zona habitual de la Sierra, y en la base de Galapagar atendemos con cita previa. Las incidencias de software se pueden resolver en remoto.',
+      },
+      {
+        question: '¿Cada cuánto conviene hacer una limpieza interna?',
+        answer:
+          'Como orientación, cada 18 – 24 meses si notas que el ruido del ventilador va en aumento. Abrimos el equipo, retiramos el polvo del disipador y renovamos la pasta térmica; soplar aire a presión desde fuera suele compactar la pelusa dentro del ventilador.',
+      },
+    ],
   },
   {
     id: 'soporte-in-situ-remoto',
@@ -111,11 +154,13 @@ export const SERVICES: ServiceItem[] = [
       'Explicación clara de la causa y medidas preventivas al finalizar',
     ],
     idealFor: 'Particulares, personas que teletrabajan y oficinas que necesitan respuesta ágil.',
-    faq: {
-      question: '¿Es seguro el acceso remoto a mi ordenador?',
-      answer:
-        'Sí. Trabajamos con Splashtop SOS: solo nos conectamos mientras tú autorizas la sesión con un código temporal de 9 dígitos y ves en todo momento lo que realiza el técnico.',
-    },
+    faqs: [
+      {
+        question: '¿Es seguro el acceso remoto a mi ordenador?',
+        answer:
+          'Sí. Trabajamos con Splashtop SOS: solo nos conectamos mientras tú autorizas la sesión con un código temporal de 9 dígitos y ves en todo momento lo que realiza el técnico.',
+      },
+    ],
   },
   {
     id: 'igualas-mantenimiento',
@@ -140,11 +185,54 @@ export const SERVICES: ServiceItem[] = [
       'Asesoramiento continuo en renovación de equipos y software',
     ],
     idealFor: 'Empresas, gestorías, clínicas, comercios y autónomos de Galapagar y alrededores.',
-    faq: {
-      question: '¿Cómo se contrata una iguala de mantenimiento?',
-      answer:
-        'Realizamos una primera revisión gratuita de tus equipos y red actual para proponerte una cuota mensual ajustada a tu tamaño real y necesidades.',
-    },
+    commonCases: [
+      'Un puesto se bloquea o va lento y la oficina no puede esperar días a que llegue un técnico',
+      'Nadie comprueba si las copias de seguridad se están haciendo de verdad',
+      'Windows y el antivirus llevan meses sin actualizarse en varios equipos',
+      'El TPV, la impresora o el programa de gestión fallan en plena jornada',
+      'Hay que renovar varios puestos y no está claro qué comprar ni cuándo',
+      'Alguien ha abierto un correo sospechoso y hay que revisarlo cuanto antes',
+    ],
+    process: [
+      {
+        title: 'Revisión inicial gratuita',
+        text: 'Visitamos la oficina y revisamos equipos, red y copias de seguridad para saber qué conviene resolver primero.',
+      },
+      {
+        title: 'Propuesta de cuota',
+        text: 'Cuota mensual según el número de puestos y la cobertura que necesitas: horario base o 7 días, copias de seguridad, red y VPN.',
+      },
+      {
+        title: 'Puesta al día',
+        text: 'Dejamos actualizaciones, antivirus y copias funcionando antes de empezar el mantenimiento periódico.',
+      },
+      {
+        title: 'Soporte continuo',
+        text: 'Incidencias por teléfono, WhatsApp o sesión remota con el técnico que conoce tu instalación, y revisiones preventivas en la oficina.',
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cómo se contrata una iguala de mantenimiento?',
+        answer:
+          'Realizamos una primera revisión gratuita de tus equipos y red actual para proponerte una cuota mensual ajustada a tu tamaño real y necesidades.',
+      },
+      {
+        question: '¿Qué pasa si la avería ocurre en fin de semana?',
+        answer:
+          'Fuera del horario base de lunes a viernes atendemos urgencias por WhatsApp. Si tu negocio abre en fin de semana, la iguala puede incluir cobertura los 7 días.',
+      },
+      {
+        question: '¿La iguala incluye las visitas a la oficina?',
+        answer:
+          'Sí. La asistencia in situ no tiene coste de desplazamiento en nuestra zona habitual, y la frecuencia de las revisiones preventivas se ajusta al tamaño de la oficina: bajo demanda en despachos pequeños y programadas en pymes con más puestos.',
+      },
+      {
+        question: '¿Sirve para un autónomo o un despacho de dos o tres puestos?',
+        answer:
+          'Sí. Hay igualas pensadas para entre uno y cuatro puestos, con soporte remoto y visitas bajo demanda.',
+      },
+    ],
   },
   {
     id: 'redes-cableado-estructurado',
@@ -169,11 +257,13 @@ export const SERVICES: ServiceItem[] = [
       'Documentación clara de conexiones y claves de administración',
     ],
     idealFor: 'Oficinas, chalets de la Sierra con muros gruesos y locales con mala señal Wi-Fi.',
-    faq: {
-      question: '¿Es compatible con mi router de fibra actual?',
-      answer:
-        'Sí. Integramos la red profesional directamente con tu operador actual (Movistar, Digi, Orange, Vodafone u operadores locales) para aprovechar toda la velocidad contratada.',
-    },
+    faqs: [
+      {
+        question: '¿Es compatible con mi router de fibra actual?',
+        answer:
+          'Sí. Integramos la red profesional directamente con tu operador actual (Movistar, Digi, Orange, Vodafone u operadores locales) para aprovechar toda la velocidad contratada.',
+      },
+    ],
   },
   {
     id: 'internet-comunicaciones',
@@ -198,11 +288,13 @@ export const SERVICES: ServiceItem[] = [
       'Comprobación de rendimiento real por cable y Wi-Fi',
     ],
     idealFor: 'Profesionales que teletrabajan y pymes con varias sedes o acceso remoto.',
-    faq: {
-      question: '¿Podéis ayudarme a conectar dos oficinas o trabajar desde casa como si estuviera allí?',
-      answer:
-        'Sí. Configuramos túneles VPN cifrados para acceder a carpetas compartidas y programas de gestión desde cualquier lugar sin exponer tu servidor a Internet.',
-    },
+    faqs: [
+      {
+        question: '¿Podéis ayudarme a conectar dos oficinas o trabajar desde casa como si estuviera allí?',
+        answer:
+          'Sí. Configuramos túneles VPN cifrados para acceder a carpetas compartidas y programas de gestión desde cualquier lugar sin exponer tu servidor a Internet.',
+      },
+    ],
   },
   {
     id: 'nube-copias-seguridad',
@@ -227,11 +319,13 @@ export const SERVICES: ServiceItem[] = [
       'Recuperación de archivos y revisión de discos en caso de fallo',
     ],
     idealFor: 'Negocios que manejan facturación, clientes y proyectos y familias con archivo fotográfico.',
-    faq: {
-      question: '¿Una carpeta en Google Drive o OneDrive ya es una copia de seguridad?',
-      answer:
-        'No completamente. La sincronización replica borrados accidentales y cifrados por virus; por eso combinamos copias independientes con historial de versiones.',
-    },
+    faqs: [
+      {
+        question: '¿Una carpeta en Google Drive o OneDrive ya es una copia de seguridad?',
+        answer:
+          'No completamente. La sincronización replica borrados accidentales y cifrados por virus; por eso combinamos copias independientes con historial de versiones.',
+      },
+    ],
   },
   {
     id: 'venta-asesoramiento-equipos',
@@ -256,11 +350,13 @@ export const SERVICES: ServiceItem[] = [
       'Puesta en marcha en tu domicilio u oficina si lo necesitas',
     ],
     idealFor: 'Quienes buscan renovar equipo sin complicaciones técnicas ni sorpresas.',
-    faq: {
-      question: '¿Entregáis el ordenador nuevo con mis datos ya pasados?',
-      answer:
-        'Sí. Preparamos el equipo y migramos tus carpetas, correo y programas compatibles para que puedas empezar a usarlo desde el primer minuto.',
-    },
+    faqs: [
+      {
+        question: '¿Entregáis el ordenador nuevo con mis datos ya pasados?',
+        answer:
+          'Sí. Preparamos el equipo y migramos tus carpetas, correo y programas compatibles para que puedas empezar a usarlo desde el primer minuto.',
+      },
+    ],
   },
   {
     id: 'equipos-reacondicionados-montaje-medida',
@@ -285,11 +381,13 @@ export const SERVICES: ServiceItem[] = [
       'Migración opcional de datos desde tu ordenador anterior',
     ],
     idealFor: 'Empresas que renuevan varios puestos, estudiantes, creadores y particulares que buscan fiabilidad.',
-    faq: {
-      question: '¿Qué diferencia hay entre un equipo reacondicionado profesional y uno de segunda mano?',
-      answer:
-        'Los equipos reacondicionados que suministramos provienen de gama empresarial, se limpian y revisan por completo, llevan disco y batería comprobados e incluyen garantía directa de ID Sierra.',
-    },
+    faqs: [
+      {
+        question: '¿Qué diferencia hay entre un equipo reacondicionado profesional y uno de segunda mano?',
+        answer:
+          'Los equipos reacondicionados que suministramos provienen de gama empresarial, se limpian y revisan por completo, llevan disco y batería comprobados e incluyen garantía directa de ID Sierra.',
+      },
+    ],
   },
   {
     id: 'recuperacion-avanzada-datos',
@@ -314,11 +412,53 @@ export const SERVICES: ServiceItem[] = [
       'Derivación y gestión con laboratorio de cámara limpia si existe avería mecánica grave',
     ],
     idealFor: 'Particulares con fotos o documentos importantes y empresas con bases de datos o contabilidad.',
-    faq: {
-      question: '¿Qué debo hacer si mi disco duro hace ruido o no se abre?',
-      answer:
-        'Apágalo y desconéctalo de inmediato. No ejecutes programas de reparación ni intentos repetidos de lectura, ya que podrían dañar los platos o sobrescribir archivos recuperables.',
-    },
+    commonCases: [
+      'El disco externo ya no aparece en el ordenador o pide formatear',
+      'El disco hace clics o ruidos extraños al encenderlo',
+      'Has borrado una carpeta o formateado una tarjeta por error',
+      'Un pendrive o la tarjeta SD de la cámara da error de lectura',
+      'El ordenador no arranca y dentro están las fotos o la contabilidad',
+    ],
+    process: [
+      {
+        title: 'Deja de usar el dispositivo',
+        text: 'Apágalo y desconéctalo. Cada intento de lectura o programa de reparación puede sobrescribir lo que aún es recuperable.',
+      },
+      {
+        title: 'Diagnóstico sin escritura',
+        text: 'En el taller de Galapagar comprobamos si el fallo es lógico o físico sin escribir nada en la unidad.',
+      },
+      {
+        title: 'Presupuesto y clonación',
+        text: 'Con el alcance claro te damos presupuesto. Si es viable, clonamos la unidad sector a sector antes de que se deteriore más.',
+      },
+      {
+        title: 'Entrega de tus archivos',
+        text: 'Recibes los datos recuperados en un disco nuevo o en una copia de seguridad. Si la avería es mecánica grave, gestionamos el laboratorio de cámara limpia.',
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Qué debo hacer si mi disco duro hace ruido o no se abre?',
+        answer:
+          'Apágalo y desconéctalo de inmediato. No ejecutes programas de reparación ni intentos repetidos de lectura, ya que podrían dañar los platos o sobrescribir archivos recuperables.',
+      },
+      {
+        question: '¿Se pueden recuperar archivos después de formatear?',
+        answer:
+          'En muchos casos sí, siempre que no se haya seguido escribiendo en la unidad. Por eso conviene dejar de usarla en cuanto notes el error y traerla tal cual está.',
+      },
+      {
+        question: '¿Y si el disco tiene una avería mecánica?',
+        answer:
+          'Lo valoramos en el diagnóstico. Si necesita cámara limpia, gestionamos el envío a un laboratorio especializado y te informamos del presupuesto antes de seguir adelante.',
+      },
+      {
+        question: '¿Quién ve mis archivos durante la recuperación?',
+        answer:
+          'Tratamos todo el contenido como confidencial: solo comprobamos que los archivos recuperados se abren correctamente antes de entregártelos.',
+      },
+    ],
   },
 ];
 

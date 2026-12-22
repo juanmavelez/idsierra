@@ -25,10 +25,15 @@ export interface ServiceItem {
   imageAlt?: string;
   includes: string[];
   idealFor: string;
-  faq: {
+  commonCases?: string[];
+  process?: {
+    title: string;
+    text: string;
+  }[];
+  faqs: {
     question: string;
     answer: string;
-  };
+  }[];
 }
 
 export type BlogTopic =
