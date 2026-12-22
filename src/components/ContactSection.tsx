@@ -1,5 +1,6 @@
-import { ExternalLink, Headphones, Laptop, Mail, MapPin, MessageCircle, Phone, X } from 'lucide-react';
+import { Mail, MapPin, Phone, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/siteData';
+import { buttonClass, ExternalTextLink, OutwardArrow, WhatsAppButton } from './Button';
 
 export interface ContactIntent {
   label: string;
@@ -9,15 +10,11 @@ export interface ContactIntent {
 interface ContactSectionProps {
   contactIntent?: ContactIntent | null;
   onClearIntent?: () => void;
-  headingAs?: 'h1' | 'h2';
 }
 
-export function ContactSection({
-  contactIntent,
-  onClearIntent,
-  headingAs = 'h2',
-}: ContactSectionProps) {
-  const HeadingTag = headingAs;
+const STEP_TONES = ['bg-[#2563EB]', 'bg-[#047857]'];
+
+export function ContactSection({ contactIntent, onClearIntent }: ContactSectionProps) {
   const whatsappUrl = contactIntent
     ? `https://wa.me/34616991741?text=${encodeURIComponent(contactIntent.message)}`
     : BUSINESS_INFO.whatsappHref;
@@ -28,101 +25,86 @@ export function ContactSection({
       )}&body=${encodeURIComponent(contactIntent.message)}`
     : BUSINESS_INFO.emailHref;
 
-  const googleMapsHref = BUSINESS_INFO.googleMapsUrl;
+  const remoteSteps = [
+    <>
+      Llámanos o escríbenos por WhatsApp al{' '}
+      <strong className="font-bold tabular-nums whitespace-nowrap text-[#0F172A]">
+        {BUSINESS_INFO.phoneDisplay}
+      </strong>
+      .
+    </>,
+    <>
+      Abre <strong className="font-bold text-[#0F172A]">Splashtop SOS</strong> y pásanos el código
+      de sesión de 9 dígitos.
+    </>,
+  ];
 
   return (
     <section
       id="contacto"
       aria-labelledby="contacto-heading"
-      className="py-16 md:py-20 bg-[#F1F5F9] border-t border-[#E2E8F0]"
+      className="py-10 md:py-16 bg-white"
     >
       <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-        <div className="max-w-2xl mb-10">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-[#047857]">
-            <Headphones className="w-4 h-4" aria-hidden="true" />
-            <span>Atención directa</span>
+        {contactIntent && (
+          <div className="mb-8 p-5 bg-[#DBEAFE] rounded-[20px] flex items-start justify-between gap-3">
+            <div className="space-y-1 text-[15px]">
+              <div className="font-bold text-[#0F172A]">
+                Consulta seleccionada: {contactIntent.label}
+              </div>
+              <p className="text-[#334155] leading-relaxed">
+                Al pulsar WhatsApp o Correo incluiremos automáticamente este motivo en tu mensaje.
+              </p>
+            </div>
+            {onClearIntent && (
+              <button
+                type="button"
+                onClick={onClearIntent}
+                aria-label="Quitar servicio seleccionado"
+                className="inline-flex items-center justify-center w-11 h-11 -m-2 text-[#334155] hover:text-[#0F172A] rounded-full transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            )}
           </div>
-          <HeadingTag
-            id="contacto-heading"
-            className="mt-2 text-3xl md:text-4xl font-semibold tracking-tight text-[#0F172A]"
-          >
-            Contacto y soporte remoto en Galapagar y la Sierra
-          </HeadingTag>
-          <p className="mt-3 text-base text-[#475569] leading-relaxed">
-            Llámanos directamente o escríbenos por WhatsApp para concertar reparación, visita a
-            domicilio sin coste de desplazamiento local o iniciar una sesión de soporte remoto.
-          </p>
-        </div>
+        )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Left Column: Crisp White Contact Card */}
-          <div className="lg:col-span-6 p-6 md:p-8 bg-white border border-[#E2E8F0] rounded-2xl flex flex-col justify-between gap-7">
-            <div className="space-y-6">
-              {contactIntent && (
-                <div className="p-4 bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl flex items-start justify-between gap-3">
-                  <div className="space-y-1 text-sm">
-                    <div className="font-semibold text-[#0F172A]">
-                      Consulta seleccionada: {contactIntent.label}
-                    </div>
-                    <p className="text-[#475569] leading-relaxed">
-                      Al pulsar WhatsApp o Correo incluiremos automáticamente este motivo en tu
-                      mensaje.
-                    </p>
-                  </div>
-                  {onClearIntent && (
-                    <button
-                      type="button"
-                      onClick={onClearIntent}
-                      aria-label="Quitar servicio seleccionado"
-                      className="p-1 text-[#64748B] hover:text-[#0F172A] rounded-md transition-colors cursor-pointer shrink-0"
-                    >
-                      <X className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              )}
-
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div className="lg:col-span-6 p-6 md:p-9 bg-[#F1F5F9] rounded-[28px] flex flex-col justify-between gap-7">
+            <div className="space-y-7">
               <div className="space-y-4">
-                <div className="text-[15px] font-semibold text-[#0F172A]">
+                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0F172A]">
                   Atención directa por teléfono o WhatsApp
-                </div>
+                </h2>
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={BUSINESS_INFO.phoneHref}
-                    className="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors tabular-nums whitespace-nowrap shrink-0"
+                    className={`${buttonClass({ kind: 'primary', size: 'lg' })} tabular-nums whitespace-nowrap`}
                   >
-                    <Phone className="w-4 h-4" aria-hidden="true" />
+                    <Phone className="w-5 h-5" aria-hidden="true" />
                     <span>Llamar: +34 {BUSINESS_INFO.phoneDisplay}</span>
                   </a>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-semibold text-white bg-[#047857] hover:bg-[#065F46] rounded-lg transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                    <span>Escribir por WhatsApp</span>
-                  </a>
+                  <WhatsAppButton href={whatsappUrl}>Escribir por WhatsApp</WhatsAppButton>
                 </div>
-                <p className="text-sm text-[#475569] leading-relaxed">
+                <p className="text-base text-[#334155] leading-relaxed">
                   Puedes enviarnos una foto de la pantalla o error por WhatsApp y te orientamos al
                   momento.
                 </p>
               </div>
 
-              <div className="pt-5 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="pt-6 border-t-2 border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#059669] mt-0.5 shrink-0" aria-hidden="true" />
+                  <MapPin className="w-5 h-5 text-[#047857] mt-0.5 shrink-0" aria-hidden="true" />
                   <div>
-                    <div className="text-[15px] font-semibold text-[#0F172A]">
+                    <div className="text-base font-bold text-[#0F172A]">
                       Base operativa (con cita previa)
                     </div>
-                    <address className="not-italic mt-1 text-sm text-[#334155] leading-relaxed">
+                    <address className="not-italic mt-1 text-base text-[#334155] leading-relaxed">
                       {BUSINESS_INFO.address}
                       <br />
                       {BUSINESS_INFO.cityLine}
                     </address>
-                    <p className="mt-1 text-xs text-[#475569]">
+                    <p className="mt-1 text-[15px] text-[#475569]">
                       Atención presencial con cita previa o recogida y entrega.
                     </p>
                   </div>
@@ -131,14 +113,14 @@ export function ContactSection({
                 <div className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-[#2563EB] mt-0.5 shrink-0" aria-hidden="true" />
                   <div>
-                    <div className="text-[15px] font-semibold text-[#0F172A]">Otros teléfonos</div>
-                    <div className="mt-1 space-y-1 text-sm text-[#334155]">
+                    <div className="text-base font-bold text-[#0F172A]">Otros teléfonos</div>
+                    <div className="mt-1 space-y-1 text-base text-[#334155]">
                       {BUSINESS_INFO.secondaryPhones.map((item) => (
                         <div key={item.display}>
                           {item.label}:{' '}
                           <a
                             href={item.href}
-                            className="font-semibold text-[#0F172A] hover:text-[#2563EB] tabular-nums whitespace-nowrap transition-colors"
+                            className="font-bold text-[#0F172A] hover:text-[#1D4ED8] tabular-nums whitespace-nowrap transition-colors"
                           >
                             {item.display}
                           </a>
@@ -149,21 +131,21 @@ export function ContactSection({
                 </div>
               </div>
 
-              <div className="pt-5 border-t border-[#E2E8F0] flex items-start gap-3">
+              <div className="pt-6 border-t-2 border-[#E2E8F0] flex items-start gap-3">
                 <Mail className="w-5 h-5 text-[#2563EB] mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <div className="text-[15px] font-semibold text-[#0F172A]">Correo electrónico</div>
+                  <div className="text-base font-bold text-[#0F172A]">Correo electrónico</div>
                   <a
                     href={mailtoUrl}
-                    className="mt-1 inline-block text-[15px] font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline transition-colors"
+                    className="mt-1 inline-block text-base font-bold text-[#1D4ED8] underline underline-offset-4 hover:text-[#1E40AF] transition-colors"
                   >
                     {BUSINESS_INFO.email}
                   </a>
-                  <div className="text-sm text-[#475569] mt-0.5">
+                  <div className="text-[15px] text-[#475569] mt-1">
                     Contacto directo:{' '}
                     <a
                       href={BUSINESS_INFO.directEmailHref}
-                      className="hover:text-[#0F172A] hover:underline"
+                      className="underline underline-offset-4 hover:text-[#0F172A]"
                     >
                       {BUSINESS_INFO.directEmail}
                     </a>
@@ -172,7 +154,7 @@ export function ContactSection({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#E2E8F0] space-y-2 text-sm text-[#334155] leading-relaxed">
+            <div className="pt-6 border-t-2 border-[#E2E8F0] space-y-2 text-base text-[#334155] leading-relaxed">
               <p>
                 <strong className="text-[#0F172A]">Horario:</strong> {BUSINESS_INFO.hoursSummary}.{' '}
                 {BUSINESS_INFO.weekendHoursNote}.
@@ -181,64 +163,51 @@ export function ContactSection({
             </div>
           </div>
 
-          {/* Right Column: Clean Dark Slate Remote Support Card + Coverage Map */}
-          <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-            <div className="p-6 bg-[#0F172A] text-white border border-[#1E293B] rounded-2xl space-y-4 sierra-topo-dark">
-              <div className="flex items-center gap-2.5 text-[15px] font-semibold text-white">
-                <Laptop className="w-5 h-5 text-[#38BDF8] shrink-0" aria-hidden="true" />
-                <span>Soporte remoto con {BUSINESS_INFO.remoteToolName}</span>
-              </div>
-              <p className="text-sm text-[#CBD5E1] leading-relaxed">
+          <div className="lg:col-span-6 flex flex-col gap-6 lg:gap-8">
+            <div className="p-6 md:p-9 bg-[#EFF6FF] rounded-[28px] space-y-5">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0F172A]">
+                Soporte remoto con {BUSINESS_INFO.remoteToolName}
+              </h2>
+              <p className="text-base text-[#334155] leading-relaxed">
                 Resolvemos incidencias de software, correo, virus o impresoras en remoto mediante
                 una sesión temporal y segura con Splashtop SOS.
               </p>
-              <ol className="space-y-1.5 text-sm text-[#E2E8F0]">
-                <li className="flex gap-2">
-                  <span className="font-mono font-semibold text-[#6EE7B7]">1.</span>
-                  <span>
-                    Llámanos o escríbenos por WhatsApp al{' '}
-                    <strong className="font-semibold tabular-nums whitespace-nowrap text-white">
-                      {BUSINESS_INFO.phoneDisplay}
-                    </strong>
-                    .
-                  </span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="font-mono font-semibold text-[#6EE7B7]">2.</span>
-                  <span>
-                    Abre <strong>Splashtop SOS</strong> y pásanos el código de sesión de 9 dígitos.
-                  </span>
-                </li>
+              <ol className="space-y-3 text-base text-[#334155] m-0 p-0 list-none">
+                {remoteSteps.map((step, index) => (
+                  <li key={index} className="flex items-start gap-3.5 leading-relaxed">
+                    <span
+                      aria-hidden="true"
+                      className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-white font-display text-[15px] font-extrabold shrink-0 ${STEP_TONES[index]}`}
+                    >
+                      {index + 1}
+                    </span>
+                    <span className="pt-1">{step}</span>
+                  </li>
+                ))}
               </ol>
-              <div className="flex flex-wrap gap-2.5 pt-1">
+              <div className="flex flex-wrap gap-3 pt-1">
                 <a
                   href={BUSINESS_INFO.remoteToolUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap"
+                  className={buttonClass({ kind: 'nav', size: 'md' })}
                 >
                   <span>Abrir Splashtop SOS</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <OutwardArrow className="w-[18px] h-[18px]" />
                 </a>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium text-white bg-white/10 border border-white/20 hover:bg-white/15 rounded-lg transition-colors whitespace-nowrap"
-                >
-                  <MessageCircle className="w-4 h-4 text-[#6EE7B7]" aria-hidden="true" />
-                  <span>Pedir sesión por WhatsApp</span>
-                </a>
+                <WhatsAppButton href={whatsappUrl} size="md">
+                  Pedir sesión por WhatsApp
+                </WhatsAppButton>
               </div>
 
-              <details className="pt-3 border-t border-white/15 group">
-                <summary className="cursor-pointer text-xs font-semibold text-[#CBD5E1] hover:text-white select-none py-1">
+              <details className="pt-4 border-t-2 border-[#DBEAFE] group">
+                <summary className="cursor-pointer text-[15px] font-bold text-[#1D4ED8] hover:text-[#1E40AF] select-none min-h-11 flex items-center">
                   Cómo conectar en 60 segundos (3 pasos)
                 </summary>
-                <div className="pt-3 space-y-3 text-xs text-[#CBD5E1]">
+                <div className="pt-3 space-y-4 text-[15px] text-[#334155]">
                   <ol className="space-y-2 list-decimal list-inside leading-relaxed">
                     <li>
-                      Pulsa en <strong className="text-white">Abrir Splashtop SOS</strong> para
+                      Pulsa en <strong className="text-[#0F172A]">Abrir Splashtop SOS</strong> para
                       descargar la utilidad temporal para Windows o Mac.
                     </li>
                     <li>
@@ -246,24 +215,21 @@ export function ContactSection({
                       sistema).
                     </li>
                     <li>
-                      Indícanos el <strong className="text-[#6EE7B7]">código de 9 dígitos</strong>{' '}
+                      Indícanos el <strong className="text-[#065F46]">código de 9 dígitos</strong>{' '}
                       por teléfono o WhatsApp para iniciar la asistencia delante de ti.
                     </li>
                   </ol>
-                  <a
+                  <WhatsAppButton
                     href="https://wa.me/34616991741?text=Hola%20ID%20Sierra%2C%20ya%20tengo%20el%20c%C3%B3digo%20de%209%20d%C3%ADgitos%20de%20Splashtop%20SOS%3A%20"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#047857] hover:bg-[#065F46] text-white font-semibold transition-colors"
+                    size="md"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Ya tengo el código de 9 dígitos</span>
-                  </a>
+                    Ya tengo el código de 9 dígitos
+                  </WhatsAppButton>
                 </div>
               </details>
             </div>
 
-            <div className="border border-[#E2E8F0] rounded-2xl overflow-hidden bg-[#F8FAFC] flex-1 flex flex-col justify-between">
+            <div className="rounded-[28px] overflow-hidden bg-[#F1F5F9] flex-1 flex flex-col justify-between">
               <svg
                 viewBox="0 0 460 230"
                 className="w-full h-auto block"
@@ -391,17 +357,11 @@ export function ContactSection({
                   Base · Galapagar
                 </text>
               </svg>
-              <div className="px-4 py-3 bg-white border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-sm text-[#475569]">
+              <div className="px-6 py-3 flex flex-wrap items-center justify-between gap-x-4 text-[15px] text-[#334155]">
                 <span>Base Galapagar · Calle Ónice, 24</span>
-                <a
-                  href={googleMapsHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline underline-offset-4"
-                >
-                  <span>Abrir en Google Maps</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                <ExternalTextLink href={BUSINESS_INFO.googleMapsUrl}>
+                  Abrir en Google Maps
+                </ExternalTextLink>
               </div>
             </div>
           </div>

@@ -62,7 +62,7 @@ export function ScrollableTabs<T extends string>({
       aria-label={ariaLabel}
       onScroll={updateEdges}
       style={maskImage ? { maskImage, WebkitMaskImage: maskImage } : undefined}
-      className="tab-scroller flex items-center gap-1 p-1 bg-[#F1F5F9] border border-[#E2E8F0] rounded-lg max-w-full w-fit"
+      className="tab-scroller flex items-center gap-2 py-1 max-w-full w-fit"
     >
       {items.map((item) => {
         const isActive = activeItem === item;
@@ -73,10 +73,10 @@ export function ScrollableTabs<T extends string>({
             role="tab"
             aria-selected={isActive}
             onClick={(e) => handleSelect(item, e.currentTarget)}
-            className={`relative px-3.5 py-2 text-sm rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer scroll-snap-align-start ${
+            className={`min-h-11 px-4 text-[15px] font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               isActive
-                ? 'bg-[#2563EB] text-white font-semibold shadow-xs border-b-2 border-[#10B981]'
-                : 'text-[#334155] font-medium hover:bg-white hover:text-[#0F172A]'
+                ? 'bg-[#0F172A] text-white'
+                : 'bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0]'
             }`}
           >
             {item}

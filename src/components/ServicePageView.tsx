@@ -1,20 +1,19 @@
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ChevronDown,
-  MapPin,
-  MessageCircle,
-  Phone,
-  ShieldCheck,
-} from 'lucide-react';
+import { Check, MapPin } from 'lucide-react';
 import { SERVICE_ZONES } from '../data/locationsData';
 import { BLOG_ARTICLES, BUSINESS_INFO, SERVICES } from '../data/siteData';
 import type { AppRoute, ServiceItem } from '../types/site';
-import { getServiceCategoryPillClass } from '../utils/categoryTheme';
+import {
+  getBlogTopicTextClass,
+  getServiceCategoryTheme,
+  getServiceIcon,
+} from '../utils/categoryTheme';
 import { AppLink } from './AppLink';
+import { buttonClass, ForwardArrow, TextLink, WhatsAppButton } from './Button';
+import { FaqItem } from './FaqItem';
+import { FactsCard, PageHeader } from './PageHeader';
 import { SafeLineText } from './SafeLineText';
-import { ServiceScopeCard } from './TechnicalVisuals';
+import { SectionHeader } from './SectionHeader';
+import { ServiceCard } from './ServiceCard';
 
 interface ServicePageViewProps {
   service: ServiceItem;
@@ -36,273 +35,217 @@ export function ServicePageView({
   const siblingServices = SERVICES.filter((item) => item.id !== service.id).slice(0, 3);
   const keyZones = SERVICE_ZONES.slice(0, 6);
 
+  const theme = getServiceCategoryTheme(service.category);
+  const steps = [
+    { title: 'Toma de contacto', text: 'Teléfono, WhatsApp o sesión remota SOS.' },
+    { title: 'Diagnóstico', text: service.priceNote },
+    { title: 'Plazo y entrega', text: `${service.turnaround} · ${service.warranty}` },
+  ];
+
   return (
-    <div className="bg-[#F8FAFC]">
-      <section className="bg-[#F8FAFC] text-[#0F172A] border-b border-[#E2E8F0] sierra-topo-light">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-12 md:py-16">
-          <nav
-            aria-label="Migas de pan"
-            className="text-sm text-[#475569] mb-6 flex flex-wrap items-center gap-2"
-          >
-            <AppLink
-              route={{ page: 'home' }}
-              onNavigate={onNavigate}
-              className="hover:text-[#0F172A] hover:underline underline-offset-4"
+    <>
+      <PageHeader
+        crumbs={[
+          { label: 'Inicio', route: { page: 'home' } },
+          { label: 'Servicios', route: { page: 'services' } },
+          { label: service.title },
+        ]}
+        onNavigate={onNavigate}
+        icon={getServiceIcon(service.id)}
+        tileClass={theme.tile}
+        label={`${service.category} · ${
+          service.audience === 'Ambos'
+            ? 'Particulares y empresas'
+            : service.audience === 'Empresa'
+              ? 'Empresas y pymes'
+              : 'Particulares y hogar'
+        }`}
+        title={<SafeLineText text={service.title} />}
+        lead={service.fullDescription}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={() => onRequestService(service, defaultClientType)}
+              className={buttonClass({ kind: 'primary', size: 'lg' })}
             >
-              Inicio
-            </AppLink>
-            <span aria-hidden="true">/</span>
-            <AppLink
-              route={{ page: 'services' }}
-              onNavigate={onNavigate}
-              className="hover:text-[#0F172A] hover:underline underline-offset-4"
-            >
-              Servicios
-            </AppLink>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#0F172A] font-medium">{service.title}</span>
-          </nav>
+              <span>Solicitar este servicio</span>
+              <ForwardArrow />
+            </button>
+            <WhatsAppButton />
+          </>
+        }
+        phoneLine
+        aside={
+          <FactsCard
+            facts={[
+              {
+                term: 'Tarifa / presupuesto',
+                value: service.priceLabel,
+                note: service.priceNote,
+                emphasis: 'accent',
+              },
+              { term: 'Plazo habitual', value: service.turnaround, emphasis: 'large' },
+              { term: 'Garantía', value: service.warranty },
+              { term: 'Cobertura', value: 'Galapagar, Sierra de Madrid y remoto' },
+            ]}
+          />
+        }
+      />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-7">
-              <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-white text-[#334155] border border-[#E2E8F0]">
-                <span className="font-mono tabular-nums text-[#2563EB] font-semibold">
-                  {service.number}
-                </span>
-                <span>{service.category}</span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {service.audience === 'Ambos'
-                    ? 'Particulares y empresas'
-                    : service.audience === 'Empresa'
-                      ? 'Empresas y pymes'
-                      : 'Particulares y hogar'}
-                </span>
-              </div>
-
-              <h1 className="mt-4 text-[clamp(2rem,3.6vw,3rem)] font-bold tracking-tight text-[#0F172A] leading-[1.1]">
-                <SafeLineText text={service.title} />
-              </h1>
-
-              <p className="mt-4 text-base md:text-lg text-[#334155] leading-relaxed max-w-[58ch]">
-                {service.fullDescription}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => onRequestService(service, defaultClientType)}
-                  className="px-5 py-2.5 text-[15px] font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Solicitar este servicio
-                </button>
-                <a
-                  href={BUSINESS_INFO.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-[15px] font-semibold text-white bg-[#047857] hover:bg-[#065F46] rounded-lg transition-colors whitespace-nowrap shrink-0"
-                >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>WhatsApp</span>
-                </a>
-                <a
-                  href={BUSINESS_INFO.phoneHref}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-[15px] font-medium text-[#0F172A] bg-white hover:bg-[#F1F5F9] border border-[#CBD5E1] rounded-lg transition-colors tabular-nums whitespace-nowrap shrink-0"
-                >
-                  <Phone className="w-4 h-4 text-[#059669]" aria-hidden="true" />
-                  <span>{BUSINESS_INFO.phoneDisplay}</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 p-6 bg-[#0F172A] text-white border border-[#1E293B] rounded-2xl space-y-4 shadow-md">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-white">Condiciones del servicio</h2>
-                <span
-                  className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${getServiceCategoryPillClass(
-                    service.category
-                  )}`}
-                >
-                  {service.category}
-                </span>
-              </div>
-              <dl className="divide-y divide-white/15 text-sm">
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#94A3B8]">Tarifa / presupuesto</dt>
-                  <dd className="font-medium text-white text-right">
-                    {service.priceLabel} ({service.priceNote})
-                  </dd>
-                </div>
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#94A3B8]">Plazo habitual</dt>
-                  <dd className="font-medium text-white text-right">{service.turnaround}</dd>
-                </div>
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#94A3B8]">Garantía</dt>
-                  <dd className="font-medium text-white text-right">{service.warranty}</dd>
-                </div>
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#94A3B8]">Cobertura</dt>
-                  <dd className="font-medium text-white text-right">
-                    Galapagar, Sierra de Madrid y remoto
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 bg-white">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7 bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-6 md:p-8 space-y-6">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-[#0F172A]">
-                Qué incluye este servicio en {BUSINESS_INFO.name}
-              </h2>
-              <p className="mt-2 text-[15px] text-[#475569] leading-relaxed">
-                Trabajamos con presupuesto previo y contacto directo por teléfono, WhatsApp o en
-                nuestra base de {BUSINESS_INFO.address}, {BUSINESS_INFO.cityLine}.
-              </p>
-            </div>
-
-            <ul className="space-y-3.5">
+      <section aria-labelledby="incluye-heading" className="bg-white">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-10 md:pt-16 pb-14 md:pb-24 flex flex-wrap items-start gap-x-[72px] gap-y-12">
+          <div className="flex-[1.3_1_480px] min-w-0">
+            <SectionHeader
+              label="Qué incluye"
+              id="incluye-heading"
+              title={`Qué incluye este servicio en ${BUSINESS_INFO.name}`}
+              lead={`Trabajamos con presupuesto previo y contacto directo por teléfono, WhatsApp o en nuestra base de ${BUSINESS_INFO.address}, ${BUSINESS_INFO.cityLine}.`}
+            />
+            <ul className="mt-7 border-y-2 border-[#E2E8F0] divide-y-2 divide-[#E2E8F0] text-[17px] leading-snug">
               {service.includes.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-base text-[#0F172A]">
-                  <Check className="w-5 h-5 text-[#059669] mt-0.5 shrink-0" aria-hidden="true" />
+                <li key={item} className="flex gap-3.5 py-4">
+                  <Check
+                    className="w-[22px] h-[22px] shrink-0 mt-px text-[#047857]"
+                    strokeWidth={2.8}
+                    aria-hidden="true"
+                  />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
-
-            <div className="p-4 bg-white border border-[#E2E8F0] rounded-xl flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-[#2563EB] mt-0.5 shrink-0" aria-hidden="true" />
-              <div>
-                <div className="text-sm font-semibold text-[#0F172A]">Recomendado para</div>
-                <p className="mt-1 text-[15px] text-[#475569] leading-relaxed">
-                  {service.idealFor}
-                </p>
-              </div>
+            <div className="mt-7 rounded-[20px] bg-[#ECFDF5] px-7 py-6">
+              <div className="text-base font-bold text-[#065F46]">Recomendado para</div>
+              <p className="mt-1.5 text-[17px] leading-snug">{service.idealFor}</p>
             </div>
           </div>
 
-          <div className="lg:col-span-5 space-y-6">
-            <ServiceScopeCard service={service} />
+          <div className="flex-[1_1_360px] min-w-0">
+            <h2 className="text-[26px] leading-tight tracking-[-0.02em] font-bold">
+              Cómo lo hacemos
+            </h2>
+            <ol className="mt-7 m-0 p-0 list-none flex flex-col">
+              {steps.map((step, index) => {
+                const last = index === steps.length - 1;
+                return (
+                  <li key={step.title} className="flex gap-5">
+                    <div aria-hidden="true" className="flex flex-col items-center shrink-0">
+                      <span
+                        className={`inline-flex items-center justify-center w-[52px] h-[52px] rounded-full text-white font-display text-[22px] font-extrabold ${
+                          last ? 'bg-[#047857]' : 'bg-[#2563EB]'
+                        }`}
+                      >
+                        {index + 1}
+                      </span>
+                      {!last && <span className="flex-1 w-1 min-h-7 bg-[#BFDBFE]" />}
+                    </div>
+                    <div className={last ? '' : 'pb-7'}>
+                      <h3 className="pt-1 text-xl leading-tight font-bold">{step.title}</h3>
+                      <p className="mt-1.5 text-base leading-relaxed text-[#475569]">{step.text}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
+      </section>
 
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-6 space-y-3">
-              <h2 className="text-lg font-semibold text-[#0F172A]">Pregunta frecuente</h2>
-              <details open className="group border border-[#E2E8F0] rounded-xl bg-white px-4">
-                <summary className="list-none [&::-webkit-details-marker]:hidden py-3.5 flex items-center justify-between gap-4 cursor-pointer text-[15px] font-semibold text-[#0F172A]">
-                  <span>{service.faq.question}</span>
-                  <ChevronDown
-                    className="w-4 h-4 shrink-0 text-[#64748B] transition-transform group-open:rotate-180 group-open:text-[#2563EB]"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <p className="pb-4 text-[15px] text-[#475569] leading-relaxed">
-                  {service.faq.answer}
-                </p>
-              </details>
+      <section aria-label="Pregunta frecuente y zonas" className="bg-[#F1F5F9]">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-20 flex flex-wrap items-start gap-x-16 gap-y-10">
+          <div className="flex-[1.2_1_440px] min-w-0">
+            <h2 className="text-[26px] leading-tight tracking-[-0.02em] font-bold">
+              Pregunta frecuente
+            </h2>
+            <div className="mt-5">
+              <FaqItem
+                question={service.faq.question}
+                answer={service.faq.answer}
+                defaultOpen
+              />
             </div>
-
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-6 space-y-3">
-              <h2 className="text-lg font-semibold text-[#0F172A]">Zonas habituales de atención</h2>
-              <div className="flex flex-wrap gap-2">
-                {keyZones.map((zone) => (
+          </div>
+          <div className="flex-[1_1_360px] min-w-0">
+            <h2 className="text-[26px] leading-tight tracking-[-0.02em] font-bold">
+              Zonas habituales de atención
+            </h2>
+            <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-1">
+              {keyZones.map((zone) => (
+                <li key={zone.slug}>
                   <AppLink
-                    key={zone.slug}
                     route={{ page: 'zone', slug: zone.slug }}
                     onNavigate={onNavigate}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-[#0F172A] bg-white hover:border-[#2563EB] hover:text-[#2563EB] border border-[#E2E8F0] rounded-lg transition-colors"
+                    className="inline-flex items-center gap-2 min-h-11 text-base font-bold text-[#047857] hover:text-[#065F46] transition-colors"
                   >
-                    <MapPin className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
+                    <MapPin className="w-[18px] h-[18px]" strokeWidth={2.2} aria-hidden="true" />
                     <span>{zone.name}</span>
                   </AppLink>
-                ))}
-              </div>
-              <AppLink
-                route={{ page: 'zones' }}
-                onNavigate={onNavigate}
-                className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] pt-1"
-              >
-                <span>Ver todas las zonas de cobertura</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </AppLink>
-            </div>
+                </li>
+              ))}
+            </ul>
+            <TextLink route={{ page: 'zones' }} onNavigate={onNavigate} tone="green" className="mt-2">
+              Ver todas las zonas de cobertura
+            </TextLink>
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-[#F1F5F9] border-t border-[#E2E8F0]">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 space-y-10">
+      <section aria-labelledby="relacionados-heading" className="bg-white">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-24">
+          <SectionHeader
+            className="mb-10"
+            label="Catálogo"
+            id="relacionados-heading"
+            title={`Otros servicios de ${BUSINESS_INFO.brandFullName}`}
+            action={
+              <TextLink route={{ page: 'services' }} onNavigate={onNavigate}>
+                Volver al catálogo completo
+              </TextLink>
+            }
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {siblingServices.map((other) => (
+              <ServiceCard
+                key={other.id}
+                service={other}
+                onNavigate={onNavigate}
+                onRequest={(item) =>
+                  onRequestService(item, item.audience === 'Empresa' ? 'Empresa' : 'Particular')
+                }
+              />
+            ))}
+          </div>
+
           {relatedArticles.length > 0 && (
-            <div>
-              <h2 className="text-lg font-semibold text-[#0F172A] mb-4">
+            <div className="mt-14">
+              <h2 className="text-[26px] leading-tight tracking-[-0.02em] font-bold">
                 Guías técnicas relacionadas
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <ul className="mt-5 border-t-2 border-[#E2E8F0] divide-y-2 divide-[#E2E8F0]">
                 {relatedArticles.map((article) => (
-                  <AppLink
-                    key={article.slug}
-                    route={{ page: 'article', slug: article.slug }}
-                    onNavigate={onNavigate}
-                    className="block p-5 bg-white border border-[#E2E8F0] hover:border-[#2563EB] rounded-xl transition-colors"
-                  >
-                    <div className="text-sm font-medium text-[#047857]">
-                      {article.topic} · {article.readingMinutes} min
-                    </div>
-                    <div className="mt-1 text-base font-semibold text-[#0F172A]">
-                      {article.title}
-                    </div>
-                  </AppLink>
+                  <li key={article.slug}>
+                    <AppLink
+                      route={{ page: 'article', slug: article.slug }}
+                      onNavigate={onNavigate}
+                      className="block py-5 hover:text-[#1D4ED8] transition-colors"
+                    >
+                      <span className="block text-[15px] text-[#475569]">
+                        <span className={`font-bold ${getBlogTopicTextClass(article.topic)}`}>
+                          {article.topic}
+                        </span>{' '}
+                        · {article.readingMinutes} min
+                      </span>
+                      <span className="mt-1 block text-xl font-bold leading-snug">
+                        {article.title}
+                      </span>
+                    </AppLink>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           )}
-
-          <div>
-            <h2 className="text-lg font-semibold text-[#0F172A] mb-4">
-              Otros servicios de {BUSINESS_INFO.brandFullName}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {siblingServices.map((other) => (
-                <AppLink
-                  key={other.id}
-                  route={{ page: 'service', slug: other.id }}
-                  onNavigate={onNavigate}
-                  className="block p-5 bg-white border border-[#E2E8F0] hover:border-[#2563EB] rounded-xl transition-colors"
-                >
-                  <div className="text-xs font-mono font-semibold text-[#2563EB]">
-                    {other.number} · {other.category}
-                  </div>
-                  <div className="mt-1.5 text-[15px] font-semibold text-[#0F172A] leading-snug">
-                    <SafeLineText text={other.title} />
-                  </div>
-                </AppLink>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <AppLink
-              route={{ page: 'services' }}
-              onNavigate={onNavigate}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] hover:text-[#0F172A]"
-            >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Volver al catálogo completo</span>
-            </AppLink>
-            <AppLink
-              route={{ page: 'contacto' }}
-              onNavigate={onNavigate}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors"
-            >
-              <span>Pedir presupuesto sin compromiso</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </AppLink>
-          </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

@@ -1,9 +1,10 @@
 import { useId, useMemo, useState } from 'react';
-import { ArrowRight, CheckCircle2, Laptop, MapPin, MessageCircle, Search, X } from 'lucide-react';
+import { CheckCircle2, Laptop, MapPin, Search, X } from 'lucide-react';
 import { SERVICE_ZONES } from '../data/locationsData';
 import { BUSINESS_INFO } from '../data/siteData';
 import type { AppRoute, ServiceZone } from '../types/site';
 import { AppLink } from './AppLink';
+import { buttonClass, ForwardArrow, WhatsAppButton } from './Button';
 
 interface ZoneCoverageCheckerProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void;
@@ -88,50 +89,44 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
   };
 
   return (
-    <div className="mb-6 p-4 sm:p-5 bg-white border border-[#CBD5E1] rounded-2xl shadow-xs space-y-3.5">
+    <div className="bg-white text-[#0F172A] rounded-3xl p-6 sm:p-7">
       <search>
-        <div className="flex flex-col md:flex-row md:items-end gap-3">
-          <div className="flex-1 space-y-1">
-            <label htmlFor={inputId} className="block text-sm font-semibold text-[#0F172A]">
-              Comprobar cobertura en tu urbanización, municipio o código postal
-            </label>
-            <p id={hintId} className="text-xs text-[#475569]">
-              Escribe tu zona (por ejemplo, Parquelagos, La Navata, P-29, 28260 o Valdemorillo) para
-              ver desplazamiento y plazo de respuesta.
-            </p>
-          </div>
-          <div className="relative md:w-80 shrink-0">
-            <Search
-              className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              id={inputId}
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              aria-describedby={hintId}
-              placeholder="Ej. Parquelagos, 28400..."
-              className="w-full min-h-[42px] pl-9 pr-9 py-2 text-sm text-[#0F172A] bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#2563EB] focus:bg-white transition-colors [&::-webkit-search-cancel-button]:appearance-none"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label="Limpiar búsqueda de zona"
-                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-md flex items-center justify-center text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0] transition-colors cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            )}
-          </div>
+        <label htmlFor={inputId} className="block text-[17px] font-bold leading-snug">
+          Comprobar cobertura en tu urbanización, municipio o código postal
+        </label>
+        <p id={hintId} className="mt-1.5 text-[15px] leading-relaxed text-[#475569]">
+          Escribe tu zona (por ejemplo, Parquelagos, La Navata, P-29, 28260 o Valdemorillo) para
+          ver desplazamiento y plazo de respuesta.
+        </p>
+        <div className="relative mt-3.5">
+          <Search
+            className="w-5 h-5 text-[#475569] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            aria-hidden="true"
+          />
+          <input
+            id={inputId}
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-describedby={hintId}
+            placeholder="Ej. Parquelagos, 28400..."
+            className="w-full min-h-[52px] pl-11 pr-11 text-base text-[#0F172A] placeholder:text-[#64748B] bg-white border-2 border-[#94A3B8] rounded-xl focus:border-[#2563EB] transition-colors [&::-webkit-search-cancel-button]:appearance-none"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="Limpiar búsqueda de zona"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-lg flex items-center justify-center text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </search>
 
-      <div className="flex flex-wrap items-center gap-1.5">
-        <span className="text-[11px] font-semibold uppercase tracking-wide text-[#64748B] mr-1">
-          Búsquedas rápidas:
-        </span>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <span className="text-[15px] text-[#475569] mr-1">Búsquedas rápidas:</span>
         {QUICK_PICKS.map((pick) => {
           const isActive = normalizeText(query) === normalizeText(pick);
           return (
@@ -140,10 +135,10 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
               type="button"
               onClick={() => setQuery(isActive ? '' : pick)}
               aria-pressed={isActive}
-              className={`min-h-[30px] px-2.5 py-1 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
+              className={`min-h-11 px-4 text-[15px] font-semibold rounded-full transition-colors cursor-pointer ${
                 isActive
-                  ? 'bg-[#0F172A] text-white border-[#0F172A]'
-                  : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#2563EB]'
+                  ? 'bg-[#0F172A] text-white'
+                  : 'bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0]'
               }`}
             >
               {pick}
@@ -152,91 +147,69 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
         })}
       </div>
 
-      <div role="status" aria-live="polite" className="pt-0.5">
+      <div role="status" aria-live="polite">
         {normalizedQuery && matches.length > 0 && (
-          <div className="pt-3 border-t border-[#E2E8F0] space-y-2.5">
-            <p className="text-xs font-medium text-[#047857] flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <div className="mt-5 pt-4 border-t-2 border-[#E2E8F0]">
+            <p className="flex items-center gap-2 text-[15px] font-bold text-[#047857]">
+              <CheckCircle2 className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
               <span>
                 {matches.length === 1
                   ? 'Cobertura directa confirmada en esta zona:'
                   : `${matches.length} corredores con cobertura para "${query.trim()}":`}
               </span>
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <ul className="divide-y-2 divide-[#E2E8F0]">
               {matches.slice(0, 4).map(({ zone, matchedTerm }) => (
-                <div
-                  key={zone.slug}
-                  className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] flex flex-col justify-between gap-3"
-                >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F172A]">
-                        <MapPin className="w-3.5 h-3.5 text-[#059669] shrink-0" aria-hidden="true" />
-                        <span>{zone.name}</span>
-                      </span>
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">
-                        {zone.travelNote}
-                      </span>
-                    </div>
-                    {matchedTerm && normalizeText(matchedTerm) !== normalizeText(zone.name) && (
-                      <p className="text-xs text-[#334155]">
-                        Coincidencia incluida: <strong className="font-semibold">{matchedTerm}</strong>
-                      </p>
-                    )}
-                    <p className="text-xs text-[#475569]">
-                      {zone.accessRoute} · {zone.responseEstimate}
-                    </p>
+                <li key={zone.slug} className="py-4 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                    <span className="inline-flex items-center gap-2 text-base font-bold">
+                      <MapPin className="w-[18px] h-[18px] text-[#047857] shrink-0" aria-hidden="true" />
+                      <span>{zone.name}</span>
+                    </span>
+                    <span className="text-[15px] font-semibold text-[#065F46]">
+                      {zone.travelNote}
+                    </span>
                   </div>
-
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {matchedTerm && normalizeText(matchedTerm) !== normalizeText(zone.name) && (
+                    <p className="text-[15px] text-[#334155]">
+                      Coincidencia incluida: <strong className="font-bold">{matchedTerm}</strong>
+                    </p>
+                  )}
+                  <p className="text-[15px] text-[#475569]">
+                    {zone.accessRoute} · {zone.responseEstimate}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
                     <AppLink
                       route={{ page: 'zone', slug: zone.slug }}
                       onNavigate={onNavigate}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors"
+                      className={buttonClass({ kind: 'nav', size: 'md' })}
                     >
                       <span>Ver zona</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      <ForwardArrow className="w-4 h-4" />
                     </AppLink>
-                    <a
-                      href={buildZoneWhatsAppUrl(zone)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#047857] bg-white border border-[#A7F3D0] hover:bg-[#ECFDF5] rounded-lg transition-colors"
-                    >
-                      <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Consultar WhatsApp</span>
-                    </a>
+                    <WhatsAppButton href={buildZoneWhatsAppUrl(zone)} size="md">
+                      Consultar WhatsApp
+                    </WhatsAppButton>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
 
         {normalizedQuery && matches.length === 0 && (
-          <div className="pt-3 border-t border-[#E2E8F0]">
-            <div className="p-3.5 rounded-xl bg-[#0F172A] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-sm font-semibold text-white">
-                  <Laptop className="w-4 h-4 text-[#38BDF8] shrink-0" aria-hidden="true" />
-                  <span>Soporte remoto inmediato con {BUSINESS_INFO.remoteToolName}</span>
-                </div>
-                <p className="text-xs text-[#CBD5E1]">
-                  No listamos “{query.trim()}” en los corredores habituales, pero resolvemos en toda
-                  España por remoto o consultamos desplazamiento si estás cerca de la Sierra.
-                </p>
-              </div>
-              <a
-                href={buildZoneWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#047857] hover:bg-[#065F46] rounded-lg transition-colors whitespace-nowrap shrink-0"
-              >
-                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Preguntar por tu zona</span>
-              </a>
+          <div className="mt-5 pt-4 border-t-2 border-[#E2E8F0] space-y-3">
+            <div className="flex items-center gap-2 text-base font-bold">
+              <Laptop className="w-5 h-5 text-[#1D4ED8] shrink-0" aria-hidden="true" />
+              <span>Soporte remoto inmediato con {BUSINESS_INFO.remoteToolName}</span>
             </div>
+            <p className="text-[15px] leading-relaxed text-[#334155]">
+              No listamos “{query.trim()}” en los corredores habituales, pero resolvemos en toda
+              España por remoto o consultamos desplazamiento si estás cerca de la Sierra.
+            </p>
+            <WhatsAppButton href={buildZoneWhatsAppUrl()} size="md">
+              Preguntar por tu zona
+            </WhatsAppButton>
           </div>
         )}
       </div>

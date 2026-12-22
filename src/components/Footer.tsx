@@ -2,189 +2,151 @@ import { BUSINESS_INFO, SERVICES } from '../data/siteData';
 import type { AppRoute } from '../types/site';
 import { AppLink } from './AppLink';
 import { BrandLogo } from './BrandLogo';
+import { RidgeEdge } from './RidgeEdge';
 
 interface FooterProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void;
 }
 
+const LINK = 'inline-flex items-center min-h-11 hover:text-white transition-colors';
+const HEADING = 'text-base font-bold text-white mb-2';
+
+const NAV_LINKS: { label: string; route: AppRoute }[] = [
+  { label: 'Sobre nosotros', route: { page: 'about' } },
+  { label: 'Soporte para particulares', route: { page: 'particulares' } },
+  { label: 'Mantenimiento para empresas', route: { page: 'empresas' } },
+  { label: 'Todos los servicios', route: { page: 'services' } },
+  { label: 'Zonas de cobertura', route: { page: 'zones' } },
+  { label: 'Blog de soporte técnico', route: { page: 'blog' } },
+  { label: 'Contacto y soporte remoto', route: { page: 'contacto' } },
+];
+
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="bg-[#0F172A] text-[#CBD5E1] border-t border-[#1E293B]">
-      <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-        <div className="space-y-3">
-          <BrandLogo variant="dark" />
-          <p className="text-sm text-[#CBD5E1] leading-relaxed max-w-xs">
-            {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}): servicios informáticos y soporte
-            técnico con más de 20 años de experiencia en Galapagar, la Sierra y Madrid.
-          </p>
-          <p className="text-xs text-[#94A3B8] leading-relaxed">
-            {BUSINESS_INFO.hoursSummary}
-            <br />
-            {BUSINESS_INFO.weekendHoursNote}
-          </p>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold text-white mb-3">Navegación</h3>
-          <ul className="space-y-2 text-sm text-[#CBD5E1]">
-            <li>
-              <AppLink
-                route={{ page: 'about' }}
-                onNavigate={onNavigate}
-                className="hover:text-white transition-colors"
-              >
-                Sobre nosotros
-              </AppLink>
-            </li>
-            <li>
-              <AppLink
-                route={{ page: 'particulares' }}
-                onNavigate={onNavigate}
-                className="hover:text-white transition-colors"
-              >
-                Soporte para particulares
-              </AppLink>
-            </li>
-            <li>
-              <AppLink
-                route={{ page: 'empresas' }}
-                onNavigate={onNavigate}
-                className="hover:text-white transition-colors"
-              >
-                Mantenimiento para empresas
-              </AppLink>
-            </li>
-            <li>
-              <AppLink
-                route={{ page: 'services' }}
-                onNavigate={onNavigate}
-                className="hover:text-white transition-colors"
-              >
-                Todos los servicios
-              </AppLink>
-            </li>
-            <li>
-              <AppLink
-                route={{ page: 'zones' }}
-                onNavigate={onNavigate}
-                className="hover:text-white transition-colors"
-              >
-                Zonas de cobertura
-              </AppLink>
-            </li>
-            <li>
-              <AppLink
-                route={{ page: 'blog' }}
-                onNavigate={onNavigate}
-                className="hover:text-white transition-colors"
-              >
-                Blog de soporte técnico
-              </AppLink>
-            </li>
-            <li>
-              <AppLink
-                route={{ page: 'contacto' }}
-                onNavigate={onNavigate}
-                className="hover:text-white transition-colors"
-              >
-                Contacto y soporte remoto
-              </AppLink>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold text-white mb-3">Servicios principales</h3>
-          <ul className="space-y-2 text-sm text-[#CBD5E1]">
-            {SERVICES.slice(0, 6).map((service) => (
-              <li key={service.id}>
-                <AppLink
-                  route={{ page: 'service', slug: service.id }}
-                  onNavigate={onNavigate}
-                  className="hover:text-white transition-colors"
-                >
-                  {service.title}
-                </AppLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="space-y-2 text-[15px] text-[#CBD5E1]">
-          <h3 className="text-[15px] font-semibold text-white mb-3">Contacto local</h3>
-          <p>{BUSINESS_INFO.address}</p>
-          <p>{BUSINESS_INFO.cityLine}</p>
-          <p className="pt-1">
-            <a
-              href={BUSINESS_INFO.phoneHref}
-              className="text-white hover:text-[#38BDF8] font-medium tabular-nums transition-colors"
-            >
-              Tel: +34 {BUSINESS_INFO.phoneDisplay}
-            </a>
-          </p>
-          <p>
-            <a
-              href={BUSINESS_INFO.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#6EE7B7] hover:text-emerald-200 font-medium tabular-nums transition-colors"
-            >
-              WhatsApp: {BUSINESS_INFO.whatsappDisplay}
-            </a>
-          </p>
-          <p>
-            <a
-              href={BUSINESS_INFO.secondaryPhones[0].href}
-              className="hover:text-white tabular-nums transition-colors"
-            >
-              Fijo: {BUSINESS_INFO.secondaryPhones[0].display}
-            </a>
-          </p>
-          <p>
-            <a href={BUSINESS_INFO.emailHref} className="hover:text-white transition-colors">
-              {BUSINESS_INFO.email}
-            </a>
-          </p>
-          <p className="text-sm">
-            <a href={BUSINESS_INFO.directEmailHref} className="hover:text-white transition-colors">
-              {BUSINESS_INFO.directEmail}
-            </a>
-          </p>
-          <p className="pt-1">
-            <a
-              href={BUSINESS_INFO.remoteToolUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#38BDF8] hover:text-[#7DD3FC] transition-colors"
-            >
-              Soporte remoto: {BUSINESS_INFO.remoteToolName}
-            </a>
-          </p>
-        </div>
+    <footer className="text-[#CBD5E1]">
+      <div className="bg-[#0F172A] -mt-px">
+        <RidgeEdge variant="footer" />
       </div>
 
-      <div className="border-t border-[#1E293B] bg-[#090E17]">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-[#94A3B8]">
-          <p>
-            © 2026 {BUSINESS_INFO.legalName} · Galapagar, Madrid. Todos los derechos reservados.
-          </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <AppLink
-              route={{ page: 'legal', topic: 'aviso' }}
-              onNavigate={onNavigate}
-              className="hover:text-white transition-colors"
-            >
-              Aviso legal
-            </AppLink>
-            <AppLink
-              route={{ page: 'legal', topic: 'privacidad' }}
-              onNavigate={onNavigate}
-              className="hover:text-white transition-colors"
-            >
-              Política de privacidad
-            </AppLink>
-            <span className="hidden md:inline text-slate-700">·</span>
-            <span>Desplazamiento gratuito local · Soporte 7 días</span>
+      <div className="bg-[#090E17]">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-8 pb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-10 text-[15px] leading-relaxed">
+          <div>
+            <BrandLogo variant="dark" />
+            <p className="mt-4 max-w-xs">
+              {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}): servicios informáticos y soporte
+              técnico con más de 20 años de experiencia en Galapagar, la Sierra y Madrid.
+            </p>
+            <p className="mt-3 text-[#94A3B8]">
+              {BUSINESS_INFO.hoursSummary}
+              <br />
+              {BUSINESS_INFO.weekendHoursNote}
+            </p>
+          </div>
+
+          <div>
+            <h3 className={HEADING}>Navegación</h3>
+            <ul>
+              {NAV_LINKS.map((item) => (
+                <li key={item.label}>
+                  <AppLink route={item.route} onNavigate={onNavigate} className={LINK}>
+                    {item.label}
+                  </AppLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className={HEADING}>Servicios principales</h3>
+            <ul>
+              {SERVICES.slice(0, 6).map((service) => (
+                <li key={service.id}>
+                  <AppLink
+                    route={{ page: 'service', slug: service.id }}
+                    onNavigate={onNavigate}
+                    className={LINK}
+                  >
+                    {service.title}
+                  </AppLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className={HEADING}>Contacto local</h3>
+            <p>{BUSINESS_INFO.address}</p>
+            <p>{BUSINESS_INFO.cityLine}</p>
+            <ul className="mt-2">
+              <li>
+                <a
+                  href={BUSINESS_INFO.phoneHref}
+                  className={`${LINK} text-white font-bold tabular-nums`}
+                >
+                  Tel: +34 {BUSINESS_INFO.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BUSINESS_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${LINK} text-[#6EE7B7] font-semibold tabular-nums`}
+                >
+                  WhatsApp: {BUSINESS_INFO.whatsappDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={BUSINESS_INFO.secondaryPhones[0].href} className={`${LINK} tabular-nums`}>
+                  Fijo: {BUSINESS_INFO.secondaryPhones[0].display}
+                </a>
+              </li>
+              <li>
+                <a href={BUSINESS_INFO.emailHref} className={LINK}>
+                  {BUSINESS_INFO.email}
+                </a>
+              </li>
+              <li>
+                <a href={BUSINESS_INFO.directEmailHref} className={LINK}>
+                  {BUSINESS_INFO.directEmail}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BUSINESS_INFO.remoteToolUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${LINK} text-[#7DD3FC] font-semibold`}
+                >
+                  Soporte remoto: {BUSINESS_INFO.remoteToolName}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8">
+          <div className="pt-5 pb-6 border-t border-[#1E293B] flex flex-col md:flex-row md:items-center justify-between gap-x-6 gap-y-1 text-[15px] text-[#94A3B8]">
+            <p>
+              © 2026 {BUSINESS_INFO.legalName} · Galapagar, Madrid. Todos los derechos reservados.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6">
+              <AppLink
+                route={{ page: 'legal', topic: 'aviso' }}
+                onNavigate={onNavigate}
+                className={LINK}
+              >
+                Aviso legal
+              </AppLink>
+              <AppLink
+                route={{ page: 'legal', topic: 'privacidad' }}
+                onNavigate={onNavigate}
+                className={LINK}
+              >
+                Política de privacidad
+              </AppLink>
+              <span>Desplazamiento gratuito local · Soporte 7 días</span>
+            </div>
           </div>
         </div>
       </div>
