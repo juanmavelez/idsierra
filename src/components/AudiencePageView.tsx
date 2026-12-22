@@ -4,18 +4,22 @@ import { BUSINESS_INFO, FAQ_ITEMS, SERVICES } from '../data/siteData';
 import type { AppRoute, ServiceItem } from '../types/site';
 import { getServiceCategoryPillClass } from '../utils/categoryTheme';
 import { AppLink } from './AppLink';
+import { BusinessPlanEstimator } from './BusinessPlanEstimator';
+import type { ContactIntent } from './ContactSection';
 import { SafeLineText } from './SafeLineText';
 
 interface AudiencePageViewProps {
   audience: 'particulares' | 'empresas';
   onNavigate: (route: AppRoute, sectionId?: string) => void;
   onRequestService: (service: ServiceItem, clientType: 'Particular' | 'Empresa') => void;
+  onRequestCustomIntent?: (intent: ContactIntent) => void;
 }
 
 export function AudiencePageView({
   audience,
   onNavigate,
   onRequestService,
+  onRequestCustomIntent,
 }: AudiencePageViewProps) {
   const isHome = audience === 'particulares';
   const targetClientType: 'Particular' | 'Empresa' = isHome ? 'Particular' : 'Empresa';
@@ -271,6 +275,14 @@ export function AudiencePageView({
           </div>
         </div>
       </section>
+
+      {!isHome && onRequestCustomIntent && (
+        <section className="py-14 md:py-16 bg-[#F8FAFC] border-t border-[#E2E8F0]">
+          <div className="max-w-[1200px] mx-auto px-5 md:px-8">
+            <BusinessPlanEstimator onRequestPlan={onRequestCustomIntent} />
+          </div>
+        </section>
+      )}
 
       <section className="py-16 bg-[#F1F5F9] border-y border-[#E2E8F0]">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8">

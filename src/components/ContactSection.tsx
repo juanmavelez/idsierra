@@ -28,7 +28,7 @@ export function ContactSection({
       )}&body=${encodeURIComponent(contactIntent.message)}`
     : BUSINESS_INFO.emailHref;
 
-  const googleMapsHref = `https://www.google.com/maps/search/?api=1&query=${BUSINESS_INFO.coordinates.lat},${BUSINESS_INFO.coordinates.lng}`;
+  const googleMapsHref = BUSINESS_INFO.googleMapsUrl;
 
   return (
     <section
@@ -227,6 +227,37 @@ export function ContactSection({
                   <span>Pedir sesión por WhatsApp</span>
                 </a>
               </div>
+
+              <details className="pt-3 border-t border-white/15 group">
+                <summary className="cursor-pointer text-xs font-semibold text-[#CBD5E1] hover:text-white select-none py-1">
+                  Cómo conectar en 60 segundos (3 pasos)
+                </summary>
+                <div className="pt-3 space-y-3 text-xs text-[#CBD5E1]">
+                  <ol className="space-y-2 list-decimal list-inside leading-relaxed">
+                    <li>
+                      Pulsa en <strong className="text-white">Abrir Splashtop SOS</strong> para
+                      descargar la utilidad temporal para Windows o Mac.
+                    </li>
+                    <li>
+                      Ejecuta el archivo descargado (no instala programas permanentes ni modifica tu
+                      sistema).
+                    </li>
+                    <li>
+                      Indícanos el <strong className="text-[#6EE7B7]">código de 9 dígitos</strong>{' '}
+                      por teléfono o WhatsApp para iniciar la asistencia delante de ti.
+                    </li>
+                  </ol>
+                  <a
+                    href="https://wa.me/34616991741?text=Hola%20ID%20Sierra%2C%20ya%20tengo%20el%20c%C3%B3digo%20de%209%20d%C3%ADgitos%20de%20Splashtop%20SOS%3A%20"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#047857] hover:bg-[#065F46] text-white font-semibold transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Ya tengo el código de 9 dígitos</span>
+                  </a>
+                </div>
+              </details>
             </div>
 
             <div className="border border-[#E2E8F0] rounded-2xl overflow-hidden bg-[#F8FAFC] flex-1 flex flex-col justify-between">

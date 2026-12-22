@@ -1,5 +1,16 @@
-import { CheckCircle2, Cpu, HardDrive, Lock, Network, ShieldCheck, Wrench } from 'lucide-react';
-import type { BlogArticle, ServiceItem } from '../types/site';
+import {
+  CheckCircle2,
+  Cpu,
+  HardDrive,
+  Lock,
+  MapPin,
+  Network,
+  ShieldCheck,
+  Terminal,
+  Thermometer,
+  Wrench,
+} from 'lucide-react';
+import type { BlogArticle, ServiceItem, ServiceZone } from '../types/site';
 
 /**
  * Clean, photo-free technical schematics using Blue, Emerald Green, Slate, and White.
@@ -74,6 +85,85 @@ export function TopicSchematic({ topic }: { topic: BlogArticle['topic'] }) {
         <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-[#CBD5E1]">
           <span>Retorno cableado sin pérdida de señal</span>
           <span className="font-mono text-[#38BDF8]">2,4 + 5 GHz</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (topic === 'Windows') {
+    return (
+      <div className="h-full w-full bg-[#0F172A] text-white p-5 sm:p-6 flex flex-col justify-between gap-4 sierra-topo-dark">
+        <div className="flex items-center justify-between text-xs font-mono text-[#94A3B8]">
+          <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
+            <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Protocolo de arranque Windows</span>
+          </span>
+          <span>Sin formatear</span>
+        </div>
+        <div className="space-y-2.5 text-xs">
+          <div className="p-2.5 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+            <span className="text-[#E2E8F0]">01 · Alimentación, UEFI y salud SMART</span>
+            <span className="font-mono text-[#6EE7B7] shrink-0">OK</span>
+          </div>
+          <div className="p-2.5 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+            <span className="text-[#E2E8F0]">02 · Reparación WinRE · DISM / sfc</span>
+            <span className="font-mono text-[#38BDF8] shrink-0">Sistema</span>
+          </div>
+          <div className="p-2.5 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+            <span className="text-[#E2E8F0]">03 · Extracción previa de archivos</span>
+            <span className="font-mono text-[#6EE7B7] shrink-0">A salvo</span>
+          </div>
+        </div>
+        <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-[#CBD5E1]">
+          <span>Fotos, correo y certificados protegidos</span>
+          <span className="font-mono text-[#6EE7B7]">24–48 h</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (topic === 'Mantenimiento') {
+    return (
+      <div className="h-full w-full bg-[#0F172A] text-white p-5 sm:p-6 flex flex-col justify-between gap-4 sierra-topo-dark">
+        <div className="flex items-center justify-between text-xs font-mono text-[#94A3B8]">
+          <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
+            <Thermometer className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Rango térmico CPU / GPU bajo carga</span>
+          </span>
+          <span>°C</span>
+        </div>
+        <div className="space-y-3 text-xs">
+          <div className="space-y-1">
+            <div className="flex justify-between font-semibold text-white">
+              <span>Con disipador limpio y pasta nueva</span>
+              <span className="font-mono tabular-nums text-[#6EE7B7]">45–68 °C</span>
+            </div>
+            <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
+              <div className="h-full w-[58%] rounded-full bg-[#10B981]" />
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="flex justify-between text-[#CBD5E1]">
+              <span>Obstrucción moderada (ruido continuo)</span>
+              <span className="font-mono tabular-nums text-[#38BDF8]">72–84 °C</span>
+            </div>
+            <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
+              <div className="h-full w-[78%] rounded-full bg-[#38BDF8]" />
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="flex justify-between text-[#CBD5E1]">
+              <span>Pasta seca · throttling o apagados</span>
+              <span className="font-mono tabular-nums text-[#94A3B8]">&gt; 90 °C</span>
+            </div>
+            <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
+              <div className="h-full w-[95%] rounded-full bg-[#64748B]" />
+            </div>
+          </div>
+        </div>
+        <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-[#CBD5E1]">
+          <span>Limpieza interna y test de estrés</span>
+          <span className="font-mono text-[#6EE7B7]">24–48 h</span>
         </div>
       </div>
     );
@@ -207,6 +297,51 @@ export function ServiceScopeCard({ service }: { service: ServiceItem }) {
             <div className="text-sm text-white font-medium">{step.value}</div>
           </div>
         ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Compact route vector diagram linking the Galapagar base to a specific zone page.
+ */
+export function ZoneCorridorVisual({ zone }: { zone: ServiceZone }) {
+  const isZeroTravel = /gratuito|incluido|0\s*€/i.test(zone.travelNote);
+
+  return (
+    <div className="rounded-xl bg-white/[0.06] border border-white/12 p-4 space-y-3">
+      <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wider text-[#94A3B8]">
+        <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
+          <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Ruta operativa</span>
+        </span>
+        <span
+          className={`px-2 py-0.5 rounded-full text-[11px] font-semibold normal-case tracking-normal ${
+            isZeroTravel
+              ? 'bg-[#10B981]/20 text-[#6EE7B7] border border-[#10B981]/35'
+              : 'bg-[#2563EB]/25 text-[#93C5FD] border border-[#3B82F6]/35'
+          }`}
+        >
+          {isZeroTravel ? 'Desplazamiento 0 €' : 'Visita + Remoto SOS'}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2.5 text-xs">
+        <div className="px-2.5 py-1.5 rounded-lg bg-[#0F172A] border border-[#38BDF8]/40 text-white font-medium whitespace-nowrap">
+          Galapagar · 28260
+        </div>
+        <div className="relative flex items-center" aria-hidden="true">
+          <div className="w-full border-t-2 border-dashed border-[#38BDF8]/55" />
+          <span className="w-2 h-2 rounded-full bg-[#10B981] ring-4 ring-[#10B981]/20 shrink-0" />
+        </div>
+        <div className="px-2.5 py-1.5 rounded-lg bg-[#0F172A] border border-[#10B981]/45 text-[#6EE7B7] font-semibold truncate max-w-[140px]">
+          {zone.name}
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#CBD5E1] pt-1 border-t border-white/10">
+        <span>{zone.accessRoute}</span>
+        <span className="font-mono text-[#94A3B8]">{zone.postalCodes}</span>
       </div>
     </div>
   );

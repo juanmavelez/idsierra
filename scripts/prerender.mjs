@@ -163,7 +163,15 @@ async function main() {
 
   const llmsFullPath = path.resolve(distDir, 'llms-full.txt');
   fs.writeFileSync(llmsFullPath, mod.getLlmsFullMarkdown(), 'utf-8');
-  console.log(`Prerendered ${routes.length} routes + llms-full.txt`);
+
+  const sitemapXml = mod.getSitemapXml();
+  fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+  const publicSitemapPath = path.resolve(rootDir, 'public/sitemap.xml');
+  if (fs.existsSync(path.dirname(publicSitemapPath))) {
+    fs.writeFileSync(publicSitemapPath, sitemapXml, 'utf-8');
+  }
+
+  console.log(`Prerendered ${routes.length} routes + llms-full.txt + sitemap.xml`);
 }
 
 try {

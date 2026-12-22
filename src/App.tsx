@@ -106,6 +106,11 @@ export default function App({ initialRoute }: AppProps) {
     navigate({ page: 'contacto' });
   };
 
+  const handleRequestCustomIntent = (intent: ContactIntent) => {
+    setContactIntent(intent);
+    navigate({ page: 'contacto' });
+  };
+
   const activeService =
     route.page === 'service'
       ? SERVICES.find((s) => s.id === route.slug) || SERVICES[0]
@@ -353,6 +358,7 @@ export default function App({ initialRoute }: AppProps) {
             audience="empresas"
             onNavigate={navigate}
             onRequestService={handleRequestService}
+            onRequestCustomIntent={handleRequestCustomIntent}
           />
         )}
 

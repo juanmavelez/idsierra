@@ -3,6 +3,7 @@ import { SERVICE_ZONES } from '../data/locationsData';
 import { BUSINESS_INFO } from '../data/siteData';
 import type { AppRoute, ServiceZone, ZoneRegion } from '../types/site';
 import { AppLink } from './AppLink';
+import { ZoneCoverageChecker } from './ZoneCoverageChecker';
 
 interface ZonesSectionProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void;
@@ -45,6 +46,8 @@ export function ZonesSection({ onNavigate }: ZonesSectionProps) {
             Ver todas las zonas →
           </AppLink>
         </div>
+
+        <ZoneCoverageChecker onNavigate={onNavigate} />
 
         <div className="space-y-3.5">
           {CORRIDOR_GROUPS.map(({ region, shortLabel }) => {

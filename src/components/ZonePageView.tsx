@@ -13,6 +13,7 @@ import { SERVICE_ZONES } from '../data/locationsData';
 import { BLOG_ARTICLES, BUSINESS_INFO } from '../data/siteData';
 import type { AppRoute, ServiceZone } from '../types/site';
 import { AppLink } from './AppLink';
+import { ZoneCorridorVisual } from './TechnicalVisuals';
 
 interface ZonePageViewProps {
   zone: ServiceZone;
@@ -108,6 +109,7 @@ export function ZonePageView({
               <h2 className="text-sm font-semibold text-[#6EE7B7] uppercase tracking-wider font-mono">
                 Logística y cobertura local
               </h2>
+              <ZoneCorridorVisual zone={zone} />
               <dl className="divide-y divide-white/15 text-sm">
                 <div className="py-2.5 space-y-0.5">
                   <dt className="text-xs font-mono uppercase tracking-wide text-[#94A3B8]">
