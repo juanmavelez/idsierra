@@ -43,11 +43,14 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
     description:
       'Informática de la Sierra (ID Sierra): empresa local de servicios informáticos y soporte técnico en Galapagar (Madrid) con más de 20 años de experiencia. Reparación de ordenadores, equipos reacondicionados y montaje a medida, recuperación de datos, redes Wi-Fi, cableado estructurado, nube e igualas de mantenimiento con soporte remoto por Splashtop SOS y desplazamiento gratuito local.',
     url: `${SITE_ORIGIN}/`,
+    foundingDate: BUSINESS_INFO.foundingDate,
     telephone: '+34616991741',
     email: BUSINESS_INFO.email,
     priceRange: '€€',
     logo: `${SITE_ORIGIN}/apple-touch-icon.png`,
     image: DEFAULT_OG_IMAGE,
+    hasMap: BUSINESS_INFO.googleMapsUrl,
+    sameAs: [BUSINESS_INFO.googleMapsUrl],
     address: {
       '@type': 'PostalAddress',
       streetAddress: BUSINESS_INFO.address,
@@ -79,8 +82,8 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '20:00',
+        opens: '08:30',
+        closes: '20:30',
       },
     ],
     contactPoint: [

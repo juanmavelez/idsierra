@@ -24,11 +24,15 @@ export const BUSINESS_INFO = {
   emailHref: 'mailto:soporte@idsierra.net',
   directEmail: 'juanpvelez@idsierra.net',
   directEmailHref: 'mailto:juanpvelez@idsierra.net',
-  hoursSummary: 'Lunes a viernes: 09:00 – 20:00',
-  weekendHoursNote: 'Sábados y domingos: urgencias y empresas con iguala',
+  hoursSummary: 'Lunes a viernes: 08:30 – 20:30',
+  weekendHoursNote:
+    'Fuera de ese horario o en fines de semana, escríbenos por WhatsApp (+34 616 99 17 41)',
+  foundingDate: '2004-04-03',
+  googleMapsUrl:
+    'https://www.google.com/maps/place/Inform%C3%A1tica+de+la+Sierra/@40.6075118,-4.0337597,17z/data=!3m1!4b1!4m6!3m5!1s0xd4175f266e7a149:0x70aa6166bc56a47c!8m2!3d40.6075078!4d-4.0311901!16s%2Fg%2F11stghsh2t',
   coordinates: {
-    lat: 40.5782,
-    lng: -4.0033,
+    lat: 40.6075078,
+    lng: -4.0311901,
   },
   accessNote:
     'Asistencia técnica a domicilio e in situ sin coste de desplazamiento en Galapagar y área cercana de la Sierra Noroeste de Madrid.',

@@ -13,7 +13,8 @@ Versión completa y detallada de servicios, FAQs y zonas: https://www.idsierra.n
 - Atención / móvil: +34 690 82 84 20
 - Correo de soporte técnico: soporte@idsierra.net
 - Correo directo: juanpvelez@idsierra.net
-- Horario habitual: Lunes a viernes 09:00 – 20:00. Sábados y domingos: urgencias y empresas con iguala.
+- Horario habitual: Lunes a viernes 08:30 – 20:30. Fuera de ese horario, fines de semana o urgencias: contacto por WhatsApp al +34 616 99 17 41.
+- Ficha en Google Maps: https://www.google.com/maps/place/Inform%C3%A1tica+de+la+Sierra/@40.6075118,-4.0337597,17z/data=!3m1!4b1!4m6!3m5!1s0xd4175f266e7a149:0x70aa6166bc56a47c!8m2!3d40.6075078!4d-4.0311901!16s%2Fg%2F11stghsh2t
 - Herramienta de soporte remoto: Splashtop SOS (https://www.splashtop.com/sos), mediante código temporal de 9 dígitos.
 
 ## Cobertura geográfica (abierta, sin límite cerrado)

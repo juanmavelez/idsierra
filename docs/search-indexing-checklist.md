@@ -57,10 +57,10 @@ Because `idsierra.com` is no longer under your control, external profiles must p
 - **Google Business Profile:**
   - Website: `https://www.idsierra.net/` (remove any `.com` link or `@idsierra.com` email)
   - Primary phone: `+34 616 99 17 41`
-  - Hours: `Lunes a viernes 09:00 – 20:00`
+  - Hours: `Lunes a viernes 08:30 – 20:30` (outside hours / weekends via WhatsApp `+34 616 99 17 41`)
   - Categories: *Servicio de reparación de ordenadores*, *Consultor informático*, *Tienda de informática*
   - Service areas: verify your priority Sierra de Madrid & Madrid Norte municipalities
-  - Reviews: ask satisfied home & business clients for Google reviews mentioning the service and town (e.g., *"reparación de portátil en Galapagar"*, *"red Wi-Fi en Torrelodones"*).
+  - Reviews: ask satisfied home & business clients for Google reviews mentioning the service and town (e.g., *"reparación de portátil en Galapagar"*, *"red Wi-Fi en Torrelodones"*) using `https://g.page/r/CXykVrxmYapwEBM/review`.
 - **Local Directories & Social Profiles:**
   - Update URL and email (`soporte@idsierra.net` / `juanpvelez@idsierra.net`) on *Páginas Amarillas*, *NegociosCerca*, *QDQ*, *Apple Business Connect*, and *LinkedIn*.
 - **Google Workspace (`admin.google.com`):**
