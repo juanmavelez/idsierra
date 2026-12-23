@@ -24,9 +24,9 @@ export const BUSINESS_INFO = {
   emailHref: 'mailto:soporte@idsierra.net',
   directEmail: 'juanpvelez@idsierra.net',
   directEmailHref: 'mailto:juanpvelez@idsierra.net',
-  hoursSummary: 'Lunes a viernes: 08:30 – 20:30',
+  hoursSummary: 'Lunes a domingo: 08:30 – 20:30',
   weekendHoursNote:
-    'Fuera de ese horario o en fines de semana, escríbenos por WhatsApp (+34 616 99 17 41)',
+    'Fuera de ese horario, escríbenos por WhatsApp (+34 616 99 17 41)',
   foundingDate: '2004-04-03',
   googleMapsUrl:
     'https://www.google.com/maps/place/Inform%C3%A1tica+de+la+Sierra/@40.6075118,-4.0337597,17z/data=!3m1!4b1!4m6!3m5!1s0xd4175f266e7a149:0x70aa6166bc56a47c!8m2!3d40.6075078!4d-4.0311901!16s%2Fg%2F11stghsh2t',
@@ -54,7 +54,7 @@ export const BUSINESS_INFO = {
 export const PROOF_METRICS = [
   { value: '+20 años', label: 'De experiencia en la Sierra de Madrid' },
   { value: '0 €', label: 'Desplazamiento en Galapagar y alrededores' },
-  { value: '7 días', label: 'Urgencias también en fin de semana' },
+  { value: '7 días', label: 'Atendemos de lunes a domingo' },
   { value: 'A domicilio y remoto', label: 'Para particulares y empresas' },
 ];
 
@@ -250,7 +250,7 @@ export const SERVICES: ServiceItem[] = [
       {
         question: '¿Qué pasa si la avería ocurre en fin de semana?',
         answer:
-          'Fuera del horario base de lunes a viernes atendemos urgencias por WhatsApp. Si tu negocio abre en fin de semana, el plan puede incluir cobertura los 7 días.',
+          'Nuestro horario habitual es de lunes a domingo, de 08:30 a 20:30, y fuera de ese horario atendemos urgencias por WhatsApp. Si tu negocio abre en fin de semana o necesita respuesta urgente, el plan incluye atención prioritaria los 7 días.',
       },
       {
         question: '¿El plan incluye las visitas a la oficina?',
@@ -787,7 +787,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     audience: 'Empresa',
     question: '¿Atendéis urgencias en fin de semana?',
     answer:
-      'Sí. Fuera del horario de lunes a viernes, escríbenos por WhatsApp. Las empresas, comercios y clientes con plan de mantenimiento tienen soporte prioritario los 7 días, según lo que necesiten.',
+      'Sí. Nuestro horario habitual es de lunes a domingo de 08:30 a 20:30, y fuera de ese horario puedes escribirnos por WhatsApp. Las empresas, comercios y clientes con plan de mantenimiento tienen además soporte prioritario los 7 días, según lo que necesiten.',
   },
   {
     id: 'faq-municipios',

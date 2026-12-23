@@ -12,10 +12,10 @@ Workflow for verifying `https://www.idsierra.net/` across live production, Googl
 
 ## 1. Check live deployment & `www` redirect
 
-1. Verify what is actually served on `https://www.idsierra.net/sitemap.xml`, `https://www.idsierra.net/servicios`, and `https://idsierra.net/` (apex).
-   - Confirm `https://idsierra.net/` redirects (`301`) to `https://www.idsierra.net/`.
-   - Confirm the live `sitemap.xml` URL count matches `public/sitemap.xml` and `/servicios` serves pre-rendered HTML with `<link rel="canonical" href="https://www.idsierra.net/servicios" />`.
-2. **Completion criterion:** Redirect status, live sitemap URL count, and SSG canonical match repo state (or the exact deployment gap is reported).
+1. Verify what is served on `https://idsierra.net/` (apex), `https://www.idsierra.net/sitemap.xml`, `https://www.idsierra.net/servicios`, `https://www.idsierra.net/robots.txt`, `https://www.idsierra.net/llms.txt`, and `https://www.idsierra.net/llms-full.txt`.
+   - Confirm `https://idsierra.net/` returns `301` to `https://www.idsierra.net/`.
+   - Confirm live `sitemap.xml` URL count matches `public/sitemap.xml`, `/servicios` serves pre-rendered HTML with `<link rel="canonical" href="https://www.idsierra.net/servicios" />`, and `robots.txt` / `llms.txt` / `llms-full.txt` return `200`.
+2. **Completion criterion:** Redirect status, live sitemap URL count vs `public/sitemap.xml`, AI/robots `200` status, and SSG canonical verified (or the exact deployment gap reported).
 
 ## 2. Add verification tags or files (when needed)
 
@@ -26,19 +26,20 @@ Workflow for verifying `https://www.idsierra.net/` across live production, Googl
 
 ## 3. Google Search Console (`https://search.google.com/search-console`)
 
-1. Open Google Search Console with the `browser` subagent (reusing an existing Search Console tab via `send_message` only if still active on that task; otherwise invoke a fresh `browser` subagent).
-2. Confirm both properties exist:
-   - Domain property: `idsierra.net` (`sc-domain:idsierra.net`)
-   - URL-prefix property: `https://www.idsierra.net/` (add via **Añadir propiedad → Prefijo de la URL** if missing; it auto-verifies when the Domain property is verified and enables clean `www` import into Bing).
-3. Under **Indexación → Sitemaps**, submit or refresh `https://www.idsierra.net/sitemap.xml` and verify status `Correcto` and discovered URL count.
-4. Under **Inspección de URLs**, inspect `https://www.idsierra.net/`, `/servicios/reparacion-mantenimiento`, and `/zonas/galapagar` and trigger **Solicitar indexación** when newly deployed.
-5. If sign-in (`accounts.google.com`) is required, pause immediately so the user can authenticate in the browser pane, then resume via `send_message`.
-6. **Completion criterion:** Property status, sitemap status/URL count, and URL inspection state reported verbatim from what is visible on screen.
+Run Google Search Console and Bing browser checks sequentially (GSC first, then Bing) so subagents keep browser focus and sign-in prompts clean.
+
+1. Open Google Search Console with a `browser` subagent (reuse an existing Search Console subagent via `send_message` when continuing that session; otherwise invoke a fresh `browser` subagent).
+2. Confirm both `idsierra.net` (`sc-domain:idsierra.net`) and `https://www.idsierra.net/` exist and are verified (if `https://www.idsierra.net/` is missing on an account, add via **Añadir propiedad → Prefijo de la URL**, which auto-verifies when the Domain property is verified).
+3. Under **Indexación → Sitemaps** for `https://www.idsierra.net/`, enter the relative path `sitemap.xml` and click **Enviar**—resubmit after route changes even if `/sitemap.xml` already shows `Correcto`, so `Páginas descubiertas` updates to match `public/sitemap.xml`.
+4. Under **Inspección de URLs**, inspect `https://www.idsierra.net/`, `https://www.idsierra.net/servicios/soporte-in-situ-remoto`, `https://www.idsierra.net/servicios/reparacion-mantenimiento`, and `https://www.idsierra.net/zonas/galapagar`; trigger **Solicitar indexación** only when requested or needed for unindexed/stale URLs (clicking it triggers an interactive CAPTCHA challenge).
+5. If sign-in (`accounts.google.com`) or a CAPTCHA appears, pause immediately so the user can complete it in the browser pane, then resume via `send_message`.
+6. **Completion criterion:** Property status, refreshed sitemap status/`Páginas descubiertas`, and URL inspection state reported verbatim from screen.
 
 ## 4. Bing Webmaster Tools (`https://www.bing.com/webmasters`)
 
-1. Open Bing Webmaster Tools with a `browser` subagent dedicated to Bing.
-2. Confirm `https://www.idsierra.net/` is added (prefer **Import from Google Search Console** once the `https://www.idsierra.net/` URL-prefix property is verified in GSC; note Bing treats `https://idsierra.net/` and `https://www.idsierra.net/` as separate sites).
-3. Under **Sitemaps**, submit `https://www.idsierra.net/sitemap.xml` and record `Status` and `URLs discovered`.
-4. If Microsoft or Google OAuth (`accounts.google.com`) pauses for login/consent, stop immediately and instruct the user which button to complete in the browser pane, then resume via `send_message`.
-5. **Completion criterion:** `https://www.idsierra.net/` present in Bing Webmaster Tools and sitemap status confirmed on screen.
+1. After Google Search Console finishes, open Bing Webmaster Tools with a dedicated `browser` subagent (reuse via `send_message` when resuming after login).
+2. Select the verified **`idsierra.net`** (`https://idsierra.net/`) site—Bing covers `https://www.idsierra.net/` under `idsierra.net` (adding `https://www.idsierra.net/` separately returns `Site already added.`). Only use **Import from Google Search Console** or `public/BingSiteAuth.xml` if `idsierra.net` is absent from the site selector; GSC import requires authorizing the Google account that owns Search Console rather than an `@idsierra.net` Workspace account without GSC properties.
+3. Under **Sitemaps**, submit `https://www.idsierra.net/sitemap.xml` (resubmitting after route changes) and confirm `Status: Success` and `URLs discovered` matching `public/sitemap.xml` with `0` errors.
+4. Under **URL Inspection**, inspect `https://www.idsierra.net/`, `https://www.idsierra.net/servicios/soporte-in-situ-remoto`, `https://www.idsierra.net/servicios/reparacion-mantenimiento`, and `https://www.idsierra.net/zonas/galapagar`; click **Request indexing** for any URL showing stale crawl errors, `Not discovered`, or `Discovered but not crawled` (works without CAPTCHA within daily quota).
+5. If Microsoft or Google OAuth (`accounts.google.com`) pauses for login/consent, stop immediately and instruct the user which button to complete in the browser pane, then resume via `send_message`.
+6. **Completion criterion:** `idsierra.net` sitemap status/`URLs discovered` and URL inspection/indexing request results confirmed verbatim on screen.

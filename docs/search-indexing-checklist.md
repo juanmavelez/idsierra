@@ -19,16 +19,13 @@ Before requesting re-indexing in Google or Bing, confirm the latest `main` build
 
 Feeds **Google Search** and **Gemini**.
 
-### One-time property setup
-- **Domain property (`idsierra.net`):** Already verified via DNS `TXT` record.
-- **URL-prefix property (`https://www.idsierra.net/`):** Recommended so `www` is tracked explicitly and Bing can import `https://www.idsierra.net/` cleanly.
-  1. Click the property selector (top left) → **Añadir propiedad**.
-  2. Choose **Prefijo de la URL** and enter `https://www.idsierra.net/`.
-  3. It will auto-verify immediately because `idsierra.net` is already verified at the domain level. *(If you ever verify manually without DNS, ask the agent to add the HTML verification `<meta>` tag to `index.html`.)*
+### Property setup (already done)
+- **Domain property (`idsierra.net`):** Verified via DNS `TXT` record.
+- **URL-prefix property (`https://www.idsierra.net/`):** Verified automatically from the domain property so `www` traffic and sitemaps are tracked directly. *(If ever adding on another account without DNS access, add `<meta name="google-site-verification" ...>` to `index.html`.)*
 
 ### After each major site deploy
-1. Open **Indexación → Sitemaps** and submit `https://www.idsierra.net/sitemap.xml` (verify discovered URL count matches `public/sitemap.xml` and status is **Correcto**).
-2. Use **Inspección de URLs** at the top and click **Solicitar indexación** on key pages:
+1. Open **Indexación → Sitemaps** under `https://www.idsierra.net/`, enter `sitemap.xml` (relative to the `https://www.idsierra.net/` prefix), and click **Enviar**—resubmitting refreshes `Páginas descubiertas` to match `public/sitemap.xml` with status **Correcto**.
+2. Use **Inspección de URLs** at the top and click **Solicitar indexación** on key updated pages *(note: Google requires solving an interactive CAPTCHA challenge for manual indexing requests)*:
    - `https://www.idsierra.net/`
    - `https://www.idsierra.net/servicios/soporte-in-situ-remoto`
    - `https://www.idsierra.net/servicios/reparacion-mantenimiento`
@@ -41,13 +38,13 @@ Feeds **Google Search** and **Gemini**.
 
 Feeds **Bing**, **Microsoft Copilot**, and **ChatGPT Search**.
 
-1. Sign in with your **Google** account (the same account used in Google Search Console).
-2. Make sure **`https://www.idsierra.net/`** (with `www`) is imported—not only `https://idsierra.net/`:
-   - Bing treats `https://idsierra.net/` and `https://www.idsierra.net/` as separate sites.
-   - Once `https://www.idsierra.net/` exists as a URL-prefix property in Google Search Console, open the site dropdown in Bing → **Add a site** → **Import from Google Search Console** and import `https://www.idsierra.net/`.
-   - *(Alternative without GSC import: choose **Add your site manually**, select **BingSiteAuth.xml**, and paste the file into `public/BingSiteAuth.xml`, rebuild, and deploy.)*
-3. Open **Sitemaps** under `https://www.idsierra.net/` and submit **`https://www.idsierra.net/sitemap.xml`**.
-4. Check back after 24–48 hours to confirm `Status: Success` and `URLs discovered` matches `sitemap.xml` with `0` errors.
+1. Sign in with the **Google** account linked to Bing Webmaster Tools. *(If setting up a fresh Bing account via **Import from Google Search Console**, authorize the same personal Google account that owns Search Console—an `@idsierra.net` Workspace account without GSC properties will report `"we didn't find any sites from GSC"`.)*
+2. Select **`idsierra.net`** (`https://idsierra.net/`) in the top-left site dropdown:
+   - Bing already covers `https://www.idsierra.net/` under `idsierra.net` (attempting to add `https://www.idsierra.net/` manually returns `Site already added.`).
+   - *(Alternative on a fresh account without GSC import: **Add your site manually** → **BingSiteAuth.xml** into `public/BingSiteAuth.xml`, rebuild, and deploy.)*
+3. Open **Sitemaps** under `idsierra.net` and submit **`https://www.idsierra.net/sitemap.xml`** so `Status: Success` and `URLs discovered` matches `public/sitemap.xml` with `0` errors.
+4. Open **URL Inspection** for key `https://www.idsierra.net/...` URLs and click **Request indexing** if any show stale crawl status or `Not discovered` (Bing processes these without CAPTCHA within daily quota).
+5. Note: **Search Performance** and **Site Explorer** metrics can take up to **48 hours** to populate after updates.
 
 ---
 
@@ -58,7 +55,7 @@ Because `idsierra.com` is no longer under your control, external profiles must p
 - **Google Business Profile:**
   - Website: `https://www.idsierra.net/` (remove any `.com` link or `@idsierra.com` email)
   - Primary phone: `+34 616 99 17 41`
-  - Hours: `Lunes a viernes 08:30 – 20:30` (outside hours / weekends via WhatsApp `+34 616 99 17 41`)
+  - Hours: `Lunes a domingo 08:30 – 20:30` (outside hours via WhatsApp `+34 616 99 17 41`)
   - Categories: *Servicio de reparación de ordenadores*, *Consultor informático*, *Tienda de informática*
   - Service areas: verify your priority Sierra de Madrid & Madrid Norte municipalities
   - Reviews: ask satisfied home & business clients for Google reviews mentioning the service and town (e.g., *"reparación de portátil en Galapagar"*, *"red Wi-Fi en Torrelodones"*) using `https://g.page/r/CXykVrxmYapwEBM/review`.

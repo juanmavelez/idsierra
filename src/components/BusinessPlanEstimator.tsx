@@ -72,8 +72,8 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
       ? 'Gestionamos el router profesional, el firewall, la red de invitados y la VPN'
       : 'Revisión básica de la conexión y de la red de cada puesto',
     includeWeekend
-      ? 'Urgencias los 7 días por teléfono y WhatsApp, para negocios que abren en fin de semana'
-      : 'Horario base de lunes a viernes, 08:30 – 20:30, con urgencias por WhatsApp',
+      ? 'Urgencias prioritarias los 7 días por teléfono y WhatsApp, para negocios que abren en fin de semana'
+      : 'Horario habitual de lunes a domingo, 08:30 – 20:30, y WhatsApp fuera de horario',
   ];
 
   const customMessage = [
