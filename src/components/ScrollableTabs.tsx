@@ -46,14 +46,14 @@ export function ScrollableTabs<T extends string>({
     buttonEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
   };
 
-  const maskImage =
+  const fadeClass =
     fadeEdges.left && fadeEdges.right
-      ? 'linear-gradient(to right, transparent 0%, black 24px, black calc(100% - 28px), transparent 100%)'
+      ? 'tab-scroller-fade-both'
       : fadeEdges.right
-        ? 'linear-gradient(to right, black 0%, black calc(100% - 28px), transparent 100%)'
+        ? 'tab-scroller-fade-right'
         : fadeEdges.left
-          ? 'linear-gradient(to right, transparent 0%, black 24px, black 100%)'
-          : undefined;
+          ? 'tab-scroller-fade-left'
+          : '';
 
   return (
     <div
@@ -61,8 +61,9 @@ export function ScrollableTabs<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       onScroll={updateEdges}
-      style={maskImage ? { maskImage, WebkitMaskImage: maskImage } : undefined}
-      className="tab-scroller flex items-center gap-2 py-1 max-w-full w-fit"
+      className={['tab-scroller', fadeClass, 'flex items-center gap-2 py-1 max-w-full w-fit']
+        .filter(Boolean)
+        .join(' ')}
     >
       {items.map((item) => {
         const isActive = activeItem === item;

@@ -26,14 +26,12 @@ function ChartShell({
 function Bar({
   label,
   value,
-  width,
-  color,
+  barClass,
   strong = false,
 }: {
   label: string;
   value: string;
-  width: string;
-  color: string;
+  barClass: string;
   strong?: boolean;
 }) {
   return (
@@ -45,7 +43,7 @@ function Bar({
         <span className="tabular-nums">{value}</span>
       </div>
       <div className="mt-1.5 h-3 rounded-md bg-[#DBEAFE]">
-        <div className="h-3 rounded-md" style={{ width, backgroundColor: color }} />
+        <div className={`h-3 rounded-md ${barClass}`} />
       </div>
     </div>
   );
@@ -58,9 +56,9 @@ export function TopicSchematic({ topic }: { topic: BlogArticle['topic'] }) {
         title="Lectura secuencial estimada"
         footer={['Clonación completa sin perder datos', '24–48 h']}
       >
-        <Bar label="Disco mecánico (HDD)" value="~120 MB/s" width="5%" color="#64748B" />
-        <Bar label='SSD SATA 2,5"' value="~540 MB/s" width="17%" color="#0EA5E9" />
-        <Bar label="SSD NVMe M.2" value="3.200+ MB/s" width="100%" color="#2563EB" strong />
+        <Bar label="Disco mecánico (HDD)" value="~120 MB/s" barClass="w-[5%] bg-[#64748B]" />
+        <Bar label='SSD SATA 2,5"' value="~540 MB/s" barClass="w-[17%] bg-[#0EA5E9]" />
+        <Bar label="SSD NVMe M.2" value="3.200+ MB/s" barClass="w-full bg-[#2563EB]" strong />
       </ChartShell>
     );
   }
@@ -128,21 +126,18 @@ export function TopicSchematic({ topic }: { topic: BlogArticle['topic'] }) {
         <Bar
           label="Con disipador limpio y pasta nueva"
           value="45–68 °C"
-          width="58%"
-          color="#047857"
+          barClass="w-[58%] bg-[#047857]"
           strong
         />
         <Bar
           label="Obstrucción moderada (ruido continuo)"
           value="72–84 °C"
-          width="78%"
-          color="#0EA5E9"
+          barClass="w-[78%] bg-[#0EA5E9]"
         />
         <Bar
           label="Pasta seca · throttling o apagados"
           value="> 90 °C"
-          width="95%"
-          color="#64748B"
+          barClass="w-[95%] bg-[#64748B]"
         />
       </ChartShell>
     );
