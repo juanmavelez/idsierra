@@ -175,7 +175,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
 
     case 'about': {
       const description =
-        'Conoce a Informática de la Sierra (ID Sierra) en Galapagar: más de 20 años reparando ordenadores y dando soporte técnico cercano sin desplazamiento local.';
+        'Conoce a Informática de la Sierra (ID Sierra), en Galapagar: más de 20 años reparando ordenadores a domicilio, sin cobrar el desplazamiento en la zona.';
       return {
         title: 'Sobre nosotros: más de 20 años en Galapagar | ID Sierra',
         description,

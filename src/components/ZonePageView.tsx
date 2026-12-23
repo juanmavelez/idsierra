@@ -55,7 +55,7 @@ export function ZonePageView({
               onClick={() => onRequestInZone(zone, 'Particular')}
               className={buttonClass({ kind: 'primary', size: 'lg' })}
             >
-              <span>Pedir soporte en {zone.name}</span>
+              <span>Pedir cita en {zone.name}</span>
               <ForwardArrow />
             </button>
             <WhatsAppButton />
@@ -67,14 +67,14 @@ export function ZonePageView({
             intro={<ZoneCorridorVisual zone={zone} />}
             facts={[
               { term: 'Desplazamiento', value: zone.travelNote, emphasis: 'accent' },
-              { term: 'Acceso', value: zone.accessRoute },
+              { term: 'Cómo llegamos', value: zone.accessRoute },
               { term: 'Plazo habitual', value: zone.responseEstimate },
             ]}
             footer={
               <p className="text-[15px] leading-relaxed text-[#475569]">
-                <span className="font-bold text-[#0F172A]">Ejemplos habituales:</span>{' '}
-                {zone.includedTowns.join(' · ')} y pueblos cercanos. ¿Otro punto? Escríbenos y
-                confirmamos visita o soporte remoto.
+                <span className="font-bold text-[#0F172A]">Vamos a:</span>{' '}
+                {zone.includedTowns.join(' · ')} y pueblos cercanos. ¿Estás en otro sitio? Escríbenos
+                y te decimos si vamos o lo vemos en remoto.
               </p>
             }
           />
@@ -91,7 +91,7 @@ export function ZonePageView({
               >
                 <Home className="w-[26px] h-[26px]" strokeWidth={2} />
               </span>
-              <h2 className="text-xl font-bold text-[#065F46]">Para particulares y hogares</h2>
+              <h2 className="text-xl font-bold text-[#065F46]">Para tu casa</h2>
             </div>
             <p className="text-[17px] leading-relaxed text-[#334155]">{zone.homeTip}</p>
             <div className="mt-auto pt-3">
@@ -100,7 +100,7 @@ export function ZonePageView({
                 onClick={() => onRequestInZone(zone, 'Particular')}
                 className={buttonClass({ kind: 'primary', size: 'lg' })}
               >
-                <span>Pedir visita a casa</span>
+                <span>Pedir visita a domicilio</span>
                 <ForwardArrow />
               </button>
             </div>
@@ -123,7 +123,7 @@ export function ZonePageView({
                 onClick={() => onRequestInZone(zone, 'Empresa')}
                 className={buttonClass({ kind: 'primary', size: 'lg' })}
               >
-                <span>Pedir propuesta para negocio</span>
+                <span>Pedir una propuesta</span>
                 <ForwardArrow />
               </button>
             </div>
@@ -176,8 +176,8 @@ export function ZonePageView({
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-24 flex flex-wrap items-start gap-x-16 gap-y-12">
           <div className="flex-[1.2_1_420px] min-w-0">
             <SectionHeader
-              label="Guías técnicas"
-              title={`Guías técnicas útiles para usuarios de ${zone.name}`}
+              label="Guías"
+              title={`Guías útiles si vives o trabajas en ${zone.name}`}
             />
             <ul className="mt-6 border-t-2 border-[#E2E8F0] divide-y-2 divide-[#E2E8F0]">
               {relatedArticles.map((article) => (
@@ -205,8 +205,8 @@ export function ZonePageView({
           <div className="flex-[1_1_380px] min-w-0">
             <SectionHeader
               accent="green"
-              label="Cobertura"
-              title="Zonas cercanas donde también trabajamos"
+              label="Cerca de aquí"
+              title="Zonas cercanas a las que también vamos"
             />
             <ul className="mt-6 border-t-2 border-[#E2E8F0] divide-y-2 divide-[#E2E8F0]">
               {nearbyZones.map((nearby) => (
@@ -226,7 +226,7 @@ export function ZonePageView({
               ))}
             </ul>
             <TextLink route={{ page: 'home' }} onNavigate={onNavigate} className="mt-4">
-              Volver a portada
+              Volver al inicio
             </TextLink>
           </div>
         </div>

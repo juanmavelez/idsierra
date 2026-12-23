@@ -22,7 +22,7 @@ function ServiceAreaMap() {
     <svg
       viewBox="0 0 560 300"
       role="img"
-      aria-label="Esquema de la zona de servicio: taller en Galapagar y carreteras A-6, M-607 y A-1 hasta Madrid"
+      aria-label="Mapa esquemático de las zonas a las que vamos: taller en Galapagar y carreteras A-6, M-607 y A-1 hasta Madrid"
       className="hidden md:block w-full h-auto bg-white rounded-3xl"
     >
       <path d="M470 280 L250 150 L60 60" fill="none" stroke="#BFDBFE" strokeWidth="10" strokeLinecap="round" />
@@ -76,10 +76,10 @@ export function ZonesSection({ onNavigate }: ZonesSectionProps) {
         <div className="flex-[1_1_440px] min-w-0">
           <SectionHeader
             accent="green"
-            label="Dónde atendemos"
+            label="A dónde vamos"
             id="zonas-heading"
-            title="Áreas de servicio habituales en la Sierra y Madrid"
-            lead={`Desplazamiento gratuito en Galapagar y entorno cercano; soporte remoto con ${BUSINESS_INFO.remoteToolName} en cualquier ubicación.`}
+            title="Zonas a las que vamos en la Sierra y Madrid"
+            lead={`No cobramos el desplazamiento en Galapagar y alrededores. Con ${BUSINESS_INFO.remoteToolName} te atendemos en remoto estés donde estés.`}
           />
           <div className="mt-8">
             <ZoneCoverageChecker onNavigate={onNavigate} />
@@ -112,7 +112,7 @@ export function ZonesSection({ onNavigate }: ZonesSectionProps) {
             })}
           </div>
           <p className="mt-4 text-[15px] leading-relaxed text-[#334155]">
-            También atendemos urbanizaciones y pueblos próximos como Parquelagos, La Navata,
+            También vamos a urbanizaciones y pueblos cercanos como Parquelagos, La Navata,
             Colmenarejo, Valdemorillo, Becerril de la Sierra, Cercedilla, Miraflores de la Sierra,
             El Molar y Venturada.
           </p>

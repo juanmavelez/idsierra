@@ -83,8 +83,8 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
   const buildZoneWhatsAppUrl = (zone?: ServiceZone) => {
     const label = zone ? `${query.trim() || zone.name} (${zone.name})` : query.trim();
     const message = zone
-      ? `Hola ID Sierra, consulto disponibilidad de soporte en ${label}.`
-      : `Hola ID Sierra, consulto cobertura de asistencia técnica o soporte remoto para ${label}.`;
+      ? `Hola, ID Sierra. ¿Podéis venir a ${label}?`
+      : `Hola, ID Sierra. ¿Vais a ${label} o me podéis atender en remoto?`;
     return `https://wa.me/34616991741?text=${encodeURIComponent(message)}`;
   };
 
@@ -92,11 +92,11 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
     <div className="bg-white text-[#0F172A] rounded-3xl p-6 sm:p-7">
       <search>
         <label htmlFor={inputId} className="block text-[17px] font-bold leading-snug">
-          Comprobar cobertura en tu urbanización, municipio o código postal
+          ¿Vamos a tu urbanización, pueblo o código postal?
         </label>
         <p id={hintId} className="mt-1.5 text-[15px] leading-relaxed text-[#475569]">
-          Escribe tu zona (por ejemplo, Parquelagos, La Navata, P-29, 28260 o Valdemorillo) para
-          ver desplazamiento y plazo de respuesta.
+          Escribe, por ejemplo, Parquelagos, La Navata, P-29, 28260 o Valdemorillo. Verás si
+          cobramos el desplazamiento y cuánto tardamos.
         </p>
         <div className="relative mt-3.5">
           <Search
@@ -126,7 +126,7 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
       </search>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="text-[15px] text-[#475569] mr-1">Búsquedas rápidas:</span>
+        <span className="text-[15px] text-[#475569] mr-1">Prueba con:</span>
         {QUICK_PICKS.map((pick) => {
           const isActive = normalizeText(query) === normalizeText(pick);
           return (
@@ -154,8 +154,8 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
               <CheckCircle2 className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
               <span>
                 {matches.length === 1
-                  ? 'Cobertura directa confirmada en esta zona:'
-                  : `${matches.length} zonas con cobertura para "${query.trim()}":`}
+                  ? 'Sí, vamos a esta zona:'
+                  : `Vamos a ${matches.length} zonas que coinciden con "${query.trim()}":`}
               </span>
             </p>
             <ul className="divide-y-2 divide-[#E2E8F0]">
@@ -172,7 +172,7 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
                   </div>
                   {matchedTerm && normalizeText(matchedTerm) !== normalizeText(zone.name) && (
                     <p className="text-[15px] text-[#334155]">
-                      Coincidencia incluida: <strong className="font-bold">{matchedTerm}</strong>
+                      Incluye: <strong className="font-bold">{matchedTerm}</strong>
                     </p>
                   )}
                   <p className="text-[15px] text-[#475569]">
@@ -188,7 +188,7 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
                       <ForwardArrow className="w-4 h-4" />
                     </AppLink>
                     <WhatsAppButton href={buildZoneWhatsAppUrl(zone)} size="md">
-                      Consultar WhatsApp
+                      Preguntar por WhatsApp
                     </WhatsAppButton>
                   </div>
                 </li>
@@ -201,11 +201,11 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
           <div className="mt-5 pt-4 border-t-2 border-[#E2E8F0] space-y-3">
             <div className="flex items-center gap-2 text-base font-bold">
               <Laptop className="w-5 h-5 text-[#1D4ED8] shrink-0" aria-hidden="true" />
-              <span>Soporte remoto inmediato con {BUSINESS_INFO.remoteToolName}</span>
+              <span>Te atendemos en remoto con {BUSINESS_INFO.remoteToolName}</span>
             </div>
             <p className="text-[15px] leading-relaxed text-[#334155]">
-              No listamos “{query.trim()}” en las zonas habituales, pero resolvemos en toda
-              España por remoto o consultamos desplazamiento si estás cerca de la Sierra.
+              “{query.trim()}” no está entre nuestras zonas habituales. Atendemos en remoto en toda
+              España y, si estás cerca de la Sierra, pregúntanos si podemos ir.
             </p>
             <WhatsAppButton href={buildZoneWhatsAppUrl()} size="md">
               Preguntar por tu zona

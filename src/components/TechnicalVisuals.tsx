@@ -151,12 +151,12 @@ export function TopicSchematic({ topic }: { topic: BlogArticle['topic'] }) {
   const backupFacts: [string, string, string][] = [
     ['3', 'Copias totales', 'text-[#0F172A]'],
     ['2', 'Soportes distintos', 'text-[#1D4ED8]'],
-    ['1', 'Fuera de sede', 'text-[#047857]'],
+    ['1', 'En otro lugar', 'text-[#047857]'],
   ];
   return (
     <ChartShell
       title="Copias de seguridad 3-2-1"
-      footer={['Pruebas reales de restauración', 'Verificado']}
+      footer={['Prueba de restauración', 'Verificado']}
     >
       <div className="grid grid-cols-3 gap-4">
         {backupFacts.map(([value, label, tone]) => (
@@ -235,7 +235,7 @@ export function ZoneCorridorVisual({ zone }: { zone: ServiceZone }) {
         <span
           className={`text-[15px] font-bold ${isZeroTravel ? 'text-[#047857]' : 'text-[#1D4ED8]'}`}
         >
-          {isZeroTravel ? 'Desplazamiento 0 €' : 'Visita + Remoto SOS'}
+          {isZeroTravel ? 'Desplazamiento 0 €' : 'Visita y soporte remoto'}
         </span>
       </div>
 

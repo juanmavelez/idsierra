@@ -498,7 +498,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     title: 'Cómo saber si tu portátil necesita un SSD NVMe antes de comprar otro',
     seoTitle: 'Cómo saber si tu portátil lento necesita un SSD NVMe',
     seoDescription:
-      'Señales claras para identificar si tu ordenador lento solo necesita un cambio a disco SSD NVMe o más memoria RAM. Guía práctica de soporte técnico de ID Sierra.',
+      'Señales claras para saber si tu ordenador lento solo necesita un disco SSD NVMe o más memoria RAM. Guía práctica de ID Sierra.',
     topic: 'Hardware',
     publishedDate: '12 dic 2026',
     isoDate: '2026-12-12',
@@ -506,7 +506,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Soporte de hardware en Galapagar',
     excerpt:
-      'Antes de jubilar un ordenador de cuatro o cinco años, revisa el uso de disco y memoria en el Administrador de tareas. En muchos casos basta una ampliación para recuperar fluidez.',
+      'Antes de jubilar un ordenador de cuatro o cinco años, mira cuánto disco y memoria usa en el Administrador de tareas. Muchas veces basta con ampliarlo para que vuelva a ir rápido.',
     featured: true,
     difficulty: 'Básico',
     relatedServiceId: 'reparacion-mantenimiento',
@@ -515,20 +515,20 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: '1. El síntoma más fiable: disco al 100 % en reposo',
         paragraphs: [
-          'Muchos usuarios piensan que su procesador está obsoleto cuando Windows tarda más de dos minutos en quedar listo. Sin embargo, al abrir el Administrador de tareas suele verse la CPU al 15 % y el disco clavado al 100 %.',
+          'Cuando Windows tarda más de dos minutos en arrancar, mucha gente piensa que el procesador se ha quedado viejo. Pero al abrir el Administrador de tareas lo normal es ver la CPU al 15 % y el disco clavado al 100 %.',
           'Los discos mecánicos (HDD) rondan los 120 MB/s. Un SSD SATA multiplica esa cifra por cuatro y un SSD NVMe actual supera los 3.000 MB/s en lectura secuencial.',
         ],
         steps: [
           'Pulsa Ctrl + Mayús + Esc para abrir el Administrador de tareas.',
-          'Abre la pestaña Rendimiento y selecciona el bloque Disco 0.',
-          'Comprueba si indica HDD o SSD y si el porcentaje sube al 100 % al abrir programas.',
-          'Revisa la memoria RAM: si supera el 85 % con tus tareas normales, conviene ampliar de 8 GB a 16 GB.',
+          'Abre la pestaña Rendimiento y pulsa en Disco 0.',
+          'Mira si pone HDD o SSD y si el porcentaje sube al 100 % al abrir programas.',
+          'Mira la memoria RAM: si pasa del 85 % con lo que haces a diario, conviene ampliar de 8 GB a 16 GB.',
         ],
       },
       {
-        heading: '2. Comprobar la salud básica del disco desde consola',
+        heading: '2. Comprueba la salud del disco con un comando',
         paragraphs: [
-          'Si además de lentitud notas bloqueos de varios segundos o errores al guardar archivos, comprueba el estado básico de salud de la unidad desde PowerShell.',
+          'Si además de ir lento se queda bloqueado varios segundos o da errores al guardar archivos, comprueba la salud del disco desde PowerShell.',
         ],
         command: {
           label: 'PowerShell (Windows 10 / 11)',
@@ -536,22 +536,22 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         },
       },
       {
-        heading: '3. ¿Compensa ampliar un equipo de hace varios años?',
+        heading: '3. ¿Compensa ampliar un ordenador de hace varios años?',
         paragraphs: [
-          'Si el procesador sigue siendo válido para tu uso diario (por ejemplo Intel Core i5/i7 de 8.ª generación en adelante o AMD Ryzen 3000+) y la pantalla y batería responden bien, pasar a SSD y ampliar RAM alarga su vida útil varios años por mucho menos que un equipo nuevo.',
-          'En ordenadores muy antiguos o con varias averías físicas acumuladas, te asesoramos honestamente sobre si es preferible renovar.',
+          'Si el procesador todavía te vale para el día a día (por ejemplo, un Intel Core i5 o i7 de 8.ª generación en adelante o un AMD Ryzen 3000 o superior) y la pantalla y la batería aguantan, pasar a SSD y ampliar la memoria le da varios años más por mucho menos de lo que cuesta uno nuevo.',
+          'Si el ordenador es muy antiguo o acumula varias averías físicas, te decimos con franqueza si es mejor comprar otro.',
         ],
       },
     ],
     summaryTip:
-      'Haz siempre copia de tus documentos antes de abrir el equipo o clonar el disco. Si prefieres no asumir riesgos, en ID Sierra lo hacemos sin perder tus datos.',
+      'Haz siempre una copia de tus documentos antes de abrir el ordenador o clonar el disco. Si prefieres no arriesgarte, lo hacemos nosotros sin que pierdas tus datos: lo recogemos en tu casa o lo traes al taller.',
   },
   {
     slug: 'mejorar-cobertura-wifi-chalets-oficinas-sierra',
     title: 'Wi-Fi lento o con cortes en chalets y oficinas: 6 ajustes antes de cambiar de router',
     seoTitle: 'Wi-Fi lento o con cortes: 6 ajustes sin cambiar de router',
     seoDescription:
-      'Cómo diagnosticar interferencias Wi-Fi, elegir el canal correcto y cuándo instalar cableado estructurado o puntos de acceso en viviendas y oficinas.',
+      'Cómo detectar interferencias en el Wi-Fi, elegir el canal correcto y saber cuándo instalar cable o puntos de acceso en casas y oficinas.',
     topic: 'Redes Wi-Fi',
     publishedDate: '4 dic 2026',
     isoDate: '2026-12-04',
@@ -559,45 +559,45 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Especialistas en redes y cableado',
     excerpt:
-      'En viviendas amplias y chalets de la Sierra con muros gruesos o varias plantas, contratar más megas de fibra no resuelve las zonas muertas. Así se diagnostica correctamente.',
+      'En casas grandes y chalets de la Sierra con muros gruesos o varias plantas, contratar más megas de fibra no arregla las zonas sin señal. Así se encuentra el problema de verdad.',
     difficulty: 'Básico',
     relatedServiceId: 'redes-cableado-estructurado',
     relatedZoneSlugs: ['torrelodones', 'el-escorial-san-lorenzo', 'soto-del-real-guadalix'],
     sections: [
       {
-        heading: '1. La prueba obligatoria por cable Ethernet',
+        heading: '1. Primero, la prueba por cable Ethernet',
         paragraphs: [
-          'Antes de reclamar a tu operadora, conecta un ordenador directamente al router con un cable Ethernet Cat5e o Cat6 y ejecuta una prueba de velocidad. Si recibes cerca del 90 % de tu tarifa contratada, el cuello de botella está en tu red Wi-Fi interna.',
+          'Antes de reclamar a tu operadora, conecta un ordenador directamente al router con un cable Ethernet Cat5e o Cat6 y haz una prueba de velocidad. Si te llega cerca del 90 % de lo que tienes contratado, el problema está en el Wi-Fi de tu casa, no en la fibra.',
         ],
       },
       {
         heading: '2. Banda de 2,4 GHz frente a 5 GHz',
         paragraphs: [
-          'La banda de 2,4 GHz atraviesa mejor los muros pero sufre más interferencias y menor velocidad. Para teletrabajo, videollamadas y ordenadores principales conviene priorizar 5 GHz cerca de un punto de acceso.',
+          'La banda de 2,4 GHz atraviesa mejor los muros, pero tiene más interferencias y es más lenta. Para teletrabajar, hacer videollamadas y usar el ordenador principal es mejor la de 5 GHz, cerca de un punto de acceso.',
         ],
         steps: [
-          'Evita colocar el router dentro de armarios metálicos, detrás del televisor o junto al suelo.',
-          'Fija canales no solapados en 2,4 GHz (1, 6 u 11).',
-          'Comprueba que el cableado hacia las plantas superiores soporte Gigabit (Cat5e/Cat6 de 8 hilos).',
-          'En varias plantas, prioriza puntos de acceso cableados frente a repetidores de enchufe económicos.',
+          'No pongas el router dentro de un armario metálico, detrás del televisor ni junto al suelo.',
+          'En 2,4 GHz, fija un canal que no se pise con los demás: 1, 6 u 11.',
+          'Comprueba que el cable que sube a las otras plantas admite Gigabit (Cat5e o Cat6 de 8 hilos).',
+          'Si hay varias plantas, mejor puntos de acceso por cable que repetidores de enchufe baratos.',
         ],
       },
       {
-        heading: '3. Repetidores sencillos frente a red cableada estructurada',
+        heading: '3. Repetidores de enchufe frente a puntos de acceso por cable',
         paragraphs: [
-          'Un repetidor puesto donde ya casi no llega señal reduce drásticamente el rendimiento y provoca microcortes al cambiar de habitación. Llevar un cable Ethernet hasta un segundo punto de acceso o un sistema Mesh con retorno por cable ofrece cobertura estable real en toda la casa u oficina.',
+          'Un repetidor puesto donde ya casi no llega señal va muy lento y da pequeños cortes al cambiar de habitación. Si llevas un cable Ethernet hasta un segundo punto de acceso, o instalas un sistema Mesh conectado por cable, tienes cobertura estable en toda la casa u oficina.',
         ],
       },
     ],
     summaryTip:
-      'Muchas viviendas y locales de Galapagar y la Sierra tienen canalizaciones interiores que permiten pasar cable de red sin obras visibles.',
+      'Muchas casas y locales de Galapagar y la Sierra tienen tubos interiores por los que se puede pasar cable de red sin hacer obra. Vamos a tu casa y lo miramos.',
   },
   {
     slug: 'regla-copias-seguridad-3-2-1-pymes',
     title: 'La regla 3-2-1 para copias de seguridad: evita perder datos por ransomware o avería',
     seoTitle: 'Regla 3-2-1 de copias de seguridad para pymes y hogares',
     seoDescription:
-      'Guía práctica para aplicar copias de seguridad 3-2-1 en pymes, autónomos y hogares: copia local, nube externa y pruebas de restauración.',
+      'Guía práctica para aplicar copias de seguridad 3-2-1 en pymes, autónomos y casas: copia local, copia en la nube y pruebas de restauración.',
     topic: 'Seguridad',
     publishedDate: '26 nov 2026',
     isoDate: '2026-11-26',
@@ -605,44 +605,44 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Nube y copias de seguridad',
     excerpt:
-      'Tener un disco duro externo enchufado permanentemente al ordenador no te protege frente a un cifrado por ransomware ni frente a una subida de tensión. Así se organiza una copia de seguridad fiable.',
+      'Un disco duro externo siempre enchufado al ordenador no te protege de un ransomware que lo cifre todo ni de una subida de tensión. Así se organiza una copia de seguridad fiable.',
     difficulty: 'Intermedio',
     relatedServiceId: 'nube-copias-seguridad',
     relatedZoneSlugs: ['collado-villalba', 'colmenar-viejo-tres-cantos', 'madrid'],
     sections: [
       {
-        heading: 'Qué significa exactamente la regla 3-2-1',
+        heading: 'Qué significa la regla 3-2-1',
         paragraphs: [
-          'Es el estándar práctico más sencillo para cualquier oficina, comercio o familia que quiera proteger sus documentos y facturación.',
+          'Es la forma más sencilla de proteger los documentos y la facturación de cualquier oficina, comercio o familia.',
         ],
         steps: [
           '3 copias de tus datos importantes: el original y dos copias.',
-          '2 soportes distintos: por ejemplo, disco/NAS local y almacenamiento en la nube.',
-          '1 copia fuera del inmueble: en la nube cifrada o en una unidad externa guardada en otro lugar.',
+          '2 soportes distintos: por ejemplo, un disco o NAS en casa y la nube.',
+          '1 copia fuera de tu casa u oficina: cifrada en la nube o en un disco externo guardado en otro sitio.',
         ],
       },
       {
-        heading: 'Comprueba que la restauración funciona de verdad',
+        heading: 'Comprueba que la copia se puede restaurar',
         paragraphs: [
-          'El fallo más habitual no es carecer de copia, sino descubrir demasiado tarde que llevaba semanas sin ejecutarse o que una carpeta clave quedó excluida. Reserva unos minutos periódicamente para restaurar dos o tres archivos de prueba.',
+          'Lo más habitual no es no tener copia, sino descubrir demasiado tarde que llevaba semanas sin hacerse o que una carpeta importante se había quedado fuera. Dedica unos minutos cada cierto tiempo a restaurar dos o tres archivos de prueba.',
         ],
       },
       {
-        heading: 'Sincronización en la nube no es lo mismo que copia de seguridad',
+        heading: 'Sincronizar con la nube no es hacer copia de seguridad',
         paragraphs: [
-          'Los discos en la nube sincronizan cambios al instante: si un equipo borra archivos por error o sufre un virus, la modificación puede copiarse también a la nube. Utiliza siempre copias con historial de versiones o una copia independiente.',
+          'Los discos en la nube sincronizan los cambios al momento: si borras archivos por error o entra un virus, el cambio también puede llegar a la nube. Usa siempre copias con historial de versiones o una copia independiente.',
         ],
       },
     ],
     summaryTip:
-      'Si necesitas implantar un sistema automático de copias locales y en la nube para tu empresa en la Sierra de Madrid, consúltanos sin compromiso.',
+      'Si quieres copias automáticas, locales y en la nube, para tu empresa en la Sierra de Madrid, pregúntanos sin compromiso.',
   },
   {
     slug: 'solucionar-ordenador-no-enciende-windows',
     title: 'Mi ordenador Windows no arranca o se queda en pantalla negra: comprobaciones rápidas',
     seoTitle: 'Windows no arranca o pantalla negra: comprobaciones rápidas',
     seoDescription:
-      'Comprobaciones seguras cuando un PC o portátil no enciende o muestra pantalla negra tras actualizar Windows.',
+      'Comprobaciones seguras cuando un PC o portátil no enciende o se queda en pantalla negra tras actualizar Windows.',
     topic: 'Windows',
     publishedDate: '18 nov 2026',
     isoDate: '2026-11-18',
@@ -650,32 +650,32 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Soporte técnico en Galapagar',
     excerpt:
-      'Antes de pensar que la placa base está averiada, descarta carga residual, periféricos USB en conflicto y fallos del controlador de vídeo tras una actualización.',
+      'Antes de pensar que se ha estropeado la placa base, descarta tres cosas: carga residual, un dispositivo USB que da conflicto y un fallo del controlador de vídeo tras una actualización.',
     difficulty: 'Básico',
     relatedServiceId: 'reparacion-mantenimiento',
     relatedZoneSlugs: ['el-escorial-san-lorenzo', 'moralzarzal-alpedrete-guadarrama', 'galapagar'],
     sections: [
       {
-        heading: '1. Descarga de energía residual',
+        heading: '1. Descarga la energía residual',
         paragraphs: [
-          'En muchos portátiles modernos con USB-C el circuito de carga queda bloqueado tras una suspensión fallida o una pequeña variación eléctrica.',
+          'En muchos portátiles modernos con USB-C, el circuito de carga se queda bloqueado cuando la suspensión falla o hay una pequeña variación de tensión.',
         ],
         steps: [
           'Desconecta el cargador y cualquier memoria USB, disco externo o pantalla secundaria.',
           'Mantén pulsado el botón de encendido durante 30 segundos seguidos.',
-          'Vuelve a conectar solo el cargador original e intenta encender de nuevo.',
+          'Conecta solo el cargador original y prueba a encenderlo otra vez.',
         ],
       },
       {
-        heading: '2. Reiniciar el controlador gráfico',
+        heading: '2. Reinicia el controlador gráfico',
         paragraphs: [
-          'Si escuchas los ventiladores pero la pantalla sigue negra, pulsa simultáneamente Win + Ctrl + Mayús + B para reiniciar el controlador gráfico.',
+          'Si oyes los ventiladores pero la pantalla sigue en negro, pulsa a la vez Win + Ctrl + Mayús + B para reiniciar el controlador gráfico.',
         ],
       },
       {
-        heading: '3. Revisar integridad de Windows',
+        heading: '3. Comprueba los archivos de Windows',
         paragraphs: [
-          'Si logras entrar en modo seguro o recuperar escritorio de forma intermitente, ejecuta la comprobación estándar de archivos de sistema.',
+          'Si consigues entrar en modo seguro, o el escritorio aparece a ratos, ejecuta la comprobación de archivos del sistema.',
         ],
         command: {
           label: 'CMD (Administrador)',
@@ -684,14 +684,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
     summaryTip:
-      'Si el equipo se mojó o percibes olor eléctrico, desconéctalo de la corriente y no vuelvas a intentar encenderlo.',
+      'Si el ordenador se ha mojado o huele a quemado, desenchúfalo de la corriente y no intentes encenderlo otra vez.',
   },
   {
     slug: 'mantenimiento-termico-portatil-sobrecalentamiento',
     title: 'Ventilador muy ruidoso y calor excesivo: cada cuánto limpiar tu portátil',
     seoTitle: 'Portátil ruidoso y caliente: cada cuánto limpiarlo',
     seoDescription:
-      'Por qué se sobrecalienta un portátil, qué temperaturas son habituales y cuándo conviene hacer limpieza interna y cambio de pasta térmica.',
+      'Por qué se calienta demasiado un portátil, qué temperaturas son normales y cuándo conviene limpiarlo por dentro y cambiar la pasta térmica.',
     topic: 'Mantenimiento',
     publishedDate: '9 nov 2026',
     isoDate: '2026-11-09',
@@ -699,38 +699,38 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Mantenimiento de equipos',
     excerpt:
-      'El polvo acumulado en el disipador hace que el equipo pierda rendimiento, haga ruido constante y degrade antes la batería. Señales claras para actuar a tiempo.',
+      'El polvo acumulado en el disipador hace que el portátil vaya más lento, haga ruido sin parar y gaste antes la batería. Estas son las señales para actuar a tiempo.',
     difficulty: 'Básico',
     relatedServiceId: 'reparacion-mantenimiento',
     relatedZoneSlugs: ['torrelodones', 'moralzarzal-alpedrete-guadarrama', 'galapagar'],
     sections: [
       {
-        heading: 'Temperaturas orientativas en trabajo de oficina',
+        heading: 'Temperaturas normales en trabajo de oficina',
         paragraphs: [
-          'En tareas habituales (navegador, correo, documentos), lo normal es moverse entre 40 °C y 65 °C. Superar de forma constante los 85 °C en reposo indica que la refrigeración necesita revisión.',
+          'Con el navegador, el correo y los documentos, lo normal es estar entre 40 °C y 65 °C. Si pasa de 85 °C de forma constante sin estar haciendo nada, hay que revisar la refrigeración.',
         ],
       },
       {
-        heading: 'Evita usar aire comprimido desde fuera',
+        heading: 'No soples aire comprimido desde fuera',
         paragraphs: [
-          'Soplar aire a presión hacia las rejillas exteriores suele compactar la pelusa dentro del ventilador. La limpieza correcta implica abrir el equipo, retirar el polvo del disipador y renovar la pasta térmica.',
+          'Soplar aire a presión por las rejillas suele apelmazar la pelusa dentro del ventilador. Para limpiarlo bien hay que abrir el portátil, quitar el polvo del disipador y cambiar la pasta térmica.',
         ],
         steps: [
-          'Apoya siempre el portátil sobre superficies firmes y despejadas.',
-          'Revisa que las salidas de aire laterales o traseras no queden tapadas.',
-          'Haz mantenimiento interno cada 18 – 24 meses si notas ruido creciente.',
+          'Apoya siempre el portátil sobre una superficie firme y despejada.',
+          'Comprueba que las salidas de aire de los lados o de detrás no quedan tapadas.',
+          'Haz una limpieza interna cada 18 – 24 meses si notas que hace cada vez más ruido.',
         ],
       },
     ],
     summaryTip:
-      'Un mantenimiento preventivo a tiempo suele evitar averías mucho más costosas en placa base o batería.',
+      'Una limpieza a tiempo suele evitar averías mucho más caras en la placa base o la batería.',
   },
   {
     slug: 'detectar-phishing-facturas-falsas-pymes',
     title: 'Cómo detectar correos de phishing y facturas falsas antes de hacer clic',
     seoTitle: 'Cómo detectar correos de phishing y facturas falsas',
     seoDescription:
-      'Recomendaciones prácticas de ciberseguridad para pymes y particulares frente a fraudes por correo electrónico, suplantación de bancos y enlaces maliciosos.',
+      'Consejos prácticos para pymes y particulares contra los fraudes por correo: bancos suplantados, facturas falsas y enlaces maliciosos.',
     topic: 'Seguridad',
     publishedDate: '30 oct 2026',
     isoDate: '2026-10-30',
@@ -738,7 +738,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Redes y seguridad informática',
     excerpt:
-      'La mayoría de incidentes de seguridad empiezan con un correo aparentemente urgente de un banco, proveedor o empresa de mensajería.',
+      'La mayoría de los problemas de seguridad empiezan con un correo que parece urgente de un banco, un proveedor o una empresa de mensajería.',
     difficulty: 'Intermedio',
     relatedServiceId: 'nube-copias-seguridad',
     relatedZoneSlugs: ['las-rozas-majadahonda', 'madrid', 'colmenar-viejo-tres-cantos'],
@@ -746,24 +746,24 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: 'Cuatro comprobaciones rápidas antes de abrir adjuntos',
         paragraphs: [
-          'Aplicar estos cuatro filtros durante diez segundos evita casi todos los intentos de suplantación habituales en pequeñas empresas.',
+          'Diez segundos con estas cuatro comprobaciones evitan casi todos los engaños habituales en pequeñas empresas.',
         ],
         steps: [
-          'Revisa siempre la dirección completa del remitente, no solo el nombre visible.',
-          'Desconfía de mensajes con urgencia extrema, bloqueos de cuenta o recargos inmediatos.',
-          'Pasa el cursor por encima del enlace antes de pulsar para verificar el dominio real.',
-          'Si un proveedor notifica un cambio de cuenta bancaria, confírmalo llamando al teléfono que ya tenías guardado.',
+          'Mira siempre la dirección completa del remitente, no solo el nombre.',
+          'Desconfía de los mensajes con mucha prisa, cuentas bloqueadas o recargos inmediatos.',
+          'Pasa el cursor por encima del enlace antes de pulsar y mira a qué dirección lleva de verdad.',
+          'Si un proveedor te avisa de que cambia de cuenta bancaria, confírmalo llamando al teléfono que ya tenías guardado.',
         ],
       },
       {
-        heading: 'Si ya introdujiste tus credenciales',
+        heading: 'Si ya has escrito tu usuario y contraseña',
         paragraphs: [
-          'Cambia la contraseña desde otro dispositivo seguro, cierra las sesiones activas, activa la verificación en dos pasos (2FA) y comprueba que no existan reglas automáticas de reenvío en tu correo.',
+          'Cambia la contraseña desde otro dispositivo seguro, cierra las sesiones abiertas, activa la verificación en dos pasos (2FA) y comprueba que en tu correo no hay reglas de reenvío automático que tú no hayas creado.',
         ],
       },
     ],
     summaryTip:
-      'Si sospechas que tu equipo o correo ha sido comprometido, desconéctalo de la red y llámanos al 616 99 17 41 para revisarlo cuanto antes.',
+      'Si crees que alguien ha entrado en tu ordenador o en tu correo, desconéctalo de la red y llámanos al 616 99 17 41 para revisarlo cuanto antes.',
   },
 ];
 

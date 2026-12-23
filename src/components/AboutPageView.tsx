@@ -17,12 +17,12 @@ const COMMITMENTS = [
     tone: 'bg-[#EFF6FF] text-[#1D4ED8]',
     title: 'Presupuesto claro antes de reparar',
     description:
-      'Diagnosticamos primero la avería real y te confirmamos con honestidad si compensa reparar, ampliar (SSD o RAM) o renovar el ordenador antes de cambiar piezas.',
+      'Primero vemos qué falla de verdad. Antes de cambiar ninguna pieza te decimos con franqueza si compensa reparar, ampliar (SSD o memoria) o comprar otro ordenador.',
   },
   {
     icon: Wrench,
     tone: 'bg-[#ECFDF5] text-[#047857]',
-    title: 'Tus archivos y privacidad a salvo',
+    title: 'Tus archivos y tu privacidad, a salvo',
     description:
       'Copiamos o clonamos tus documentos, fotos, correos y certificados digitales antes de tocar el disco o reinstalar el sistema.',
   },
@@ -31,28 +31,28 @@ const COMMITMENTS = [
     tone: 'bg-[#E0F2FE] text-[#0369A1]',
     title: 'Trato directo con quien repara',
     description:
-      'Sin centralitas ni tickets impersonales: hablas por teléfono, WhatsApp o en persona directamente con el técnico que revisa tu equipo o red.',
+      'Sin centralitas ni intermediarios: hablas por teléfono, por WhatsApp o en persona con el técnico que revisa tu ordenador o tu red.',
   },
 ];
 
 const WORK_MODES = [
   {
     icon: Home,
-    title: 'En tu casa u oficina (0 € desplazamiento local)',
+    title: 'En tu casa u oficina (0 € de desplazamiento en la zona)',
     description:
-      'Nos desplazamos sin coste adicional en Galapagar y municipios cercanos de la Sierra para reparar equipos, configurar impresoras o mejorar el Wi-Fi en casa y negocio.',
+      'Vamos sin cobrar el desplazamiento en Galapagar y pueblos cercanos de la Sierra para reparar ordenadores, configurar impresoras o mejorar el Wi-Fi de tu casa o negocio.',
   },
   {
     icon: MapPin,
     title: 'En nuestro taller de Galapagar (con cita previa)',
     description:
-      'Tenemos taller propio para averías de placa base, fuentes, limpieza térmica interna, recuperación lógica de discos, equipos reacondicionados y montaje a medida.',
+      'En nuestro taller reparamos placas base y fuentes, limpiamos el interior de los equipos, recuperamos datos de discos, preparamos ordenadores reacondicionados y montamos PC a medida.',
   },
   {
     icon: Laptop,
     title: 'Asistencia remota segura con Splashtop SOS',
     description:
-      'Para errores de Windows, correo, copias de seguridad o lentitud de software, conectamos en minutos con tu autorización y un código temporal de 9 dígitos.',
+      'Para errores de Windows, correo, copias de seguridad o lentitud, nos conectamos en minutos con tu permiso y un código temporal de 9 dígitos.',
   },
 ];
 
@@ -69,8 +69,8 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
         accent="green"
         label={`${BUSINESS_INFO.address} · ${BUSINESS_INFO.cityLine} · Cita previa`}
         title="Más de 20 años reparando ordenadores en la Sierra de Madrid"
-        lead={`En ${BUSINESS_INFO.brandFullName} (${BUSINESS_INFO.name}) ayudamos a particulares, autónomos y pymes de Galapagar y toda la Sierra a resolver averías informáticas de forma clara, rápida y sin intermediarios ni centralitas.`}
-        secondaryLead="Sabemos que cuando tu portátil no arranca o falla la red de la oficina necesitas una respuesta honesta y práctica, no discursos técnicos ni sorpresas en la factura."
+        lead={`En ${BUSINESS_INFO.brandFullName} (${BUSINESS_INFO.name}) vamos a casas, despachos y negocios de Galapagar y toda la Sierra a arreglar ordenadores, redes y averías informáticas. Hablas directamente con el técnico, sin centralitas.`}
+        secondaryLead="Cuando tu portátil no arranca o falla la red de la oficina, necesitas una respuesta clara y práctica, sin palabrería técnica ni sorpresas en la factura."
         actions={
           <>
             <AppLink
@@ -78,7 +78,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
               onNavigate={onNavigate}
               className={buttonClass({ kind: 'primary', size: 'lg' })}
             >
-              <span>Reparar mi equipo</span>
+              <span>Pedir visita a domicilio</span>
               <ForwardArrow />
             </AppLink>
             <WhatsAppButton />
@@ -102,8 +102,8 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
             className="mb-10"
             label="Nuestro compromiso"
             id="esperar-heading"
-            title="Qué puedes esperar al dejarnos tu equipo"
-            lead="Cada reparación y cada plan de mantenimiento sigue tres reglas sencillas para que tengas tranquilidad desde la primera llamada."
+            title="Qué puedes esperar de nosotros"
+            lead="En cada reparación y en cada plan de mantenimiento seguimos tres reglas sencillas, para que estés tranquilo desde la primera llamada."
           />
           <div className="flex flex-wrap gap-6">
             {COMMITMENTS.map((item) => {
@@ -139,10 +139,10 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
               label="Cómo trabajamos"
               id="formas-heading"
               title="Tres formas de resolver tu problema"
-              lead="Elegimos contigo la vía más rápida y económica según se trate de un fallo físico, una red Wi-Fi o un error de software."
+              lead="Elegimos contigo la forma más rápida y barata, según sea una avería física, un problema de Wi-Fi o un error de software."
             />
             <div className="mt-8">
-              <div className="text-[17px] font-bold">Cobertura principal</div>
+              <div className="text-[17px] font-bold">A dónde vamos</div>
               <p className="mt-1.5 text-base leading-relaxed text-[#334155]">
                 Galapagar, El Escorial, San Lorenzo, Collado Villalba, Torrelodones, Las Rozas,
                 Majadahonda, Moralzarzal, Colmenar Viejo, Tres Cantos y zona norte de Madrid.
@@ -210,7 +210,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
                   <Home className="w-[26px] h-[26px]" strokeWidth={2} />
                 </span>
                 <h3 className="text-xl font-bold text-[#065F46]">
-                  Atención a particulares y teletrabajo
+                  Para tu casa y el teletrabajo
                 </h3>
               </div>
               <ul className="flex flex-col gap-2.5 text-base leading-snug">
@@ -220,7 +220,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
                     strokeWidth={2.6}
                     aria-hidden="true"
                   />
-                  <span>Cambio a SSD, limpieza térmica, virus y puesta a punto sin borrar tus datos</span>
+                  <span>Cambio a SSD, limpieza interna, virus y puesta a punto sin borrar tus datos</span>
                 </li>
                 <li className="flex gap-2.5">
                   <Check
@@ -228,7 +228,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
                     strokeWidth={2.6}
                     aria-hidden="true"
                   />
-                  <span>Equipos nuevos o reacondicionados entregados listos con tus archivos</span>
+                  <span>Ordenadores nuevos o reacondicionados, entregados listos y con tus archivos</span>
                 </li>
               </ul>
               <div className="mt-auto pt-3">
@@ -262,7 +262,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
                     strokeWidth={2.6}
                     aria-hidden="true"
                   />
-                  <span>Planes a medida, disponibilidad los 7 días y soporte remoto inmediato</span>
+                  <span>Planes a medida, atención los 7 días y soporte remoto al momento</span>
                 </li>
                 <li className="flex gap-2.5">
                   <Check
@@ -287,7 +287,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
           </div>
           <div className="mt-6">
             <TextLink route={{ page: 'home' }} onNavigate={onNavigate}>
-              Volver a portada
+              Volver al inicio
             </TextLink>
           </div>
         </div>

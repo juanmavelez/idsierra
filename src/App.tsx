@@ -85,7 +85,10 @@ export default function App({ initialRoute }: AppProps) {
   ) => {
     setContactIntent({
       label: `${zone.name} (${clientType})`,
-      message: `Hola ID Sierra, necesito soporte informático para ${clientType.toLowerCase()} en ${zone.name}. El problema o necesidad es: `,
+      message:
+        clientType === 'Empresa'
+          ? `Hola, ID Sierra. Somos una empresa de ${zone.name} y necesitamos ayuda con: `
+          : `Hola, ID Sierra. Soy particular, estoy en ${zone.name} y necesito ayuda con: `,
     });
     navigate({ page: 'contacto' });
   };
@@ -96,7 +99,7 @@ export default function App({ initialRoute }: AppProps) {
   ) => {
     setContactIntent({
       label: service ? service.title : articleTitle,
-      message: `Hola ID Sierra, he leído vuestra guía "${articleTitle}" y necesito ayuda técnica con mi equipo.`,
+      message: `Hola, ID Sierra. He leído vuestra guía "${articleTitle}" y necesito ayuda con esto.`,
     });
     navigate({ page: 'contacto' });
   };

@@ -70,7 +70,7 @@ export function BlogArticlePageView({
       <PageHeader
         crumbs={[
           { label: 'Inicio', route: { page: 'home' } },
-          { label: 'Blog técnico', route: { page: 'blog' } },
+          { label: 'Blog', route: { page: 'blog' } },
           { label: article.topic },
         ]}
         onNavigate={onNavigate}
@@ -161,7 +161,7 @@ export function BlogArticlePageView({
             ))}
 
             <div className="rounded-[20px] bg-[#ECFDF5] px-7 py-6">
-              <div className="text-base font-bold text-[#065F46]">Recomendación de ID Sierra</div>
+              <div className="text-base font-bold text-[#065F46]">Nuestro consejo</div>
               <p className="mt-1.5 text-[17px] text-[#0F172A] leading-relaxed">
                 {article.summaryTip}
               </p>
@@ -189,7 +189,7 @@ export function BlogArticlePageView({
                   route={{ page: 'service', slug: relatedService.id }}
                   onNavigate={onNavigate}
                 >
-                  Ver servicio relacionado
+                  Ver el servicio
                 </TextLink>
               )}
               <button
@@ -197,7 +197,7 @@ export function BlogArticlePageView({
                 onClick={() => onAskTechnician(relatedService, article.title)}
                 className={buttonClass({ kind: 'primary', size: 'lg' })}
               >
-                <span>Consultar con un técnico</span>
+                <span>Hablar con un técnico</span>
                 <ForwardArrow />
               </button>
             </div>
@@ -206,7 +206,7 @@ export function BlogArticlePageView({
           {relatedZones.length > 0 && (
             <div className="mt-12 pt-8 border-t-2 border-[#E2E8F0]">
               <h2 className="text-xl font-bold text-[#0F172A]">
-                Zonas donde damos este servicio
+                Zonas a las que vamos
               </h2>
               <ul className="mt-2 flex flex-wrap gap-x-7">
                 {relatedZones.map((zone) => (
@@ -226,7 +226,7 @@ export function BlogArticlePageView({
           )}
 
           <div className="mt-12 pt-8 border-t-2 border-[#E2E8F0]">
-            <h2 className="text-xl font-bold text-[#0F172A]">Otras guías relacionadas</h2>
+            <h2 className="text-xl font-bold text-[#0F172A]">Otras guías</h2>
             <ul className="mt-4 border-t-2 border-[#E2E8F0] divide-y-2 divide-[#E2E8F0]">
               {relatedArticles.map((related) => (
                 <li key={related.slug}>
@@ -249,7 +249,7 @@ export function BlogArticlePageView({
               ))}
             </ul>
             <TextLink route={{ page: 'blog' }} onNavigate={onNavigate} className="mt-4">
-              Ver todas las guías del blog
+              Ver todas las guías
             </TextLink>
           </div>
         </div>

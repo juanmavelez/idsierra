@@ -17,14 +17,14 @@ export function ZonesIndexPageView({ onNavigate, onSelectZone }: ZonesIndexPageV
   return (
     <>
       <PageHeader
-        crumbs={[{ label: 'Inicio', route: { page: 'home' } }, { label: 'Zonas de cobertura' }]}
+        crumbs={[{ label: 'Inicio', route: { page: 'home' } }, { label: 'Zonas' }]}
         onNavigate={onNavigate}
         icon={MapPin}
         tileClass="bg-[#047857]"
         accent="green"
-        label="Cobertura presencial y remota"
-        title="Cobertura técnica presencial en la Sierra de Madrid y soporte remoto en toda España"
-        lead={`Con taller en Galapagar (${BUSINESS_INFO.address}), nos desplazamos sin coste adicional por nuestra zona habitual de la Sierra Noroeste y atendemos por conexión remota segura con ${BUSINESS_INFO.remoteToolName}.`}
+        label="A domicilio y en remoto"
+        title="Servicio a domicilio en la Sierra de Madrid y soporte remoto en toda España"
+        lead={`Nuestro taller está en Galapagar (${BUSINESS_INFO.address}). Vamos a tu casa u oficina sin cobrar el desplazamiento en nuestra zona habitual de la Sierra Noroeste, y atendemos en remoto, de forma segura, con ${BUSINESS_INFO.remoteToolName}.`}
         ridgeTo="green"
       />
 
@@ -36,8 +36,8 @@ export function ZonesIndexPageView({ onNavigate, onSelectZone }: ZonesIndexPageV
             accent="green"
             label="Municipios"
             id="municipios-heading"
-            title="Municipios atendidos habitualmente"
-            lead="Además de las páginas principales por zona, vamos regularmente a pueblos vecinos y urbanizaciones de la A-6, M-505, M-607 y A-1:"
+            title="Municipios a los que vamos a menudo"
+            lead="Además de las zonas de arriba, vamos a menudo a pueblos y urbanizaciones de la A-6, la M-505, la M-607 y la A-1:"
           />
 
           <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-base font-semibold text-[#334155]">
@@ -59,7 +59,7 @@ export function ZonesIndexPageView({ onNavigate, onSelectZone }: ZonesIndexPageV
               onNavigate={onNavigate}
               className={buttonClass({ kind: 'primary', size: 'lg' })}
             >
-              <span>Consultar visita en tu zona</span>
+              <span>Preguntar por tu zona</span>
               <ForwardArrow />
             </AppLink>
           </div>

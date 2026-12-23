@@ -70,10 +70,10 @@ export function BlogSection({ onNavigate, variant = 'full' }: BlogSectionProps) 
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-24">
           <SectionHeader
             className="mb-10"
-            label="Guías técnicas del taller"
+            label="Guías del taller"
             id="blog-heading"
             title="Blog de soporte técnico"
-            lead="Guías paso a paso para diagnosticar discos SSD, cobertura Wi-Fi y copias de seguridad antes de llamar al técnico."
+            lead="Guías paso a paso para revisar tú mismo el disco, el Wi-Fi y las copias de seguridad antes de llamar al técnico."
             action={
               <TextLink route={{ page: 'blog' }} onNavigate={onNavigate}>
                 Ver las {BLOG_ARTICLES.length} guías y buscador
@@ -144,7 +144,7 @@ export function BlogSection({ onNavigate, variant = 'full' }: BlogSectionProps) 
   const restArticles = showLead ? filteredArticles.slice(1) : filteredArticles;
 
   return (
-    <section id="blog" aria-label="Guías del blog técnico" className="bg-white">
+    <section id="blog" aria-label="Guías del blog" className="bg-white">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-6 pb-14 md:pb-24">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 mb-10">
           <ScrollableTabs
@@ -163,7 +163,7 @@ export function BlogSection({ onNavigate, variant = 'full' }: BlogSectionProps) 
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar guía o error"
-              aria-label="Buscar artículos del blog técnico"
+              aria-label="Buscar guías del blog"
               className="w-full min-h-12 pl-11 pr-11 text-base bg-white border-2 border-[#94A3B8] rounded-xl text-[#0F172A] placeholder:text-[#64748B] focus:border-[#2563EB] transition-colors"
             />
             {query && (
@@ -256,7 +256,7 @@ export function BlogSection({ onNavigate, variant = 'full' }: BlogSectionProps) 
                       route={{ page: 'article', slug: article.slug }}
                       onNavigate={onNavigate}
                     >
-                      Abrir guía
+                      Leer guía
                     </TextLink>
                   </div>
                 </article>
