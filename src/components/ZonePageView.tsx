@@ -73,7 +73,7 @@ export function ZonePageView({
             footer={
               <p className="text-[15px] leading-relaxed text-[#475569]">
                 <span className="font-bold text-[#0F172A]">Ejemplos habituales:</span>{' '}
-                {zone.includedTowns.join(' · ')} y localidades cercanas. ¿Otro punto? Escríbenos y
+                {zone.includedTowns.join(' · ')} y pueblos cercanos. ¿Otro punto? Escríbenos y
                 confirmamos visita o soporte remoto.
               </p>
             }
@@ -100,7 +100,7 @@ export function ZonePageView({
                 onClick={() => onRequestInZone(zone, 'Particular')}
                 className={buttonClass({ kind: 'primary', size: 'lg' })}
               >
-                <span>Solicitar asistencia doméstica</span>
+                <span>Pedir visita a casa</span>
                 <ForwardArrow />
               </button>
             </div>
@@ -138,7 +138,7 @@ export function ZonePageView({
               id="solicitados-heading"
               className="text-[26px] leading-tight tracking-[-0.02em] font-bold"
             >
-              Servicios más solicitados en {zone.name}
+              Servicios más pedidos en {zone.name}
             </h2>
             <ul className="mt-6 border-y-2 border-[#CBD5E1] divide-y-2 divide-[#CBD5E1]">
               {zone.commonNeeds.map((need) => (

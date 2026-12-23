@@ -74,7 +74,7 @@ export default function App({ initialRoute }: AppProps) {
   ) => {
     setContactIntent({
       label: service.title,
-      message: `Hola ID Sierra, soy ${clientType.toLowerCase()} y necesito información o reparación para: ${service.title}.`,
+      message: `Hola ID Sierra, soy ${clientType.toLowerCase()} y necesito ayuda con: ${service.title}.`,
     });
     navigate({ page: 'contacto' });
   };
@@ -210,8 +210,8 @@ export default function App({ initialRoute }: AppProps) {
               crumbs={[{ label: 'Inicio', route: { page: 'home' } }, { label: 'Contacto' }]}
               onNavigate={navigate}
               headingId="contacto-heading"
-              title="Contacto y soporte remoto en Galapagar y la Sierra"
-              lead="Llámanos directamente o escríbenos por WhatsApp para concertar reparación, visita a domicilio sin coste de desplazamiento local o iniciar una sesión de soporte remoto."
+              title="Contacto: pide visita a domicilio o soporte remoto"
+              lead="Llámanos o escríbenos por WhatsApp. Vamos a tu casa u oficina sin cobrar el desplazamiento en Galapagar y alrededores, o nos conectamos a tu ordenador en remoto."
             />
             <ContactSection
               contactIntent={contactIntent}

@@ -11,7 +11,7 @@ export function FaqSection() {
           label="Respuestas claras"
           id="faq-heading"
           title="Preguntas frecuentes"
-          lead="Información directa sobre desplazamiento gratuito, asistencia remota, municipios cubiertos en la Sierra y disponibilidad 7 días."
+          lead="Desplazamiento, asistencia remota, zonas a las que vamos y fines de semana."
         />
         <div className="flex-[2_1_520px] min-w-0 flex flex-col gap-3">
           {FAQ_ITEMS.map((item, idx) => (

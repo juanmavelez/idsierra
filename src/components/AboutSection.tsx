@@ -10,18 +10,18 @@ interface AboutSectionProps {
 
 const WORKFLOW_STEPS = [
   {
-    title: 'Escuchamos el problema y te orientamos',
-    description: `Llámanos o escríbenos por WhatsApp al ${BUSINESS_INFO.phoneDisplay}. Valoramos si conviene resolverlo en el acto por soporte remoto con Splashtop SOS o acudir a tu domicilio u oficina.`,
+    title: 'Nos cuentas qué pasa',
+    description: `Llámanos o escríbenos por WhatsApp al ${BUSINESS_INFO.phoneDisplay}. Te decimos si se puede arreglar en el momento por remoto o si es mejor ir a tu casa u oficina.`,
   },
   {
-    title: 'Diagnóstico e intervención transparente',
+    title: 'Vamos, lo miramos y te damos precio',
     description:
-      'Nos desplazamos sin coste dentro de nuestra zona habitual en Galapagar y la Sierra. Antes de sustituir componentes te presentamos presupuesto claro.',
+      'No cobramos el desplazamiento en Galapagar y nuestra zona habitual de la Sierra. Antes de cambiar ninguna pieza te damos un presupuesto claro.',
   },
   {
-    title: 'Equipo probado y acompañamiento continuo',
+    title: 'Lo dejamos funcionando delante de ti',
     description:
-      'Dejamos la red, los datos y los equipos funcionando y verificados delante de ti, con opción de iguala de mantenimiento para empresas y soporte 7 días.',
+      'Probamos contigo el equipo, la red y los datos antes de irnos. Las empresas pueden seguir con un plan de mantenimiento y soporte los 7 días.',
   },
 ];
 
@@ -37,8 +37,8 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
           className="mb-12"
           label="Cómo trabajamos"
           id="nosotros-heading"
-          title="Más de 20 años dando servicio informático en la Sierra de Madrid"
-          lead={`En ${BUSINESS_INFO.brandFullName} (${BUSINESS_INFO.name}) trabajamos con cercanía y trato directo para particulares, autónomos y empresas de Galapagar y toda la Sierra Noroeste de Madrid. Sin centralitas ni desplazamientos facturados aparte.`}
+          title="Más de 20 años arreglando ordenadores en la Sierra de Madrid"
+          lead={`En ${BUSINESS_INFO.brandFullName} (${BUSINESS_INFO.name}) atendemos a particulares, autónomos y empresas de Galapagar y toda la Sierra Noroeste de Madrid. Hablas con el técnico, sin centralitas, y no cobramos el desplazamiento aparte.`}
         />
 
         <ol className="m-0 p-0 list-none grid gap-8 lg:grid-cols-3">
@@ -71,10 +71,10 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
 
         <div className="mt-7 flex flex-wrap gap-x-8 gap-y-1">
           <TextLink route={{ page: 'about' }} onNavigate={onNavigate}>
-            Conocer más sobre ID Sierra
+            Más sobre ID Sierra
           </TextLink>
           <ExternalTextLink href={BUSINESS_INFO.googleMapsUrl}>
-            Ver reseñas y ficha en Google Maps
+            Ver reseñas en Google Maps
           </ExternalTextLink>
         </div>
       </div>

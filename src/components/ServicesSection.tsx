@@ -19,8 +19,8 @@ const CATEGORIES: ServiceCategory[] = [
   'Todos',
   'Reparación',
   'Empresas',
-  'Redes y Seguridad',
-  'Datos y Nube',
+  'Redes y seguridad',
+  'Datos y nube',
 ];
 
 export function ServicesSection({ onNavigate, onRequestService }: ServicesSectionProps) {
@@ -56,10 +56,10 @@ export function ServicesSection({ onNavigate, onRequestService }: ServicesSectio
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-6 pb-14 md:pb-24">
         <SectionHeader
           className="mb-8"
-          label="Catálogo"
+          label="Qué hacemos"
           id="servicios-heading"
-          title="Catálogo de servicios informáticos"
-          lead="Soluciones integrales para empresas y particulares en Galapagar, la Sierra y Madrid. Presupuesto claro, asistencia remota con Splashtop e in situ sin coste de desplazamiento local."
+          title="Servicios informáticos"
+          lead="Para particulares y empresas de Galapagar, la Sierra y Madrid. Vamos a tu casa u oficina sin cobrar el desplazamiento en la zona, o lo arreglamos en remoto. Presupuesto claro antes de empezar."
           action={
             <search className="relative w-full lg:w-80 shrink-0">
               <Search
@@ -103,7 +103,7 @@ export function ServicesSection({ onNavigate, onRequestService }: ServicesSectio
               No encontramos servicios que coincidan con “{query}”.
             </p>
             <p className="mt-1.5 text-base text-[#475569]">
-              Prueba con otro término o escríbenos directamente desde la sección de contacto.
+              Prueba con otra palabra o escríbenos y te decimos si lo hacemos.
             </p>
             <button
               type="button"
@@ -154,14 +154,14 @@ export function ServicesSection({ onNavigate, onRequestService }: ServicesSectio
                   onClick={() => onRequestService(single)}
                   className={buttonClass({ kind: 'primary', size: 'lg' })}
                 >
-                  Solicitar este servicio
+                  Pedir este servicio
                 </button>
                 <AppLink
                   route={{ page: 'service', slug: single.id }}
                   onNavigate={onNavigate}
                   className={buttonClass({ kind: 'nav', size: 'lg' })}
                 >
-                  Ver página del servicio
+                  Ver el servicio
                 </AppLink>
               </div>
             </div>

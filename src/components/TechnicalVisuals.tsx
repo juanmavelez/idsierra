@@ -155,7 +155,7 @@ export function TopicSchematic({ topic }: { topic: BlogArticle['topic'] }) {
   ];
   return (
     <ChartShell
-      title="Estrategia Backup 3-2-1"
+      title="Copias de seguridad 3-2-1"
       footer={['Pruebas reales de restauración', 'Verificado']}
     >
       <div className="grid grid-cols-3 gap-4">
@@ -176,20 +176,20 @@ const COMMITMENTS = [
   {
     icon: Lock,
     tone: 'bg-[#EFF6FF] text-[#1D4ED8]',
-    title: 'Respaldo previo antes de abrir o reinstalar',
-    detail: 'Clonado o copia temporal de documentos, fotos, correo y certificados digitales.',
+    title: 'Copiamos tus datos antes de tocar nada',
+    detail: 'Clonamos el disco o hacemos una copia temporal de documentos, fotos, correo y certificados.',
   },
   {
     icon: Wrench,
     tone: 'bg-[#ECFDF5] text-[#047857]',
-    title: 'Presupuesto cerrado y criterio honesto',
-    detail: 'Si el equipo no compensa repararse frente a uno nuevo o reacondicionado, te lo decimos.',
+    title: 'Presupuesto cerrado antes de empezar',
+    detail: 'Si no compensa reparar el equipo frente a uno nuevo o reacondicionado, te lo decimos.',
   },
   {
     icon: Cpu,
     tone: 'bg-[#E0F2FE] text-[#0369A1]',
-    title: 'Pruebas térmicas y de estabilidad bajo carga',
-    detail: 'Verificamos temperaturas, salud SMART de disco y red delante de ti al entregar.',
+    title: 'Lo probamos contigo al entregarlo',
+    detail: 'Comprobamos temperatura, estado del disco y conexión de red delante de ti.',
   },
 ];
 
@@ -230,7 +230,7 @@ export function ZoneCorridorVisual({ zone }: { zone: ServiceZone }) {
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <span className="inline-flex items-center gap-2 text-[15px] font-bold text-[#1D4ED8]">
           <MapPin className="w-[18px] h-[18px]" strokeWidth={2.2} aria-hidden="true" />
-          Ruta operativa
+          Ruta desde el taller
         </span>
         <span
           className={`text-[15px] font-bold ${isZeroTravel ? 'text-[#047857]' : 'text-[#1D4ED8]'}`}

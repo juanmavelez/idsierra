@@ -23,9 +23,9 @@ export function getServiceCategoryTheme(category: ServiceItem['category']): Cate
       return { tile: 'bg-[#047857]', label: 'text-[#065F46]' };
     case 'Empresas':
       return { tile: 'bg-[#2563EB]', label: 'text-[#1D4ED8]' };
-    case 'Redes y Seguridad':
+    case 'Redes y seguridad':
       return { tile: 'bg-[#0369A1]', label: 'text-[#075985]' };
-    case 'Datos y Nube':
+    case 'Datos y nube':
       return { tile: 'bg-[#0F172A]', label: 'text-[#0F172A]' };
   }
 }

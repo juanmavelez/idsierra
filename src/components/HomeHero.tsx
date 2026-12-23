@@ -34,13 +34,14 @@ export function HomeHero({ onNavigate, onRequestService }: HomeHeroProps) {
               id="hero-heading"
               className="mt-4 text-[clamp(34px,min(4.4vw,7.4vh),60px)] leading-[1.04] tracking-[-0.03em] font-extrabold text-balance"
             >
-              Reparación de ordenadores y soporte técnico{' '}
-              <span className="text-[#7DD3FC]">en la Sierra y Madrid</span>
+              Informático a&nbsp;domicilio{' '}
+              <span className="block text-[#7DD3FC]">en Galapagar y la Sierra de Madrid</span>
             </h1>
             <p className="mt-4 max-w-[58ch] text-base md:text-[17px] leading-[1.6] text-[#CBD5E1]">
-              En {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}) reparamos tu portátil o PC,
-              ampliamos a SSD sin borrar tus datos, estabilizamos redes Wi-Fi y llevamos el
-              mantenimiento IT de empresas. Trato directo sin centralitas.
+              En {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}) vamos a tu casa u oficina sin
+              cobrar el desplazamiento en Galapagar y alrededores. Reparamos ordenadores y
+              portátiles, arreglamos el Wi-Fi y llevamos el mantenimiento informático de empresas.
+              Hablas siempre con el técnico.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <AppLink
@@ -48,7 +49,7 @@ export function HomeHero({ onNavigate, onRequestService }: HomeHeroProps) {
                 onNavigate={onNavigate}
                 className={buttonClass({ kind: 'primary', size: 'lg' })}
               >
-                <span>Solicitar diagnóstico</span>
+                <span>Pedir visita a domicilio</span>
                 <ForwardArrow />
               </AppLink>
               <WhatsAppButton onDark />

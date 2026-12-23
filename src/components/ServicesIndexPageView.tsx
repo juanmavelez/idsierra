@@ -21,9 +21,9 @@ export function ServicesIndexPageView({
         crumbs={[{ label: 'Inicio', route: { page: 'home' } }, { label: 'Servicios' }]}
         onNavigate={onNavigate}
         icon={Layers}
-        label="Catálogo"
-        title="Servicios informáticos para empresas y particulares en la Sierra y Madrid"
-        lead={`${BUSINESS_INFO.brandFullName} (${BUSINESS_INFO.name}) cubre reparación de ordenadores, redes Wi-Fi, cableado estructurado, igualas de mantenimiento IT, copias de seguridad y recuperación de datos desde Galapagar y por remoto con ${BUSINESS_INFO.remoteToolName}.`}
+        label="Qué hacemos"
+        title="Servicios informáticos para particulares y empresas en la Sierra y Madrid"
+        lead={`En ${BUSINESS_INFO.brandFullName} (${BUSINESS_INFO.name}) reparamos ordenadores, instalamos Wi-Fi y cableado, llevamos el mantenimiento informático de empresas, hacemos copias de seguridad y recuperamos datos. Vamos a tu casa u oficina desde Galapagar, o lo vemos en remoto con ${BUSINESS_INFO.remoteToolName}.`}
         actions={
           <>
             <AppLink

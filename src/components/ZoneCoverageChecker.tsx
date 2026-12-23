@@ -155,7 +155,7 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
               <span>
                 {matches.length === 1
                   ? 'Cobertura directa confirmada en esta zona:'
-                  : `${matches.length} corredores con cobertura para "${query.trim()}":`}
+                  : `${matches.length} zonas con cobertura para "${query.trim()}":`}
               </span>
             </p>
             <ul className="divide-y-2 divide-[#E2E8F0]">
@@ -204,7 +204,7 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
               <span>Soporte remoto inmediato con {BUSINESS_INFO.remoteToolName}</span>
             </div>
             <p className="text-[15px] leading-relaxed text-[#334155]">
-              No listamos “{query.trim()}” en los corredores habituales, pero resolvemos en toda
+              No listamos “{query.trim()}” en las zonas habituales, pero resolvemos en toda
               España por remoto o consultamos desplazamiento si estás cerca de la Sierra.
             </p>
             <WhatsAppButton href={buildZoneWhatsAppUrl()} size="md">

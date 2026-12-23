@@ -38,11 +38,11 @@ export function AudiencePageView({
         'Desplazamiento gratuito en Galapagar y municipios cercanos de la Sierra',
         'Conservación de tus fotos, documentos y certificados en cada reparación',
         'Asistencia remota rápida para lentitud, correo, virus e impresoras',
-        'Presupuesto claro antes de sustituir ninguna pieza',
+        'Presupuesto claro antes de cambiar ninguna pieza',
       ]
     : [
-        'Igualas de mantenimiento IT adaptadas al número real de puestos',
-        'Disponibilidad los 7 días según necesidad para incidencias de negocio',
+        'Planes de mantenimiento informático adaptados al número real de puestos',
+        'Disponibilidad los 7 días según necesidad para urgencias de negocio',
         'Copias de seguridad 3-2-1, protección ransomware y correo profesional',
         'Cableado estructurado, redes Wi-Fi y VPN para oficinas y teletrabajo',
       ];
@@ -67,7 +67,7 @@ export function AudiencePageView({
         title={
           isHome
             ? 'Reparación de ordenadores e informática a domicilio'
-            : 'Mantenimiento informático y soporte IT para empresas'
+            : 'Mantenimiento y soporte informático para empresas'
         }
         lead={
           isHome
@@ -82,7 +82,7 @@ export function AudiencePageView({
               className={buttonClass({ kind: 'primary', size: 'lg' })}
             >
               <span>
-                {isHome ? 'Pedir reparación a domicilio' : 'Solicitar propuesta para empresa'}
+                {isHome ? 'Pedir reparación a domicilio' : 'Pedir propuesta para empresa'}
               </span>
               <ForwardArrow />
             </AppLink>
@@ -116,7 +116,7 @@ export function AudiencePageView({
           <SectionHeader
             className="mb-10"
             accent={isHome ? 'green' : 'blue'}
-            label="Catálogo"
+            label="Qué hacemos"
             id="servicios-audiencia-heading"
             title={isHome ? 'Servicios recomendados para tu hogar' : 'Servicios clave para tu empresa'}
             action={
@@ -164,7 +164,7 @@ export function AudiencePageView({
             label="Dónde atendemos"
             id="zonas-audiencia-heading"
             title="Selecciona tu zona de servicio"
-            lead="Consulta tiempos habituales, acceso y preguntas frecuentes de cada comarca."
+            lead="Consulta tiempos habituales, acceso y preguntas frecuentes de cada zona."
           />
           <ul className="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-2">
             {SERVICE_ZONES.map((zone) => (

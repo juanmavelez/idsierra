@@ -43,14 +43,14 @@ export function ServiceCard({ service, onNavigate, onRequest }: ServiceCardProps
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <TextLink route={{ page: 'service', slug: service.id }} onNavigate={onNavigate}>
-          Ver detalles
+          Ver el servicio
         </TextLink>
         <button
           type="button"
           onClick={() => onRequest(service)}
           className={buttonClass({ kind: 'primary', size: 'md' })}
         >
-          Solicitar
+          Pedir
         </button>
       </div>
     </article>

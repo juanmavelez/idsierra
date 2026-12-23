@@ -22,12 +22,12 @@ const SEAT_TIERS: {
     label: '1 – 4 puestos',
     sublabel: 'Despachos, clínicas pequeñas y autónomos',
     remoteSla: 'Remoto < 2 h laborables',
-    onsiteCadence: 'Visitas in situ bajo demanda sin cargo en zona núcleo',
+    onsiteCadence: 'Visitas a tu oficina bajo demanda sin cargo en zona habitual',
   },
   {
     id: 'medium',
     label: '5 – 12 puestos',
-    sublabel: 'Pymes y oficinas con operativa compartida',
+    sublabel: 'Pymes y oficinas que comparten red y archivos',
     remoteSla: 'Remoto prioritario < 1 h',
     onsiteCadence: 'Revisión preventiva mensual programada en oficina',
   },
@@ -51,10 +51,10 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
 
   const planTitle =
     tierId === 'small'
-      ? 'Iguala Esencial Autónoma'
+      ? 'Plan Básico'
       : tierId === 'medium'
-        ? 'Iguala Operativa Pyme'
-        : 'Iguala Infraestructura Crítica';
+        ? 'Plan Oficina'
+        : 'Plan Completo';
 
   const selectedAddons = [
     includeNasBackup && 'Servidor / NAS + Copia 3-2-1 verificada',
@@ -72,12 +72,12 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
       ? 'Gestión de router profesional, firewall, VLAN invitados y VPN'
       : 'Revisión básica de conectividad y puesto de red',
     includeWeekend
-      ? 'Atención urgente 7 días por teléfono y WhatsApp para operativa de fin de semana'
+      ? 'Atención urgente 7 días por teléfono y WhatsApp para negocios que abren en fin de semana'
       : 'Horario base L–V 08:30–20:30 con urgencias por WhatsApp',
   ];
 
   const customMessage = [
-    `Hola ID Sierra, queremos valorar una iguala IT para empresa (${planTitle}).`,
+    `Hola ID Sierra, queremos valorar un plan de mantenimiento informático para empresa (${planTitle}).`,
     `• Tamaño: ${activeTier.label}`,
     selectedAddons.length > 0
       ? `• Alcance adicional: ${selectedAddons.join('; ')}`
@@ -91,7 +91,7 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
     <div>
       <SectionHeader
         className="mb-10"
-        label="Configurador orientativo de iguala IT"
+        label="Configurador orientativo del plan de mantenimiento"
         title="Calcula el alcance de soporte para tu empresa"
         lead="Selecciona el tamaño de tu equipo y las capas críticas de infraestructura para recibir una propuesta transparente sin servicios innecesarios."
       />
@@ -145,7 +145,7 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
 
           <fieldset className="space-y-3">
             <legend className="text-[17px] font-bold text-[#0F172A]">
-              2. Infraestructura y horario operativo
+              2. Infraestructura y horario
             </legend>
             <div className="space-y-2.5 pt-1">
               {[
@@ -228,7 +228,7 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
               }
               className={`w-full ${buttonClass({ kind: 'primary', size: 'lg' })}`}
             >
-              <span>Solicitar propuesta con esta configuración</span>
+              <span>Pedir propuesta con esta configuración</span>
               <ForwardArrow />
             </button>
             <WhatsAppButton href={whatsappUrl} className="w-full">

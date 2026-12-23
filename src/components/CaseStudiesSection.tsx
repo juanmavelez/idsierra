@@ -3,24 +3,24 @@ import { SectionHeader } from './SectionHeader';
 const CASES = [
   {
     place: 'La Navata · Galapagar',
-    meta: 'Hogar · 24 h',
-    title: 'Portátil con disco mecánico lento → SSD NVMe',
+    meta: 'Particular · 24 h',
+    title: 'Portátil lento: de disco mecánico a SSD',
     description:
-      'Clonación íntegra manteniendo fotografías, correo y certificado digital FNMT. Tiempo de arranque reducido de más de 2 minutos a 14 segundos.',
+      'Clonamos el disco entero: fotos, correo y certificado digital siguieron en su sitio. El arranque pasó de más de 2 minutos a 14 segundos.',
   },
   {
     place: 'Los Peñascales · Torrelodones',
     meta: 'Teletrabajo · 1 jornada',
-    title: 'Chalet de 3 plantas sin Wi-Fi estable en despacho',
+    title: 'Chalet de 3 plantas sin Wi-Fi estable en el despacho',
     description:
-      'Tendido de cable Ethernet Cat6 entre plantas y puntos de acceso cableados para videollamadas estables sin depender de repetidores enchufables.',
+      'Pasamos cable Ethernet entre plantas y pusimos puntos de acceso con cable. Videollamadas estables, sin repetidores de enchufe.',
   },
   {
     place: 'Polígono P-29 · Villalba',
     meta: 'Pyme 8 puestos',
-    title: 'Iguala IT + Backup 3-2-1 contra ransomware',
+    title: 'Plan de mantenimiento y copias de seguridad contra ransomware',
     description:
-      'Configuración de NAS local más copia cifrada externa y prueba periódica de restauración, acompañada de asistencia remota en el día.',
+      'Montamos un NAS en la oficina y una copia cifrada fuera, con pruebas periódicas de restauración y asistencia remota en el día.',
   },
 ];
 
@@ -31,9 +31,9 @@ export function CaseStudiesSection() {
         <SectionHeader
           className="mb-10"
           accent="green"
-          label="Casos reales resumidos · Sin datos de clientes"
+          label="Casos reales · sin datos de clientes"
           id="casos-heading"
-          title="Intervenciones habituales resueltas en la comarca"
+          title="Trabajos habituales en casas y oficinas de la zona"
         />
         <div className="flex flex-wrap gap-6">
           {CASES.map((item) => (

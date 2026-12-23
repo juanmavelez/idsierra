@@ -46,14 +46,14 @@ export function ServicePageView({
 
   const theme = getServiceCategoryTheme(service.category);
   const steps = service.process ?? [
-    { title: 'Toma de contacto', text: 'Teléfono, WhatsApp o sesión remota SOS.' },
-    { title: 'Diagnóstico', text: service.priceNote },
-    { title: 'Plazo y entrega', text: `${service.turnaround} · ${service.warranty}` },
+    { title: 'Nos llamas o escribes', text: 'Por teléfono o WhatsApp. Si hace falta, abrimos una sesión remota.' },
+    { title: 'Diagnóstico y presupuesto', text: service.priceNote },
+    { title: 'Plazo y garantía', text: `${service.turnaround} · ${service.warranty}` },
   ];
   const zones = (
     <div className="flex-[1_1_360px] min-w-0">
       <h2 className="text-[26px] leading-tight tracking-[-0.02em] font-bold">
-        Zonas habituales de atención
+        Zonas a las que vamos
       </h2>
       <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-1">
         {keyZones.map((zone) => (
@@ -70,7 +70,7 @@ export function ServicePageView({
         ))}
       </ul>
       <TextLink route={{ page: 'zones' }} onNavigate={onNavigate} tone="green" className="mt-2">
-        Ver todas las zonas de cobertura
+        Ver todas las zonas
       </TextLink>
     </div>
   );
@@ -91,7 +91,7 @@ export function ServicePageView({
             ? 'Particulares y empresas'
             : service.audience === 'Empresa'
               ? 'Empresas y pymes'
-              : 'Particulares y hogar'
+              : 'Particulares'
         }`}
         title={<SafeLineText text={service.title} />}
         lead={service.fullDescription}
@@ -102,7 +102,7 @@ export function ServicePageView({
               onClick={() => onRequestService(service, defaultClientType)}
               className={buttonClass({ kind: 'primary', size: 'lg' })}
             >
-              <span>Solicitar este servicio</span>
+              <span>Pedir este servicio</span>
               <ForwardArrow />
             </button>
             <WhatsAppButton />
@@ -113,7 +113,7 @@ export function ServicePageView({
           <FactsCard
             facts={[
               {
-                term: 'Tarifa / presupuesto',
+                term: 'Precio',
                 value: service.priceLabel,
                 note: service.priceNote,
                 emphasis: 'accent',
@@ -132,7 +132,7 @@ export function ServicePageView({
             <SectionHeader
               label="Qué incluye"
               id="incluye-heading"
-              title={`Qué incluye este servicio en ${BUSINESS_INFO.name}`}
+              title="Qué hacemos en este servicio"
             />
             <ul className="mt-7 border-y-2 border-[#E2E8F0] divide-y-2 divide-[#E2E8F0] text-[17px] leading-snug">
               {service.includes.map((item) => (
@@ -230,12 +230,12 @@ export function ServicePageView({
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-24">
           <SectionHeader
             className="mb-10"
-            label="Catálogo"
+            label="Qué hacemos"
             id="relacionados-heading"
             title={`Otros servicios de ${BUSINESS_INFO.brandFullName}`}
             action={
               <TextLink route={{ page: 'services' }} onNavigate={onNavigate}>
-                Volver al catálogo completo
+                Ver todos los servicios
               </TextLink>
             }
           />
@@ -255,7 +255,7 @@ export function ServicePageView({
           {relatedArticles.length > 0 && (
             <div className="mt-14">
               <h2 className="text-[26px] leading-tight tracking-[-0.02em] font-bold">
-                Guías técnicas relacionadas
+                Guías relacionadas
               </h2>
               <ul className="mt-5 border-t-2 border-[#E2E8F0] divide-y-2 divide-[#E2E8F0]">
                 {relatedArticles.map((article) => (

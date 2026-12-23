@@ -53,7 +53,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 Consulta seleccionada: {contactIntent.label}
               </div>
               <p className="text-[#334155] leading-relaxed">
-                Al pulsar WhatsApp o Correo incluiremos automáticamente este motivo en tu mensaje.
+                Al pulsar WhatsApp o el correo, tu mensaje ya llevará este motivo.
               </p>
             </div>
             {onClearIntent && (
@@ -74,7 +74,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
             <div className="space-y-7">
               <div className="space-y-4">
                 <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0F172A]">
-                  Atención directa por teléfono o WhatsApp
+                  Llámanos o escríbenos por WhatsApp
                 </h2>
                 <div className="flex flex-wrap items-center gap-3">
                   <a
@@ -87,8 +87,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   <WhatsAppButton href={whatsappUrl}>Escribir por WhatsApp</WhatsAppButton>
                 </div>
                 <p className="text-base text-[#334155] leading-relaxed">
-                  Puedes enviarnos una foto de la pantalla o error por WhatsApp y te orientamos al
-                  momento.
+                  Mándanos una foto de la pantalla o del error y te orientamos al momento.
                 </p>
               </div>
 
@@ -97,7 +96,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   <MapPin className="w-5 h-5 text-[#047857] mt-0.5 shrink-0" aria-hidden="true" />
                   <div>
                     <div className="text-base font-bold text-[#0F172A]">
-                      Base operativa (con cita previa)
+                      Taller en Galapagar (con cita previa)
                     </div>
                     <address className="not-italic mt-1 text-base text-[#334155] leading-relaxed">
                       {BUSINESS_INFO.address}
@@ -105,7 +104,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                       {BUSINESS_INFO.cityLine}
                     </address>
                     <p className="mt-1 text-[15px] text-[#475569]">
-                      Atención presencial con cita previa o recogida y entrega.
+                      Ven con cita previa, o recogemos y entregamos el equipo en tu casa.
                     </p>
                   </div>
                 </div>
@@ -169,8 +168,8 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 Soporte remoto con {BUSINESS_INFO.remoteToolName}
               </h2>
               <p className="text-base text-[#334155] leading-relaxed">
-                Resolvemos incidencias de software, correo, virus o impresoras en remoto mediante
-                una sesión temporal y segura con Splashtop SOS.
+                Si el problema es de software, correo, virus o impresoras, lo arreglamos sin ir: nos
+                conectamos a tu ordenador con una sesión temporal y segura de Splashtop SOS.
               </p>
               <ol className="space-y-3 text-base text-[#334155] m-0 p-0 list-none">
                 {remoteSteps.map((step, index) => (
@@ -208,15 +207,14 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   <ol className="space-y-2 list-decimal list-inside leading-relaxed">
                     <li>
                       Pulsa en <strong className="text-[#0F172A]">Abrir Splashtop SOS</strong> para
-                      descargar la utilidad temporal para Windows o Mac.
+                      descargar el programa temporal para Windows o Mac.
                     </li>
                     <li>
-                      Ejecuta el archivo descargado (no instala programas permanentes ni modifica tu
-                      sistema).
+                      Abre el archivo descargado. No instala nada permanente ni cambia tu sistema.
                     </li>
                     <li>
-                      Indícanos el <strong className="text-[#065F46]">código de 9 dígitos</strong>{' '}
-                      por teléfono o WhatsApp para iniciar la asistencia delante de ti.
+                      Dinos el <strong className="text-[#065F46]">código de 9 dígitos</strong>{' '}
+                      por teléfono o WhatsApp y empezamos. Ves en pantalla todo lo que hacemos.
                     </li>
                   </ol>
                   <WhatsAppButton
@@ -354,11 +352,11 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   fontFamily="DM Sans, sans-serif"
                   textAnchor="middle"
                 >
-                  Base · Galapagar
+                  Taller · Galapagar
                 </text>
               </svg>
               <div className="px-6 py-3 flex flex-wrap items-center justify-between gap-x-4 text-[15px] text-[#334155]">
-                <span>Base Galapagar · Calle Ónice, 24</span>
+                <span>Taller en Galapagar · Calle Ónice, 24</span>
                 <ExternalTextLink href={BUSINESS_INFO.googleMapsUrl}>
                   Abrir en Google Maps
                 </ExternalTextLink>

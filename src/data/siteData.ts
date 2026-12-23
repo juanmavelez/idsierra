@@ -5,7 +5,7 @@ export const BUSINESS_INFO = {
   brandFullName: 'Informática de la Sierra',
   legalName: 'Informática de la Sierra (ID Sierra)',
   domain: 'https://www.idsierra.net',
-  tagline: 'Soporte informático y reparación de equipos en Galapagar y la Sierra de Madrid',
+  tagline: 'Informático a domicilio y reparación de ordenadores en Galapagar y la Sierra de Madrid',
   address: 'Calle Ónice, 24, Bajo',
   cityLine: '28260 Galapagar, Madrid',
   district: 'Galapagar · Sierra de Madrid',
@@ -17,8 +17,8 @@ export const BUSINESS_INFO = {
   remoteToolName: 'Splashtop SOS',
   remoteToolUrl: 'https://sos.splashtop.eu',
   secondaryPhones: [
-    { label: 'Soporte fijo', display: '91 858 82 04', href: 'tel:+34918588204' },
-    { label: 'Atención / móvil', display: '690 82 84 20', href: 'tel:+34690828420' },
+    { label: 'Teléfono fijo', display: '91 858 82 04', href: 'tel:+34918588204' },
+    { label: 'Otro móvil', display: '690 82 84 20', href: 'tel:+34690828420' },
   ],
   email: 'soporte@idsierra.net',
   emailHref: 'mailto:soporte@idsierra.net',
@@ -35,7 +35,7 @@ export const BUSINESS_INFO = {
     lng: -4.0311901,
   },
   accessNote:
-    'Asistencia técnica a domicilio e in situ sin coste de desplazamiento en Galapagar y área cercana, más recogida o atención presencial en base con cita previa.',
+    'Vamos a tu casa u oficina sin cobrar el desplazamiento en Galapagar y alrededores. También recogemos el equipo o te atendemos en el taller con cita previa.',
   serviceAreas: [
     'Galapagar',
     'Torrelodones',
@@ -53,136 +53,166 @@ export const BUSINESS_INFO = {
 
 export const PROOF_METRICS = [
   { value: '+20 años', label: 'De experiencia en la Sierra de Madrid' },
-  { value: '0 €', label: 'Coste de desplazamiento local' },
-  { value: '7 días', label: 'Disponibilidad según necesidad' },
-  { value: 'In situ y remoto', label: 'Atención a empresas y particulares' },
+  { value: '0 €', label: 'Desplazamiento en Galapagar y alrededores' },
+  { value: '7 días', label: 'Urgencias también en fin de semana' },
+  { value: 'A domicilio y remoto', label: 'Para particulares y empresas' },
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'reparacion-mantenimiento',
+    id: 'soporte-in-situ-remoto',
     number: '01.',
+    title: 'Soporte técnico a domicilio y asistencia remota',
+    seoTitle: 'Soporte técnico a domicilio y asistencia remota | ID Sierra',
+    category: 'Reparación',
+    audience: 'Ambos',
+    shortDescription:
+      'Vamos a tu casa u oficina sin cobrar el desplazamiento en la zona, o nos conectamos en remoto para arreglar fallos de software y configuración.',
+    fullDescription:
+      'No siempre se puede desenchufar el ordenador y llevarlo a un taller. Vamos a tu casa o negocio en Galapagar y la Sierra de Madrid, o nos conectamos en remoto con tu permiso para arreglar en el momento problemas de correo, impresoras o sistema.',
+    priceLabel: '0 € desplazamiento',
+    priceNote: 'Presupuesto cerrado según el trabajo',
+    turnaround: 'En el día según disponibilidad',
+    warranty: 'Garantía directa sobre la reparación',
+    includes: [
+      'Vamos a tu casa u oficina sin cobrar el desplazamiento en Galapagar y nuestra zona habitual de la Sierra',
+      'Nos conectamos en remoto con Splashtop SOS y un código temporal que tú nos das',
+      'Configuramos impresoras, escáneres y puestos de teletrabajo',
+      'Arreglamos bloqueos, lentitud y errores de Windows o macOS',
+      'Al terminar te explicamos qué ha pasado y cómo evitar que se repita',
+    ],
+    idealFor: 'Particulares, personas que teletrabajan y oficinas que necesitan una respuesta rápida.',
+    commonCases: [
+      'La impresora o el escáner han dejado de funcionar',
+      'El ordenador va lento o se queda bloqueado',
+      'El correo no envía o no recibe',
+      'Windows o macOS dan un error que no sabes resolver',
+      'Hay que dejar listo un puesto para teletrabajar',
+    ],
+    process: [
+      {
+        title: 'Nos cuentas qué pasa',
+        text: 'Por teléfono o WhatsApp. Puedes mandarnos una foto de la pantalla o del error.',
+      },
+      {
+        title: 'Primero, en remoto',
+        text: 'Si es un fallo de software, nos conectamos con Splashtop SOS y lo arreglamos en el momento.',
+      },
+      {
+        title: 'Si hace falta, vamos',
+        text: 'Vamos a tu casa u oficina, en el día según disponibilidad, sin cobrar el desplazamiento en la zona.',
+      },
+      {
+        title: 'Presupuesto y explicación',
+        text: 'Te damos un presupuesto cerrado según el trabajo y, al terminar, te explicamos la causa.',
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cobráis el desplazamiento por venir a casa?',
+        answer:
+          'No. Vamos a tu casa u oficina sin cobrar el desplazamiento en Galapagar y en nuestra zona habitual de la Sierra Noroeste de Madrid.',
+      },
+      {
+        question: '¿Es seguro el acceso remoto a mi ordenador?',
+        answer:
+          'Sí. Usamos Splashtop SOS: solo nos conectamos mientras tú autorizas la sesión con un código temporal de 9 dígitos, y ves en todo momento lo que hace el técnico.',
+      },
+    ],
+  },
+  {
+    id: 'reparacion-mantenimiento',
+    number: '02.',
     title: 'Reparación y mantenimiento de ordenadores y portátiles',
     seoTitle: 'Reparación de ordenadores y portátiles | ID Sierra',
     category: 'Reparación',
     audience: 'Ambos',
     shortDescription:
-      'Diagnóstico y reparación de hardware y software en sobremesa y portátiles: discos SSD, memoria RAM, fuentes, pantallas, baterías y limpieza interna.',
+      'Reparamos ordenadores de sobremesa y portátiles: discos SSD, memoria RAM, fuentes, pantallas, baterías, virus y limpieza interna.',
     fullDescription:
-      'Revisamos equipos lentos, que no arrancan, se apagan por temperatura o muestran fallos de disco. Antes de sustituir ninguna pieza te indicamos con transparencia si compensa reparar, ampliar o renovar el ordenador.',
+      'Revisamos ordenadores que van lentos, no arrancan, se apagan por el calor o dan fallos de disco. Antes de cambiar ninguna pieza te decimos si compensa reparar, ampliar o comprar otro.',
     priceLabel: 'Presupuesto previo',
-    priceNote: 'Diagnóstico claro antes de reparar',
+    priceNote: 'Te decimos qué falla antes de reparar',
     turnaround: '24 – 72 h según pieza en stock',
     warranty: 'Garantía en mano de obra y componentes',
     includes: [
-      'Diagnóstico de placa base, fuente de alimentación, memoria y disco',
-      'Ampliación a SSD y memoria RAM conservando tus archivos y programas',
-      'Limpieza térmica interna y sustitución de pasta disipadora',
-      'Reinstalación limpia de sistema operativo y puesta a punto',
-      'Eliminación de virus, malware y ventanas emergentes',
+      'Revisamos placa base, fuente de alimentación, memoria y disco',
+      'Ampliamos a SSD y más memoria RAM conservando tus archivos y programas',
+      'Limpiamos el interior y cambiamos la pasta térmica',
+      'Reinstalamos el sistema operativo en limpio y lo dejamos a punto',
+      'Quitamos virus, malware y ventanas emergentes',
     ],
-    idealFor: 'Equipos lentos, portátiles que se calientan o PC que no encienden.',
+    idealFor: 'Ordenadores lentos, portátiles que se calientan o PC que no encienden.',
     commonCases: [
       'El ordenador tarda minutos en arrancar o el disco aparece al 100 % en el Administrador de tareas',
       'El portátil no enciende o se queda en pantalla negra tras una actualización de Windows',
-      'El ventilador suena sin parar y el equipo se apaga por temperatura',
+      'El ventilador suena sin parar y el equipo se apaga por el calor',
       'Aparecen ventanas emergentes, virus o programas que no has instalado',
-      'Errores al guardar archivos o bloqueos de varios segundos por un disco que empieza a fallar',
-      'Pantalla dañada o batería que ya no aguanta',
+      'Da errores al guardar archivos o se bloquea varios segundos porque el disco empieza a fallar',
+      'La pantalla está dañada o la batería ya no aguanta',
     ],
     process: [
       {
-        title: 'Nos cuentas el síntoma',
-        text: 'Por teléfono o WhatsApp. Si el fallo es de software, podemos revisarlo en remoto sin mover el equipo.',
+        title: 'Nos cuentas qué le pasa',
+        text: 'Por teléfono o WhatsApp. Si el fallo es de software, podemos verlo en remoto sin mover el ordenador.',
       },
       {
-        title: 'Diagnóstico en taller',
-        text: 'Revisamos alimentación, memoria, disco y temperatura en nuestra base de Galapagar, con recogida sin coste en la zona local.',
+        title: 'Diagnóstico en el taller',
+        text: 'Lo recogemos en tu casa sin coste en la zona, o lo traes con cita. En el taller de Galapagar revisamos alimentación, memoria, disco y temperatura.',
       },
       {
         title: 'Presupuesto antes de reparar',
-        text: 'Antes de sustituir ninguna pieza te decimos qué falla y si compensa reparar, ampliar o renovar.',
+        text: 'Antes de cambiar ninguna pieza te decimos qué falla y si compensa reparar, ampliar o comprar otro.',
       },
       {
         title: 'Reparación y entrega',
-        text: 'Respaldamos o clonamos tus datos antes de intervenir y te devolvemos el equipo probado y listo para usar.',
+        text: 'Copiamos o clonamos tus datos antes de tocar nada y te devolvemos el ordenador probado y listo para usar.',
       },
     ],
     faqs: [
       {
         question: '¿Perderé mis documentos y fotos al ampliar o reparar el equipo?',
         answer:
-          'No. Realizamos respaldo o clonación de tus datos antes de intervenir el almacenamiento para que conserves tus carpetas, correos y programas.',
+          'No. Antes de tocar el disco hacemos copia de seguridad o lo clonamos, para que conserves tus carpetas, correos y programas.',
       },
       {
         question: '¿Compensa reparar un ordenador de hace varios años?',
         answer:
-          'Depende del procesador y del estado general. Si sigue siendo válido para tu uso diario y la pantalla y la batería responden bien, pasar a SSD y ampliar la memoria alarga su vida útil varios años por mucho menos que un equipo nuevo. Si acumula varias averías físicas, te lo decimos antes de que gastes en él.',
+          'Depende del procesador y del estado general. Si todavía te vale para el día a día y la pantalla y la batería aguantan, pasar a SSD y ampliar la memoria le da varios años más por mucho menos de lo que cuesta uno nuevo. Si acumula varias averías físicas, te lo decimos antes de que gastes en él.',
       },
       {
-        question: '¿Tengo que llevar el equipo al taller?',
+        question: '¿Tengo que llevar el ordenador al taller?',
         answer:
-          'No necesariamente. Recogemos y entregamos sin coste de desplazamiento en Galapagar y nuestra zona habitual de la Sierra, y en la base de Galapagar atendemos con cita previa. Las incidencias de software se pueden resolver en remoto.',
+          'No hace falta. Lo recogemos y te lo devolvemos sin cobrar el desplazamiento en Galapagar y nuestra zona habitual de la Sierra. Si prefieres traerlo, en el taller de Galapagar atendemos con cita previa. Los problemas de software se pueden resolver en remoto.',
       },
       {
         question: '¿Cada cuánto conviene hacer una limpieza interna?',
         answer:
-          'Como orientación, cada 18 – 24 meses si notas que el ruido del ventilador va en aumento. Abrimos el equipo, retiramos el polvo del disipador y renovamos la pasta térmica; soplar aire a presión desde fuera suele compactar la pelusa dentro del ventilador.',
-      },
-    ],
-  },
-  {
-    id: 'soporte-in-situ-remoto',
-    number: '02.',
-    title: 'Soporte técnico a domicilio y asistencia remota',
-    seoTitle: 'Soporte técnico a domicilio y asistencia remota | ID Sierra',
-    category: 'Reparación',
-    audience: 'Ambos',
-    shortDescription:
-      'Resolución directa en tu casa u oficina sin coste de desplazamiento local, o mediante conexión remota segura para averías de software y configuración.',
-    fullDescription:
-      'No siempre es viable desconectar el ordenador y llevarlo a un taller. Acudimos directamente a tu domicilio o negocio en Galapagar y la Sierra de Madrid, o nos conectamos de forma remota con tu autorización para solucionar incidencias de correo, impresoras o sistema en el momento.',
-    priceLabel: '0 € desplazamiento',
-    priceNote: 'Presupuesto cerrado según intervención',
-    turnaround: 'En el día según disponibilidad',
-    warranty: 'Garantía directa sobre la reparación',
-    includes: [
-      'Desplazamiento gratuito en Galapagar y zona habitual de la Sierra',
-      'Conexión remota segura con Splashtop SOS mediante código temporal',
-      'Configuración de impresoras, escáneres y puestos de teletrabajo',
-      'Resolución de bloqueos, lentitud y errores de Windows o macOS',
-      'Explicación clara de la causa y medidas preventivas al finalizar',
-    ],
-    idealFor: 'Particulares, personas que teletrabajan y oficinas que necesitan respuesta ágil.',
-    faqs: [
-      {
-        question: '¿Es seguro el acceso remoto a mi ordenador?',
-        answer:
-          'Sí. Trabajamos con Splashtop SOS: solo nos conectamos mientras tú autorizas la sesión con un código temporal de 9 dígitos y ves en todo momento lo que realiza el técnico.',
+          'Como orientación, cada 18 – 24 meses si notas que el ventilador hace cada vez más ruido. Abrimos el equipo, quitamos el polvo del disipador y cambiamos la pasta térmica. Soplar aire a presión desde fuera suele apelmazar la pelusa dentro del ventilador.',
       },
     ],
   },
   {
     id: 'igualas-mantenimiento',
     number: '03.',
-    title: 'Igualas y mantenimiento informático para empresas',
+    title: 'Planes de mantenimiento informático para empresas',
     seoTitle: 'Igualas de mantenimiento informático para pymes | ID Sierra',
     category: 'Empresas',
     audience: 'Empresa',
     shortDescription:
-      'Contratos de soporte prioritario y revisiones preventivas para oficinas y negocios de la Sierra de Madrid, con atención in situ, remota y disponibilidad 7 días.',
+      'Soporte prioritario y revisiones preventivas para oficinas y negocios de la Sierra de Madrid: en tu oficina, en remoto y con disponibilidad 7 días.',
     fullDescription:
-      'Pensado para pymes, despachos y comercios que no pueden permitirse horas de inactividad. Nos encargamos de la salud de los puestos, servidores, copias de seguridad y comunicaciones mediante una cuota clara y contacto directo con un técnico que conoce tu instalación.',
+      'Para pymes, despachos y comercios que no pueden permitirse horas paradas. Nos ocupamos de los ordenadores, los servidores, las copias de seguridad y las comunicaciones por una cuota clara, y hablas siempre con un técnico que conoce tu instalación.',
     priceLabel: 'A medida',
-    priceNote: 'Según número de equipos y nivel de cobertura',
+    priceNote: 'Según el número de equipos y la cobertura',
     turnaround: 'Atención prioritaria 7 días',
     warranty: 'Acuerdo de mantenimiento sin sorpresas',
     includes: [
-      'Asistencia técnica remota e in situ en tus instalaciones sin coste de desplazamiento',
-      'Mantenimiento preventivo de ordenadores, portátiles, servidores y TPV',
-      'Supervisión de copias de seguridad, antivirus y actualizaciones críticas',
-      'Soporte prioritario los 7 días de la semana para incidencias de negocio',
-      'Asesoramiento continuo en renovación de equipos y software',
+      'Te atendemos en remoto y en tu oficina, sin cobrar el desplazamiento en nuestra zona habitual',
+      'Revisamos ordenadores, portátiles, servidores y TPV antes de que fallen',
+      'Vigilamos las copias de seguridad, el antivirus y las actualizaciones críticas',
+      'Soporte prioritario los 7 días de la semana para urgencias del negocio',
+      'Te aconsejamos cuándo y cómo renovar equipos y programas',
     ],
     idealFor: 'Empresas, gestorías, clínicas, comercios y autónomos de Galapagar y alrededores.',
     commonCases: [
@@ -196,11 +226,11 @@ export const SERVICES: ServiceItem[] = [
     process: [
       {
         title: 'Revisión inicial gratuita',
-        text: 'Visitamos la oficina y revisamos equipos, red y copias de seguridad para saber qué conviene resolver primero.',
+        text: 'Vamos a tu oficina y revisamos equipos, red y copias de seguridad para ver qué conviene resolver primero.',
       },
       {
         title: 'Propuesta de cuota',
-        text: 'Cuota mensual según el número de puestos y la cobertura que necesitas: horario base o 7 días, copias de seguridad, red y VPN.',
+        text: 'Una cuota mensual según el número de puestos y lo que necesites cubrir: horario base o 7 días, copias de seguridad, red y VPN.',
       },
       {
         title: 'Puesta al día',
@@ -208,29 +238,29 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: 'Soporte continuo',
-        text: 'Incidencias por teléfono, WhatsApp o sesión remota con el técnico que conoce tu instalación, y revisiones preventivas en la oficina.',
+        text: 'Nos avisas por teléfono, WhatsApp o sesión remota y te atiende el técnico que conoce tu instalación. Además, pasamos por la oficina para las revisiones preventivas.',
       },
     ],
     faqs: [
       {
-        question: '¿Cómo se contrata una iguala de mantenimiento?',
+        question: '¿Cómo se contrata un plan de mantenimiento (iguala)?',
         answer:
-          'Realizamos una primera revisión gratuita de tus equipos y red actual para proponerte una cuota mensual ajustada a tu tamaño real y necesidades.',
+          'Empezamos con una revisión gratuita de tus equipos y tu red. Con eso te proponemos una cuota mensual ajustada a tu tamaño real y a lo que necesitas.',
       },
       {
         question: '¿Qué pasa si la avería ocurre en fin de semana?',
         answer:
-          'Fuera del horario base de lunes a viernes atendemos urgencias por WhatsApp. Si tu negocio abre en fin de semana, la iguala puede incluir cobertura los 7 días.',
+          'Fuera del horario base de lunes a viernes atendemos urgencias por WhatsApp. Si tu negocio abre en fin de semana, el plan puede incluir cobertura los 7 días.',
       },
       {
-        question: '¿La iguala incluye las visitas a la oficina?',
+        question: '¿El plan incluye las visitas a la oficina?',
         answer:
-          'Sí. La asistencia in situ no tiene coste de desplazamiento en nuestra zona habitual, y la frecuencia de las revisiones preventivas se ajusta al tamaño de la oficina: bajo demanda en despachos pequeños y programadas en pymes con más puestos.',
+          'Sí. En nuestra zona habitual no cobramos el desplazamiento. La frecuencia de las revisiones preventivas depende del tamaño de la oficina: bajo demanda en despachos pequeños y programadas en pymes con más puestos.',
       },
       {
         question: '¿Sirve para un autónomo o un despacho de dos o tres puestos?',
         answer:
-          'Sí. Hay igualas pensadas para entre uno y cuatro puestos, con soporte remoto y visitas bajo demanda.',
+          'Sí. Hay planes para entre uno y cuatro puestos, con soporte remoto y visitas bajo demanda.',
       },
     ],
   },
@@ -239,29 +269,29 @@ export const SERVICES: ServiceItem[] = [
     number: '04.',
     title: 'Instalación de redes Wi-Fi y cableado estructurado',
     seoTitle: 'Instalación de Wi-Fi y cableado estructurado | ID Sierra',
-    category: 'Redes y Seguridad',
+    category: 'Redes y seguridad',
     audience: 'Ambos',
     shortDescription:
-      'Diseño e instalación de redes cableadas Ethernet y Wi-Fi profesionales para viviendas de varias plantas, chalets, oficinas y locales comerciales.',
+      'Diseñamos e instalamos redes de cable Ethernet y Wi-Fi profesional en casas de varias plantas, chalets, oficinas y locales comerciales.',
     fullDescription:
-      'Eliminamos cortes y zonas sin cobertura mediante puntos de acceso bien ubicados, cableado estructurado Cat6, armarios rack ordenados y segmentación de red para separar los equipos de trabajo de los dispositivos de invitados o IoT.',
+      'Acabamos con los cortes y las zonas sin cobertura: puntos de acceso bien colocados, cableado estructurado Cat6, armarios rack ordenados y una red separada para los equipos de trabajo, los invitados y los dispositivos conectados (IoT).',
     priceLabel: 'Presupuesto a medida',
     priceNote: 'Estudio previo según metros y plantas',
     turnaround: '1 – 2 jornadas según instalación',
     warranty: 'Instalación certificada y documentada',
     includes: [
-      'Diseño de red cableada Ethernet y cobertura Wi-Fi / Mesh sin zonas muertas',
-      'Tendido y organización de cableado estructurado para negocios y chalets',
-      'Instalación de switches, puntos de acceso y armarios rack',
-      'Separación de red corporativa, invitados y cámaras/TPV',
-      'Documentación clara de conexiones y claves de administración',
+      'Diseñamos la red de cable Ethernet y el Wi-Fi o Mesh, sin zonas muertas',
+      'Tendemos y ordenamos el cableado estructurado en negocios y chalets',
+      'Instalamos switches, puntos de acceso y armarios rack',
+      'Separamos la red de trabajo, la de invitados y la de cámaras o TPV',
+      'Te dejamos documentadas las conexiones y las claves de administración',
     ],
     idealFor: 'Oficinas, chalets de la Sierra con muros gruesos y locales con mala señal Wi-Fi.',
     faqs: [
       {
         question: '¿Es compatible con mi router de fibra actual?',
         answer:
-          'Sí. Integramos la red profesional directamente con tu operador actual (Movistar, Digi, Orange, Vodafone u operadores locales) para aprovechar toda la velocidad contratada.',
+          'Sí. Conectamos la red a tu operador actual (Movistar, Digi, Orange, Vodafone u operadores locales) para que aproveches toda la velocidad contratada.',
       },
     ],
   },
@@ -270,29 +300,29 @@ export const SERVICES: ServiceItem[] = [
     number: '05.',
     title: 'Internet y comunicaciones',
     seoTitle: 'Internet, routers y VPN en la Sierra de Madrid | ID Sierra',
-    category: 'Redes y Seguridad',
+    category: 'Redes y seguridad',
     audience: 'Empresa',
     shortDescription:
-      'Configuración avanzada de routers, optimización de enlaces de fibra, acceso VPN seguro para teletrabajo y estabilidad en videollamadas.',
+      'Configuramos routers, sacamos partido a tu fibra, montamos una VPN segura para teletrabajar y dejamos las videollamadas estables.',
     fullDescription:
-      'Auditamos tu conexión de Internet desde el punto de entrada hasta cada puesto de trabajo para eliminar cuellos de botella, configurar redirección de puertos o VPN de empresa y garantizar comunicaciones fiables.',
+      'Revisamos tu conexión a Internet desde la entrada hasta cada puesto de trabajo para quitar cuellos de botella, configurar la redirección de puertos o la VPN de la empresa y dejar unas comunicaciones fiables.',
     priceLabel: 'Presupuesto previo',
-    priceNote: 'Sin compromiso · remoto o in situ',
+    priceNote: 'Sin compromiso · en remoto o a domicilio',
     turnaround: '24 h laborables',
-    warranty: 'Configuración probada con el cliente',
+    warranty: 'Configuración probada contigo',
     includes: [
-      'Configuración segura de routers neutros y de operador',
-      'Optimización de canales, DNS y prioridad de tráfico para videollamadas',
-      'Implantación de acceso VPN para conectarse a la oficina desde casa',
-      'Solución de problemas de doble NAT, IP fija y telefonía IP',
-      'Comprobación de rendimiento real por cable y Wi-Fi',
+      'Configuramos con seguridad routers neutros y de operador',
+      'Ajustamos canales, DNS y prioridad de tráfico para videollamadas',
+      'Montamos una VPN para conectarte a la oficina desde casa',
+      'Resolvemos problemas de doble NAT, IP fija y telefonía IP',
+      'Medimos la velocidad real por cable y por Wi-Fi',
     ],
     idealFor: 'Profesionales que teletrabajan y pymes con varias sedes o acceso remoto.',
     faqs: [
       {
         question: '¿Podéis ayudarme a conectar dos oficinas o trabajar desde casa como si estuviera allí?',
         answer:
-          'Sí. Configuramos túneles VPN cifrados para acceder a carpetas compartidas y programas de gestión desde cualquier lugar sin exponer tu servidor a Internet.',
+          'Sí. Configuramos túneles VPN cifrados para que entres a las carpetas compartidas y a los programas de gestión desde cualquier sitio, sin exponer tu servidor a Internet.',
       },
     ],
   },
@@ -301,29 +331,29 @@ export const SERVICES: ServiceItem[] = [
     number: '06.',
     title: 'Servicios en la nube y copias de seguridad',
     seoTitle: 'Servicios en la nube y copias de seguridad | ID Sierra',
-    category: 'Datos y Nube',
+    category: 'Datos y nube',
     audience: 'Empresa',
     shortDescription:
-      'Almacenamiento seguro, sincronización en la nube, correo profesional y copias de seguridad automatizadas frente a averías o ransomware.',
+      'Almacenamiento seguro, archivos sincronizados en la nube, correo profesional y copias de seguridad automáticas contra averías o ransomware.',
     fullDescription:
-      'Protegemos la información clave de tu hogar o negocio combinando respaldo local y copia externa en la nube. También migramos correos y archivos para que puedas acceder a tus documentos con seguridad desde cualquier dispositivo.',
+      'Protegemos lo importante de tu casa o tu negocio con una copia local y otra fuera, en la nube. También pasamos tu correo y tus archivos a la nube para que entres a tus documentos con seguridad desde cualquier dispositivo.',
     priceLabel: 'A medida',
     priceNote: 'Según capacidad y número de usuarios',
-    turnaround: '24 – 48 h de despliegue',
+    turnaround: '24 – 48 h de puesta en marcha',
     warranty: 'Pruebas periódicas de restauración',
     includes: [
-      'Configuración de copias de seguridad automatizadas locales y en la nube',
-      'Soluciones de almacenamiento y acceso remoto seguro a archivos',
-      'Migración de correo corporativo y carpetas compartidas en la nube',
+      'Configuramos copias de seguridad automáticas, locales y en la nube',
+      'Almacenamiento y acceso remoto seguro a tus archivos',
+      'Pasamos el correo de empresa y las carpetas compartidas a la nube',
       'Protección contra ransomware y verificación en dos pasos (2FA)',
-      'Recuperación de archivos y revisión de discos en caso de fallo',
+      'Recuperamos archivos y revisamos discos si algo falla',
     ],
-    idealFor: 'Negocios que manejan facturación, clientes y proyectos y familias con archivo fotográfico.',
+    idealFor: 'Negocios que manejan facturación, clientes y proyectos, y familias con muchas fotos guardadas.',
     faqs: [
       {
         question: '¿Una carpeta en Google Drive o OneDrive ya es una copia de seguridad?',
         answer:
-          'No completamente. La sincronización replica borrados accidentales y cifrados por virus; por eso combinamos copias independientes con historial de versiones.',
+          'No del todo. La sincronización también copia los borrados por error y los archivos cifrados por un virus. Por eso añadimos copias independientes con historial de versiones.',
       },
     ],
   },
@@ -335,26 +365,26 @@ export const SERVICES: ServiceItem[] = [
     category: 'Reparación',
     audience: 'Particular',
     shortDescription:
-      'Equipos de sobremesa, portátiles, componentes y periféricos recomendados según tu uso real y presupuesto, entregados listos para trabajar.',
+      'Ordenadores de sobremesa, portátiles, componentes y periféricos elegidos según tu uso real y tu presupuesto, entregados listos para usar.',
     fullDescription:
-      'Te evitamos pagar de más por prestaciones que no necesitas o comprar equipos cortos de memoria y almacenamiento. Seleccionamos hardware fiable, lo preparamos en limpio y trasladamos todos tus datos y programas desde el ordenador antiguo.',
+      'Te ahorramos pagar de más por prestaciones que no necesitas, o quedarte corto de memoria y de disco. Elegimos equipos fiables, los preparamos en limpio y pasamos todos tus datos y programas desde el ordenador antiguo.',
     priceLabel: 'Presupuesto cerrado',
-    priceNote: 'Sin compromiso · entrega configurada',
-    turnaround: 'Según disponibilidad de fabricante',
+    priceNote: 'Sin compromiso · entregado y configurado',
+    turnaround: 'Según disponibilidad del fabricante',
     warranty: 'Garantía oficial + puesta en marcha',
     includes: [
-      'Asesoramiento honesto comparando marcas y durabilidad real',
-      'Suministro de ordenadores de sobremesa, portátiles, monitores e impresoras',
+      'Te aconsejamos comparando marcas y lo que duran de verdad',
+      'Ordenadores de sobremesa, portátiles, monitores e impresoras',
       'Instalación inicial, actualizaciones y configuración de seguridad',
-      'Traspaso completo de documentos, fotos, correo y certificados',
-      'Puesta en marcha en tu domicilio u oficina si lo necesitas',
+      'Pasamos todos tus documentos, fotos, correo y certificados',
+      'Lo dejamos funcionando en tu casa u oficina si lo necesitas',
     ],
-    idealFor: 'Quienes buscan renovar equipo sin complicaciones técnicas ni sorpresas.',
+    idealFor: 'Quienes quieren cambiar de ordenador sin complicaciones técnicas ni sorpresas.',
     faqs: [
       {
         question: '¿Entregáis el ordenador nuevo con mis datos ya pasados?',
         answer:
-          'Sí. Preparamos el equipo y migramos tus carpetas, correo y programas compatibles para que puedas empezar a usarlo desde el primer minuto.',
+          'Sí. Preparamos el ordenador y pasamos tus carpetas, tu correo y los programas compatibles para que lo uses desde el primer minuto.',
       },
     ],
   },
@@ -366,26 +396,26 @@ export const SERVICES: ServiceItem[] = [
     category: 'Reparación',
     audience: 'Ambos',
     shortDescription:
-      'Ordenadores profesionales reacondicionados, revisados y garantizados, además de montaje de PC a medida para oficina, estudio, diseño o gaming.',
+      'Ordenadores profesionales reacondicionados, revisados y con garantía, y montaje de PC a medida para oficina, estudio, diseño o gaming.',
     fullDescription:
-      'Seleccionamos equipos de gama profesional reacondicionados con almacenamiento SSD y memoria verificada para ofrecer gran durabilidad a un coste contenido. Si necesitas un rendimiento específico, también diseñamos y montamos tu ordenador de sobremesa por piezas, probado bajo carga y entregado listo para trabajar.',
+      'Elegimos equipos reacondicionados de gama profesional, con disco SSD y memoria comprobada, que duran mucho por un precio contenido. Si necesitas un rendimiento concreto, diseñamos y montamos tu ordenador de sobremesa por piezas, lo probamos bajo carga y te lo entregamos listo para usar.',
     priceLabel: 'Presupuesto a medida',
     priceNote: 'Revisados, probados y con garantía',
     turnaround: '2 – 5 días laborables según componentes',
     warranty: 'Garantía directa en equipo y montaje',
     includes: [
-      'Portátiles y sobremesa profesionales reacondicionados con SSD y revisión térmica',
-      'Diseño y montaje de PC a medida para oficina, CAD, edición o gaming',
-      'Selección equilibrada de componentes sin cuellos de botella ni sobreprecio',
-      'Instalación limpia de sistema operativo, controladores y pruebas de estabilidad',
-      'Migración opcional de datos desde tu ordenador anterior',
+      'Portátiles y sobremesas profesionales reacondicionados, con SSD y revisión térmica',
+      'Diseñamos y montamos PC a medida para oficina, CAD, edición o gaming',
+      'Elegimos componentes equilibrados, sin cuellos de botella ni sobreprecio',
+      'Instalamos en limpio el sistema operativo y los controladores, y hacemos pruebas de estabilidad',
+      'Si quieres, pasamos los datos de tu ordenador anterior',
     ],
-    idealFor: 'Empresas que renuevan varios puestos, estudiantes, creadores y particulares que buscan fiabilidad.',
+    idealFor: 'Empresas que renuevan varios puestos, estudiantes, creadores y particulares que buscan un equipo fiable.',
     faqs: [
       {
         question: '¿Qué diferencia hay entre un equipo reacondicionado profesional y uno de segunda mano?',
         answer:
-          'Los equipos reacondicionados que suministramos provienen de gama empresarial, se limpian y revisan por completo, llevan disco y batería comprobados e incluyen garantía directa de ID Sierra.',
+          'Los reacondicionados que vendemos vienen de gama empresarial, se limpian y revisan por completo, llevan el disco y la batería comprobados y tienen garantía directa de ID Sierra.',
       },
     ],
   },
@@ -394,22 +424,22 @@ export const SERVICES: ServiceItem[] = [
     number: '09.',
     title: 'Recuperación avanzada de datos',
     seoTitle: 'Recuperación avanzada de datos en Galapagar | ID Sierra',
-    category: 'Datos y Nube',
+    category: 'Datos y nube',
     audience: 'Ambos',
     shortDescription:
-      'Diagnóstico y rescate de archivos en discos duros HDD, unidades SSD, pendrives y tarjetas dañadas, borrados accidentales o particiones corruptas.',
+      'Recuperamos archivos de discos duros, SSD, pendrives y tarjetas dañadas, borrados por error o con particiones corruptas. Diagnóstico previo.',
     fullDescription:
-      'Cuando un disco deja de aparecer, emite ruidos o se formatea por error, evitar seguir escribiendo en él es decisivo. Evaluamos el alcance del fallo en nuestro taller de Galapagar, realizamos clonación segura sector a sector cuando es viable y coordinamos laboratorio especializado en fallos físicos críticos.',
+      'Cuando un disco deja de aparecer, hace ruidos o se formatea por error, lo decisivo es no seguir escribiendo en él. Valoramos el alcance del fallo en nuestro taller de Galapagar, lo clonamos sector a sector cuando es posible y, si la avería física es grave, trabajamos con un laboratorio especializado.',
     priceLabel: 'Diagnóstico previo',
     priceNote: 'Presupuesto antes de recuperar',
     turnaround: '24 – 72 h en fallos lógicos',
     warranty: 'Confidencialidad total de tus archivos',
     includes: [
-      'Diagnóstico sin escritura destructiva en discos HDD, SSD, USB y tarjetas SD',
-      'Recuperación de archivos borrados, particiones dañadas o discos que piden formateo',
-      'Clonación segura de unidades con sectores defectuosos antes de su deterioro total',
-      'Traspaso de los datos recuperados a un disco nuevo o copia de seguridad segura',
-      'Derivación y gestión con laboratorio de cámara limpia si existe avería mecánica grave',
+      'Diagnosticamos sin escribir en el disco: HDD, SSD, USB y tarjetas SD',
+      'Recuperamos archivos borrados, particiones dañadas o discos que piden formatear',
+      'Clonamos las unidades con sectores defectuosos antes de que fallen del todo',
+      'Te entregamos los datos en un disco nuevo o en una copia de seguridad',
+      'Si la avería mecánica es grave, gestionamos el envío a un laboratorio de cámara limpia',
     ],
     idealFor: 'Particulares con fotos o documentos importantes y empresas con bases de datos o contabilidad.',
     commonCases: [
@@ -422,26 +452,26 @@ export const SERVICES: ServiceItem[] = [
     process: [
       {
         title: 'Deja de usar el dispositivo',
-        text: 'Apágalo y desconéctalo. Cada intento de lectura o programa de reparación puede sobrescribir lo que aún es recuperable.',
+        text: 'Apágalo y desconéctalo. Cada intento de lectura o programa de reparación puede sobrescribir lo que todavía se puede recuperar.',
       },
       {
-        title: 'Diagnóstico sin escritura',
+        title: 'Diagnóstico sin escribir en el disco',
         text: 'En el taller de Galapagar comprobamos si el fallo es lógico o físico sin escribir nada en la unidad.',
       },
       {
         title: 'Presupuesto y clonación',
-        text: 'Con el alcance claro te damos presupuesto. Si es viable, clonamos la unidad sector a sector antes de que se deteriore más.',
+        text: 'Cuando sabemos el alcance, te damos presupuesto. Si es posible, clonamos la unidad sector a sector antes de que se deteriore más.',
       },
       {
         title: 'Entrega de tus archivos',
-        text: 'Recibes los datos recuperados en un disco nuevo o en una copia de seguridad. Si la avería es mecánica grave, gestionamos el laboratorio de cámara limpia.',
+        text: 'Recibes los datos recuperados en un disco nuevo o en una copia de seguridad. Si la avería mecánica es grave, gestionamos el laboratorio de cámara limpia.',
       },
     ],
     faqs: [
       {
-        question: '¿Qué debo hacer si mi disco duro hace ruido o no se abre?',
+        question: '¿Qué hago si mi disco duro hace ruido o no se abre?',
         answer:
-          'Apágalo y desconéctalo de inmediato. No ejecutes programas de reparación ni intentos repetidos de lectura, ya que podrían dañar los platos o sobrescribir archivos recuperables.',
+          'Apágalo y desconéctalo enseguida. No pases programas de reparación ni intentes leerlo una y otra vez: puedes dañar los platos o sobrescribir archivos que aún se pueden recuperar.',
       },
       {
         question: '¿Se pueden recuperar archivos después de formatear?',
@@ -451,12 +481,12 @@ export const SERVICES: ServiceItem[] = [
       {
         question: '¿Y si el disco tiene una avería mecánica?',
         answer:
-          'Lo valoramos en el diagnóstico. Si necesita cámara limpia, gestionamos el envío a un laboratorio especializado y te informamos del presupuesto antes de seguir adelante.',
+          'Lo vemos en el diagnóstico. Si necesita cámara limpia, gestionamos el envío a un laboratorio especializado y te damos el presupuesto antes de seguir.',
       },
       {
         question: '¿Quién ve mis archivos durante la recuperación?',
         answer:
-          'Tratamos todo el contenido como confidencial: solo comprobamos que los archivos recuperados se abren correctamente antes de entregártelos.',
+          'Tratamos todo el contenido como confidencial. Solo comprobamos que los archivos recuperados se abren bien antes de entregártelos.',
       },
     ],
   },
@@ -560,14 +590,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
     summaryTip:
-      'Muchas viviendas y locales de Galapagar y la Sierra cuentan con canalizaciones interiores que permiten pasar cable de red sin obras visibles.',
+      'Muchas viviendas y locales de Galapagar y la Sierra tienen canalizaciones interiores que permiten pasar cable de red sin obras visibles.',
   },
   {
     slug: 'regla-copias-seguridad-3-2-1-pymes',
     title: 'La regla 3-2-1 para copias de seguridad: evita perder datos por ransomware o avería',
     seoTitle: 'Regla 3-2-1 de copias de seguridad para pymes y hogares',
     seoDescription:
-      'Guía práctica para aplicar copias de seguridad 3-2-1 en pymes, autónomos y hogares: respaldo local, nube externa y pruebas de restauración.',
+      'Guía práctica para aplicar copias de seguridad 3-2-1 en pymes, autónomos y hogares: copia local, nube externa y pruebas de restauración.',
     topic: 'Seguridad',
     publishedDate: '26 nov 2026',
     isoDate: '2026-11-26',
@@ -575,7 +605,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Nube y copias de seguridad',
     excerpt:
-      'Tener un disco duro externo enchufado permanentemente al ordenador no te protege frente a un cifrado por ransomware ni frente a una subida de tensión. Así se estructura un respaldo seguro.',
+      'Tener un disco duro externo enchufado permanentemente al ordenador no te protege frente a un cifrado por ransomware ni frente a una subida de tensión. Así se organiza una copia de seguridad fiable.',
     difficulty: 'Intermedio',
     relatedServiceId: 'nube-copias-seguridad',
     relatedZoneSlugs: ['collado-villalba', 'colmenar-viejo-tres-cantos', 'madrid'],
@@ -586,7 +616,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Es el estándar práctico más sencillo para cualquier oficina, comercio o familia que quiera proteger sus documentos y facturación.',
         ],
         steps: [
-          '3 copias de tus datos importantes: el original y dos respaldos.',
+          '3 copias de tus datos importantes: el original y dos copias.',
           '2 soportes distintos: por ejemplo, disco/NAS local y almacenamiento en la nube.',
           '1 copia fuera del inmueble: en la nube cifrada o en una unidad externa guardada en otro lugar.',
         ],
@@ -598,9 +628,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
       },
       {
-        heading: 'Sincronización en la nube no es lo mismo que backup',
+        heading: 'Sincronización en la nube no es lo mismo que copia de seguridad',
         paragraphs: [
-          'Los discos en la nube sincronizan cambios al instante: si un equipo borra archivos por error o sufre un virus, la modificación puede copiarse también a la nube. Utiliza siempre copias con historial de versiones o respaldo independiente.',
+          'Los discos en la nube sincronizan cambios al instante: si un equipo borra archivos por error o sufre un virus, la modificación puede copiarse también a la nube. Utiliza siempre copias con historial de versiones o una copia independiente.',
         ],
       },
     ],
@@ -609,8 +639,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'solucionar-ordenador-no-enciende-windows',
-    title: 'Mi ordenador Windows no arranca o se queda en pantalla negra: checklist rápido',
-    seoTitle: 'Windows no arranca o pantalla negra: checklist rápido',
+    title: 'Mi ordenador Windows no arranca o se queda en pantalla negra: comprobaciones rápidas',
+    seoTitle: 'Windows no arranca o pantalla negra: comprobaciones rápidas',
     seoDescription:
       'Comprobaciones seguras cuando un PC o portátil no enciende o muestra pantalla negra tras actualizar Windows.',
     topic: 'Windows',
@@ -661,7 +691,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     title: 'Ventilador muy ruidoso y calor excesivo: cada cuánto limpiar tu portátil',
     seoTitle: 'Portátil ruidoso y caliente: cada cuánto limpiarlo',
     seoDescription:
-      'Por qué se sobrecalienta un portátil, qué temperaturas son habituales y cuándo conviene realizar limpieza interna y cambio de pasta térmica.',
+      'Por qué se sobrecalienta un portátil, qué temperaturas son habituales y cuándo conviene hacer limpieza interna y cambio de pasta térmica.',
     topic: 'Mantenimiento',
     publishedDate: '9 nov 2026',
     isoDate: '2026-11-09',
@@ -688,7 +718,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         steps: [
           'Apoya siempre el portátil sobre superficies firmes y despejadas.',
           'Revisa que las salidas de aire laterales o traseras no queden tapadas.',
-          'Realiza mantenimiento interno cada 18 – 24 meses si notas ruido creciente.',
+          'Haz mantenimiento interno cada 18 – 24 meses si notas ruido creciente.',
         ],
       },
     ],
@@ -741,35 +771,35 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-desplazamiento',
     audience: 'Ambos',
-    question: '¿Cobráis desplazamiento por acudir a domicilio en Galapagar y la Sierra?',
+    question: '¿Cobráis desplazamiento por ir a domicilio en Galapagar y la Sierra?',
     answer:
-      'No. En ID Sierra ofrecemos asistencia técnica in situ sin coste de desplazamiento dentro de Galapagar y nuestra área de servicio habitual en la Sierra Noroeste de Madrid.',
+      'No. Vamos a tu casa u oficina sin cobrar el desplazamiento en Galapagar y en nuestra zona habitual de la Sierra Noroeste de Madrid.',
   },
   {
     id: 'faq-remoto',
     audience: 'Ambos',
     question: '¿Cómo funciona vuestro soporte técnico remoto con Splashtop?',
     answer:
-      'Si la incidencia es de software, correo, impresoras o configuración, llámanos o escríbenos por WhatsApp al 616 99 17 41. Abre Splashtop SOS, pásanos el código temporal de 9 dígitos y resolvemos el problema viendo tu pantalla con total seguridad.',
+      'Si el fallo es de software, correo, impresoras o configuración, llámanos o escríbenos por WhatsApp al 616 99 17 41. Abres Splashtop SOS, nos pasas el código temporal de 9 dígitos y lo arreglamos viendo tu pantalla. Solo nos conectamos mientras tú lo autorizas.',
   },
   {
     id: 'faq-findes',
     audience: 'Empresa',
-    question: '¿Tenéis disponibilidad los fines de semana para urgencias o empresas?',
+    question: '¿Atendéis urgencias en fin de semana?',
     answer:
-      'Sí. Ofrecemos atención y soporte prioritario con disponibilidad los 7 días de la semana según necesidad, especialmente orientado a empresas, comercios y clientes con iguala de mantenimiento.',
+      'Sí. Fuera del horario de lunes a viernes, escríbenos por WhatsApp. Las empresas, comercios y clientes con plan de mantenimiento tienen soporte prioritario los 7 días, según lo que necesiten.',
   },
   {
     id: 'faq-municipios',
     audience: 'Ambos',
-    question: '¿En qué municipios de la Sierra y Madrid dais servicio presencial?',
+    question: '¿A qué municipios de la Sierra y Madrid vais a domicilio?',
     answer:
-      'Entre nuestros ejemplos más habituales están Galapagar, El Escorial, San Lorenzo de El Escorial, Collado Villalba, Torrelodones, Las Rozas, Majadahonda, Moralzarzal, Alpedrete, Guadarrama, Colmenar Viejo, Tres Cantos, Soto del Real, Buitrago del Lozoya y el eje norte / A-6 de Madrid capital. No obstante, también acudimos a urbanizaciones, pueblos cercanos y otros puntos de la Comunidad de Madrid, y atendemos cualquier ubicación en remoto con Splashtop SOS.',
+      'Vamos a menudo a Galapagar, El Escorial, San Lorenzo de El Escorial, Collado Villalba, Torrelodones, Las Rozas, Majadahonda, Moralzarzal, Alpedrete, Guadarrama, Colmenar Viejo, Tres Cantos, Soto del Real, Buitrago del Lozoya y la zona norte / A-6 de Madrid capital. También a urbanizaciones, pueblos cercanos y otros puntos de la Comunidad de Madrid. En remoto, con Splashtop SOS, atendemos desde cualquier sitio.',
   },
   {
     id: 'faq-venta',
     question: '¿Vendéis ordenadores y configuráis los equipos nuevos con mis datos?',
     answer:
-      'Sí. Asesoramos en la compra de ordenadores de sobremesa, portátiles, componentes y periféricos, y los entregamos listos para trabajar con tus programas, correo y archivos trasladados.',
+      'Sí. Te ayudamos a elegir ordenador de sobremesa, portátil, componentes o periféricos, y te lo entregamos listo para usar, con tus programas, correo y archivos ya pasados.',
   },
 ];

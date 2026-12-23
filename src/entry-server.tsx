@@ -46,7 +46,7 @@ export function getLlmsFullMarkdown(): string {
     `# ${BUSINESS_INFO.name} (${BUSINESS_INFO.brandFullName}) — Guía completa`,
     '',
     `> Web oficial: ${BUSINESS_INFO.domain}/`,
-    `> ${BUSINESS_INFO.tagline}. Más de 20 años de experiencia con sede en Galapagar (Madrid), asistencia presencial sin coste de desplazamiento local y soporte remoto en toda España mediante ${BUSINESS_INFO.remoteToolName}.`,
+    `> ${BUSINESS_INFO.tagline}. Más de 20 años de experiencia con sede en Galapagar (Madrid), asistencia presencial sin coste de desplazamiento local y soporte remoto en toda España con ${BUSINESS_INFO.remoteToolName}.`,
     '',
     '## Datos de contacto y horario',
     `- Nombre comercial: ${BUSINESS_INFO.brandFullName} / ${BUSINESS_INFO.name}`,
@@ -61,7 +61,7 @@ export function getLlmsFullMarkdown(): string {
     '## Cobertura geográfica',
     `Municipios prioritarios: ${GBP_PRIORITY_MUNICIPALITIES.join(', ')}.`,
     '',
-    '## Catálogo completo de servicios',
+    '## Todos los servicios',
   ];
 
   for (const service of SERVICES) {
@@ -84,7 +84,7 @@ export function getLlmsFullMarkdown(): string {
       `### ${zone.name} (${zone.region} · CP ${zone.postalCodes})`,
       `- URL: ${BUSINESS_INFO.domain}/zonas/${zone.slug}`,
       `- Desplazamiento: ${zone.travelNote} | Plazo habitual: ${zone.responseEstimate}`,
-      `- Localidades ejemplo: ${zone.includedTowns.join(', ')}`,
+      `- Ejemplos: ${zone.includedTowns.join(', ')}`,
       `- Contexto: ${zone.localContext}`,
       ''
     );

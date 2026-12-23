@@ -15,45 +15,45 @@ const SYMPTOMS = [
     serviceId: 'reparacion-mantenimiento',
     clientType: 'Particular' as const,
     badge: '24 – 48 h · Presupuesto previo',
-    channel: 'Taller en Galapagar o recogida sin coste local',
+    channel: 'Lo recogemos en tu casa sin coste o lo traes al taller',
     summary:
-      'Clonamos tu disco actual a un SSD NVMe y ampliamos RAM conservando tus documentos, fotos, correo y certificados digitales sin reinstalar desde cero.',
+      'Pasamos tu disco a un SSD y ampliamos la memoria. Conservas documentos, fotos, correo y certificados, sin reinstalar desde cero.',
   },
   {
     id: 'No enciende',
     serviceId: 'reparacion-mantenimiento',
     clientType: 'Particular' as const,
-    badge: '24 – 72 h · Diagnóstico en banco',
-    channel: 'Revisión de placa, fuente o fallo tras actualización',
+    badge: '24 – 72 h · Diagnóstico en taller',
+    channel: 'Placa, fuente o fallo tras una actualización',
     summary:
-      'Diagnosticamos alimentación, memoria y arranque antes de sustituir piezas. Si no compensa reparar frente a un equipo nuevo o reacondicionado, te lo indicamos.',
+      'Revisamos alimentación, memoria y arranque antes de cambiar piezas. Si sale más a cuenta un equipo nuevo o reacondicionado, te lo decimos.',
   },
   {
     id: 'Wi-Fi débil',
     serviceId: 'redes-cableado-estructurado',
     clientType: 'Particular' as const,
-    badge: '1 – 2 jornadas · Estudio in situ',
-    channel: 'Puntos de acceso cableados Cat6 y Mesh sin zonas muertas',
+    badge: '1 – 2 jornadas · Estudio en tu casa',
+    channel: 'Wi-Fi en toda la casa, sin zonas muertas',
     summary:
-      'Sustituimos repetidores de enchufe inestables por red cableada Ethernet o puntos de acceso integrados directamente con tu router de fibra actual.',
+      'Vamos a tu casa, vemos dónde falla la señal y cambiamos los repetidores de enchufe por puntos de acceso con cable, conectados a tu router de fibra.',
   },
   {
     id: 'Mantenimiento pyme',
     serviceId: 'igualas-mantenimiento',
     clientType: 'Empresa' as const,
     badge: 'Disponibilidad 7 días · Cuota a medida',
-    channel: 'Soporte remoto Splashtop SOS + presencial en oficina',
+    channel: 'En remoto con Splashtop SOS y en tu oficina',
     summary:
-      'Supervisión preventiva de equipos, servidores, copias de seguridad 3-2-1, TPV y teletrabajo VPN con trato directo con el técnico que conoce tu red.',
+      'Cuidamos equipos, servidores, copias de seguridad, TPV y VPN de teletrabajo. Hablas siempre con el técnico que conoce tu red.',
   },
   {
     id: 'Recuperar archivos',
     serviceId: 'recuperacion-avanzada-datos',
     clientType: 'Particular' as const,
-    badge: 'Diagnóstico sin escritura · Confidencial',
-    channel: 'HDD, SSD, USB y tarjetas dañadas o formateadas',
+    badge: 'Sin escribir en el disco · Confidencial',
+    channel: 'Discos, SSD, USB y tarjetas dañadas o formateadas',
     summary:
-      'Apaga el disco si hace ruido y evita reescribir encima. Evaluamos el fallo lógico mediante clonación segura sector a sector y coordinamos laboratorio si hay daño mecánico.',
+      'Si el disco hace ruido, apágalo y no guardes nada en él. Lo clonamos sector a sector para recuperar tus archivos y, si la avería es mecánica, lo enviamos a un laboratorio.',
   },
 ] as const;
 
@@ -72,12 +72,12 @@ export function HomeTriageCard({ onNavigate, onRequestService }: HomeTriageCardP
         id="soluciones-heading"
         className="mt-1 text-[22px] leading-[1.2] tracking-[-0.02em] font-bold"
       >
-        ¿Qué problema quieres resolver hoy?
+        ¿Qué necesitas arreglar?
       </h2>
 
       <div
         role="group"
-        aria-label="Seleccionar síntoma o necesidad informática"
+        aria-label="Elige el problema"
         className="mt-4 flex flex-wrap gap-2"
       >
         {SYMPTOMS.map((symptom) => {
@@ -136,11 +136,11 @@ export function HomeTriageCard({ onNavigate, onRequestService }: HomeTriageCardP
           onClick={() => onRequestService(matchedService, activeCase.clientType)}
           className={buttonClass({ kind: 'primary', size: 'md' })}
         >
-          <span>Consultar este caso</span>
+          <span>Pedir ayuda con esto</span>
           <ForwardArrow className="w-[18px] h-[18px]" />
         </button>
         <TextLink route={{ page: 'service', slug: matchedService.id }} onNavigate={onNavigate}>
-          Ver detalles del servicio
+          Ver el servicio
         </TextLink>
       </div>
     </div>

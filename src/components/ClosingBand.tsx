@@ -21,10 +21,10 @@ export function ClosingBand({ onNavigate }: ClosingBandProps) {
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-14 md:pt-24 pb-10 md:pb-14">
         <SectionHeader
           accent="dark"
-          label="Atención directa"
+          label="Contacto"
           id="contacto-heading"
-          title="Contacto y soporte remoto en Galapagar y la Sierra"
-          lead="Llámanos directamente o escríbenos por WhatsApp para concertar reparación, visita a domicilio sin coste de desplazamiento local o iniciar una sesión de soporte remoto."
+          title="¿Vamos a tu casa u oficina o lo vemos en remoto?"
+          lead="Llámanos o escríbenos por WhatsApp. Te decimos si podemos arreglarlo en remoto o si vamos a verlo, sin cobrar el desplazamiento en Galapagar y alrededores."
         />
         <div className="mt-10 flex flex-wrap gap-5">
           <a
@@ -54,8 +54,7 @@ export function ClosingBand({ onNavigate }: ClosingBandProps) {
               Escribir por WhatsApp
             </span>
             <span className="text-base leading-snug">
-              Puedes enviarnos una foto de la pantalla o error por WhatsApp y te orientamos al
-              momento.
+              Mándanos una foto de la pantalla o del error y te orientamos al momento.
             </span>
           </a>
           <a
@@ -73,13 +72,13 @@ export function ClosingBand({ onNavigate }: ClosingBandProps) {
               <OutwardArrow className="w-[22px] h-[22px]" />
             </span>
             <span className="text-base leading-snug text-[#CBD5E1]">
-              Código temporal de 9 dígitos bajo tu control.
+              Nos das un código de 9 dígitos y ves todo lo que hacemos.
             </span>
           </a>
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-base text-[#CBD5E1]">
           <address className="not-italic">
-            {BUSINESS_INFO.address} · {BUSINESS_INFO.cityLine} · atención en base con cita previa
+            {BUSINESS_INFO.address} · {BUSINESS_INFO.cityLine} · taller con cita previa
           </address>
           <TextLink route={{ page: 'contacto' }} onNavigate={onNavigate} tone="dark">
             Ver mapa, horario y correo

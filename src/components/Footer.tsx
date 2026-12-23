@@ -13,10 +13,10 @@ const HEADING = 'text-base font-bold text-white mb-2';
 
 const NAV_LINKS: { label: string; route: AppRoute }[] = [
   { label: 'Sobre nosotros', route: { page: 'about' } },
-  { label: 'Soporte para particulares', route: { page: 'particulares' } },
+  { label: 'Servicios para particulares', route: { page: 'particulares' } },
   { label: 'Mantenimiento para empresas', route: { page: 'empresas' } },
   { label: 'Todos los servicios', route: { page: 'services' } },
-  { label: 'Zonas de cobertura', route: { page: 'zones' } },
+  { label: 'Zonas a las que vamos', route: { page: 'zones' } },
   { label: 'Blog de soporte técnico', route: { page: 'blog' } },
   { label: 'Contacto y soporte remoto', route: { page: 'contacto' } },
 ];
@@ -33,8 +33,8 @@ export function Footer({ onNavigate }: FooterProps) {
           <div>
             <BrandLogo variant="dark" />
             <p className="mt-4 max-w-xs">
-              {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}): servicios informáticos y soporte
-              técnico con más de 20 años de experiencia en Galapagar, la Sierra y Madrid.
+              {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}): informático a domicilio y
+              soporte técnico en Galapagar, la Sierra y Madrid desde 2004.
             </p>
             <p className="mt-3 text-[#94A3B8]">
               {BUSINESS_INFO.hoursSummary}
@@ -74,7 +74,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div>
-            <h3 className={HEADING}>Contacto local</h3>
+            <h3 className={HEADING}>Contacto</h3>
             <p>{BUSINESS_INFO.address}</p>
             <p>{BUSINESS_INFO.cityLine}</p>
             <ul className="mt-2">
@@ -145,7 +145,7 @@ export function Footer({ onNavigate }: FooterProps) {
               >
                 Política de privacidad
               </AppLink>
-              <span>Desplazamiento gratuito local · Soporte 7 días</span>
+              <span>Desplazamiento gratis en la zona · Soporte 7 días</span>
             </div>
           </div>
         </div>

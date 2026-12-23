@@ -14,7 +14,7 @@ interface ZonesSectionProps {
 const CORRIDOR_GROUPS: { region: ZoneRegion; shortLabel: string }[] = [
   { region: 'Sierra Noroeste · A-6', shortLabel: 'Sierra Noroeste · A-6' },
   { region: 'Sierra Norte · M-607 / A-1', shortLabel: 'Sierra Norte · M-607 / A-1' },
-  { region: 'Madrid Capital · Eje Norte / A-6', shortLabel: 'Madrid Capital' },
+  { region: 'Madrid capital · zona norte / A-6', shortLabel: 'Madrid capital' },
 ];
 
 function ServiceAreaMap() {
@@ -22,7 +22,7 @@ function ServiceAreaMap() {
     <svg
       viewBox="0 0 560 300"
       role="img"
-      aria-label="Esquema de la zona de servicio: base en Galapagar y ejes A-6, M-607 y A-1 hasta Madrid"
+      aria-label="Esquema de la zona de servicio: taller en Galapagar y carreteras A-6, M-607 y A-1 hasta Madrid"
       className="hidden md:block w-full h-auto bg-white rounded-3xl"
     >
       <path d="M470 280 L250 150 L60 60" fill="none" stroke="#BFDBFE" strokeWidth="10" strokeLinecap="round" />
@@ -63,7 +63,7 @@ function ServiceAreaMap() {
         fontWeight="700"
         fill="#ffffff"
       >
-        Base · Galapagar
+        Taller · Galapagar
       </text>
     </svg>
   );
@@ -112,7 +112,7 @@ export function ZonesSection({ onNavigate }: ZonesSectionProps) {
             })}
           </div>
           <p className="mt-4 text-[15px] leading-relaxed text-[#334155]">
-            También atendemos urbanizaciones y localidades próximas como Parquelagos, La Navata,
+            También atendemos urbanizaciones y pueblos próximos como Parquelagos, La Navata,
             Colmenarejo, Valdemorillo, Becerril de la Sierra, Cercedilla, Miraflores de la Sierra,
             El Molar y Venturada.
           </p>

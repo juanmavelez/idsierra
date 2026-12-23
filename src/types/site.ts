@@ -2,8 +2,8 @@ export type ServiceCategory =
   | 'Todos'
   | 'Reparación'
   | 'Empresas'
-  | 'Redes y Seguridad'
-  | 'Datos y Nube';
+  | 'Redes y seguridad'
+  | 'Datos y nube';
 
 export type AudienceType = 'Particular' | 'Empresa' | 'Ambos';
 
@@ -86,7 +86,7 @@ export interface FaqItem {
 export type ZoneRegion =
   | 'Sierra Noroeste · A-6'
   | 'Sierra Norte · M-607 / A-1'
-  | 'Madrid Capital · Eje Norte / A-6';
+  | 'Madrid capital · zona norte / A-6';
 
 export interface ServiceZone {
   slug: string;

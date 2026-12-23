@@ -17,7 +17,7 @@ export function BlogIndexPageView({ onNavigate }: BlogIndexPageViewProps) {
         label="Guías técnicas del taller"
         headingId="blog-heading"
         title="Blog de soporte técnico"
-        lead="Guías paso a paso escritas por nuestro equipo técnico para resolver incidencias frecuentes de Windows, redes Wi-Fi, copias de seguridad y mantenimiento."
+        lead="Guías paso a paso escritas por nuestro equipo técnico para resolver problemas frecuentes de Windows, redes Wi-Fi, copias de seguridad y mantenimiento."
       />
       <BlogSection variant="full" onNavigate={onNavigate} />
     </>

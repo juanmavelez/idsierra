@@ -13,26 +13,26 @@ interface AudienceSectionProps {
 const SPECIALTY_LINKS = [
   {
     id: 'redes-cableado-estructurado',
-    title: 'Redes Wi-Fi y Cat6',
+    title: 'Wi-Fi y cableado',
     meta: 'Chalets · Oficinas',
     tone: 'bg-[#E0F2FE] text-[#0369A1]',
   },
   {
     id: 'recuperacion-avanzada-datos',
     title: 'Recuperación de datos',
-    meta: 'HDD · SSD · USB',
+    meta: 'Discos · SSD · USB',
     tone: 'bg-[#EFF6FF] text-[#1D4ED8]',
   },
   {
     id: 'equipos-reacondicionados-montaje-medida',
-    title: 'Equipos y montaje PC',
-    meta: 'Pro + a medida',
+    title: 'Ordenadores a medida',
+    meta: 'Reacondicionados y montaje',
     tone: 'bg-[#ECFDF5] text-[#047857]',
   },
   {
     id: 'nube-copias-seguridad',
-    title: 'Nube y Backup 3-2-1',
-    meta: 'Anti-ransomware',
+    title: 'Nube y copias de seguridad',
+    meta: 'Contra ransomware',
     tone: 'bg-[#F1F5F9] text-[#0F172A]',
   },
 ] as const;
@@ -45,11 +45,11 @@ export function AudienceSection({ onNavigate }: AudienceSectionProps) {
           className="mb-10"
           label="Para quién"
           id="perfil-heading"
-          title="Elige tu perfil de atención"
-          lead="Atención directa para hogar y teletrabajo o mantenimiento integral para empresas."
+          title="¿Es para casa o para tu empresa?"
+          lead="En casa arreglamos tu ordenador y tu Wi-Fi. En la empresa nos ocupamos del mantenimiento de todos los equipos."
           action={
             <TextLink route={{ page: 'services' }} onNavigate={onNavigate}>
-              Ver los {SERVICES.length} servicios completos
+              Ver los {SERVICES.length} servicios
             </TextLink>
           }
         />
@@ -66,11 +66,11 @@ export function AudienceSection({ onNavigate }: AudienceSectionProps) {
               <span className="text-base font-bold text-[#065F46]">Particulares y teletrabajo</span>
             </div>
             <h3 className="text-[28px] leading-[1.15] tracking-[-0.02em] font-bold">
-              Reparación de ordenadores, portátiles y Wi-Fi en casa
+              Reparación de ordenadores, portátiles y Wi-Fi a domicilio
             </h3>
             <p className="text-[17px] leading-relaxed text-[#334155]">
-              Soluciones rápidas para equipos lentos, fallos de arranque, limpieza térmica o mala
-              cobertura Wi-Fi en viviendas de varias plantas.
+              Vamos a tu casa cuando el ordenador va lento, no arranca o se calienta, o cuando el
+              Wi-Fi no llega a todas las plantas.
             </p>
             <ul className="flex flex-col gap-2.5 text-base leading-snug">
               <li className="flex gap-2.5">
@@ -87,7 +87,7 @@ export function AudienceSection({ onNavigate }: AudienceSectionProps) {
                   strokeWidth={2.6}
                   aria-hidden="true"
                 />
-                <span>Asistencia en domicilio o remota inmediata con Splashtop SOS</span>
+                <span>Si es un fallo de software, lo vemos en remoto al momento</span>
               </li>
             </ul>
             <div className="mt-auto pt-2.5 flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
@@ -96,10 +96,10 @@ export function AudienceSection({ onNavigate }: AudienceSectionProps) {
                 onNavigate={onNavigate}
                 className={buttonClass({ kind: 'nav', size: 'lg' })}
               >
-                <span>Entrar a servicios para particulares</span>
+                <span>Ver servicios para particulares</span>
                 <ForwardArrow />
               </AppLink>
-              <span className="text-[15px] font-bold text-[#065F46]">0 € desplazamiento local</span>
+              <span className="text-[15px] font-bold text-[#065F46]">0 € de desplazamiento en la zona</span>
             </div>
           </article>
 
@@ -114,11 +114,11 @@ export function AudienceSection({ onNavigate }: AudienceSectionProps) {
               <span className="text-base font-bold text-[#7DD3FC]">Empresas, comercios y pymes</span>
             </div>
             <h3 className="text-[28px] leading-[1.15] tracking-[-0.02em] font-bold">
-              Igualas de mantenimiento IT, cableado rack y backup 3-2-1
+              Mantenimiento informático, redes y copias de seguridad para tu empresa
             </h3>
             <p className="text-[17px] leading-relaxed text-[#CBD5E1]">
-              Un departamento informático externo de confianza para despachos, clínicas y oficinas de
-              la Sierra y Madrid, sin permanencias rígidas.
+              Tu departamento de informática sin tenerlo en plantilla, para despachos, clínicas y
+              oficinas de la Sierra y Madrid. Sin permanencias rígidas.
             </p>
             <ul className="flex flex-col gap-2.5 text-base leading-snug text-[#F1F5F9]">
               <li className="flex gap-2.5">
@@ -127,7 +127,7 @@ export function AudienceSection({ onNavigate }: AudienceSectionProps) {
                   strokeWidth={2.6}
                   aria-hidden="true"
                 />
-                <span>Mantenimiento preventivo de puestos, servidores, TPV y redes VPN</span>
+                <span>Revisamos ordenadores, servidores, TPV y VPN antes de que fallen</span>
               </li>
               <li className="flex gap-2.5">
                 <Check
@@ -144,11 +144,11 @@ export function AudienceSection({ onNavigate }: AudienceSectionProps) {
                 onNavigate={onNavigate}
                 className={buttonClass({ kind: 'nav', size: 'lg', onDark: true })}
               >
-                <span>Explorar soluciones para empresas</span>
+                <span>Ver servicios para empresas</span>
                 <ForwardArrow />
               </AppLink>
               <span className="text-[15px] font-bold text-[#7DD3FC]">
-                Soporte 7 días · in situ y remoto
+                7 días · en tu oficina y en remoto
               </span>
             </div>
           </article>

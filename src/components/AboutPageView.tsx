@@ -24,7 +24,7 @@ const COMMITMENTS = [
     tone: 'bg-[#ECFDF5] text-[#047857]',
     title: 'Tus archivos y privacidad a salvo',
     description:
-      'Respaldamos o clonamos tus documentos, fotos, correos y certificados digitales antes de intervenir el almacenamiento o reinstalar el sistema.',
+      'Copiamos o clonamos tus documentos, fotos, correos y certificados digitales antes de tocar el disco o reinstalar el sistema.',
   },
   {
     icon: Phone,
@@ -38,21 +38,21 @@ const COMMITMENTS = [
 const WORK_MODES = [
   {
     icon: Home,
-    title: 'En tu domicilio u oficina (0 € desplazamiento local)',
+    title: 'En tu casa u oficina (0 € desplazamiento local)',
     description:
       'Nos desplazamos sin coste adicional en Galapagar y municipios cercanos de la Sierra para reparar equipos, configurar impresoras o mejorar el Wi-Fi en casa y negocio.',
   },
   {
     icon: MapPin,
-    title: 'En nuestra base de Galapagar (con cita previa)',
+    title: 'En nuestro taller de Galapagar (con cita previa)',
     description:
-      'Contamos con banco de taller para averías de placa base, fuentes, limpieza térmica interna, recuperación lógica de discos, equipos reacondicionados y montaje a medida.',
+      'Tenemos taller propio para averías de placa base, fuentes, limpieza térmica interna, recuperación lógica de discos, equipos reacondicionados y montaje a medida.',
   },
   {
     icon: Laptop,
     title: 'Asistencia remota segura con Splashtop SOS',
     description:
-      'Para errores de Windows, correo, copias de seguridad o lentitud de software, conectamos en minutos con tu autorización mediante código temporal de 9 dígitos.',
+      'Para errores de Windows, correo, copias de seguridad o lentitud de software, conectamos en minutos con tu autorización y un código temporal de 9 dígitos.',
   },
 ];
 
@@ -103,7 +103,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
             label="Nuestro compromiso"
             id="esperar-heading"
             title="Qué puedes esperar al dejarnos tu equipo"
-            lead="Cada reparación e iguala de mantenimiento sigue tres reglas sencillas para que tengas tranquilidad desde la primera llamada."
+            lead="Cada reparación y cada plan de mantenimiento sigue tres reglas sencillas para que tengas tranquilidad desde la primera llamada."
           />
           <div className="flex flex-wrap gap-6">
             {COMMITMENTS.map((item) => {
@@ -138,14 +138,14 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
             <SectionHeader
               label="Cómo trabajamos"
               id="formas-heading"
-              title="Tres formas de resolver tu incidencia"
+              title="Tres formas de resolver tu problema"
               lead="Elegimos contigo la vía más rápida y económica según se trate de un fallo físico, una red Wi-Fi o un error de software."
             />
             <div className="mt-8">
               <div className="text-[17px] font-bold">Cobertura principal</div>
               <p className="mt-1.5 text-base leading-relaxed text-[#334155]">
                 Galapagar, El Escorial, San Lorenzo, Collado Villalba, Torrelodones, Las Rozas,
-                Majadahonda, Moralzarzal, Colmenar Viejo, Tres Cantos y eje norte de Madrid.
+                Majadahonda, Moralzarzal, Colmenar Viejo, Tres Cantos y zona norte de Madrid.
               </p>
               <ul className="mt-2 flex flex-wrap gap-x-6">
                 {featuredZones.map((zone) => (
@@ -252,7 +252,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
                   <Building2 className="w-[26px] h-[26px]" strokeWidth={2} />
                 </span>
                 <h3 className="text-xl font-bold text-[#7DD3FC]">
-                  Mantenimiento IT para empresas y pymes
+                  Mantenimiento informático para empresas y pymes
                 </h3>
               </div>
               <ul className="flex flex-col gap-2.5 text-base leading-snug text-[#F1F5F9]">
@@ -262,7 +262,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
                     strokeWidth={2.6}
                     aria-hidden="true"
                   />
-                  <span>Igualas a medida, disponibilidad los 7 días y soporte remoto inmediato</span>
+                  <span>Planes a medida, disponibilidad los 7 días y soporte remoto inmediato</span>
                 </li>
                 <li className="flex gap-2.5">
                   <Check
@@ -279,7 +279,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
                   onNavigate={onNavigate}
                   className={buttonClass({ kind: 'nav', size: 'lg', onDark: true })}
                 >
-                  <span>Ver soluciones para empresas</span>
+                  <span>Ver servicios para empresas</span>
                   <ForwardArrow />
                 </AppLink>
               </div>

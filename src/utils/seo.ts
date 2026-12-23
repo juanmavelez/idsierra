@@ -6,7 +6,7 @@ import { buildPath } from './router';
 export const SITE_ORIGIN = 'https://www.idsierra.net';
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 const DEFAULT_OG_ALT =
-  'ID Sierra (Informática de la Sierra) – Reparación de ordenadores, redes Wi-Fi y soporte IT en Galapagar y Sierra de Madrid';
+  'ID Sierra (Informática de la Sierra) – Reparación de ordenadores, redes Wi-Fi y soporte informático en Galapagar y Sierra de Madrid';
 const ORG_ID = `${SITE_ORIGIN}/#organization`;
 const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 
@@ -42,7 +42,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
       'IDSIERRA',
     ],
     description:
-      'Informática de la Sierra (ID Sierra): empresa local de servicios informáticos y soporte técnico en Galapagar (Madrid) con más de 20 años de experiencia. Reparación de ordenadores, equipos reacondicionados y montaje a medida, recuperación de datos, redes Wi-Fi, cableado estructurado, nube e igualas de mantenimiento con soporte remoto por Splashtop SOS y desplazamiento gratuito local.',
+      'Informática de la Sierra (ID Sierra): empresa local de servicios informáticos y soporte técnico en Galapagar (Madrid) con más de 20 años de experiencia. Reparación de ordenadores, equipos reacondicionados y montaje a medida, recuperación de datos, redes Wi-Fi, cableado estructurado, nube y planes de mantenimiento con soporte remoto por Splashtop SOS y desplazamiento gratuito local.',
     url: `${SITE_ORIGIN}/`,
     foundingDate: BUSINESS_INFO.foundingDate,
     telephone: '+34616991741',
@@ -72,7 +72,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
     ],
     knowsAbout: [
       'Reparación de ordenadores y portátiles',
-      'Mantenimiento informático para empresas e igualas IT',
+      'Planes de mantenimiento informático para empresas (igualas)',
       'Soporte técnico remoto con Splashtop SOS',
       'Instalación de redes Wi-Fi y cableado estructurado',
       'Copias de seguridad y servicios en la nube',
@@ -115,7 +115,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Catálogo de servicios informáticos de ID Sierra',
+      name: 'Servicios informáticos de ID Sierra',
       itemListElement: SERVICES.map((service) => ({
         '@type': 'Offer',
         url: `${SITE_ORIGIN}/servicios/${service.id}`,
@@ -244,7 +244,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
 
     case 'empresas': {
       const description =
-        'Igualas de mantenimiento informático, redes, copias de seguridad 3-2-1 y soporte prioritario 7 días para pymes en Galapagar, Villalba, Las Rozas y Madrid.';
+        'Planes de mantenimiento informático, redes, copias de seguridad 3-2-1 y soporte prioritario 7 días para pymes en Galapagar, Villalba, Las Rozas y Madrid.';
       return {
         title: 'Mantenimiento informático para empresas | ID Sierra',
         description,
@@ -259,7 +259,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
             buildOrganizationJsonLd(),
             {
               '@type': 'Service',
-              name: 'Mantenimiento informático y soporte IT para empresas',
+              name: 'Mantenimiento y soporte informático para empresas',
               description,
               url: canonicalUrl,
               provider: { '@id': ORG_ID },
@@ -278,7 +278,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
 
     case 'services': {
       const description =
-        'Servicios informáticos de ID Sierra en Galapagar y Madrid: reparación de PC, igualas de mantenimiento, redes Wi-Fi, recuperación de datos y nube.';
+        'Servicios informáticos de ID Sierra en Galapagar y Madrid: reparación de PC, planes de mantenimiento, redes Wi-Fi, recuperación de datos y nube.';
       return {
         title: 'Servicios informáticos en Galapagar y Madrid | ID Sierra',
         description,
@@ -293,7 +293,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
             buildOrganizationJsonLd(),
             {
               '@type': 'CollectionPage',
-              name: 'Catálogo de servicios informáticos',
+              name: 'Servicios informáticos',
               description,
               url: canonicalUrl,
               inLanguage: 'es-ES',

@@ -101,7 +101,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             onNavigate={onNavigate}
             className={`hidden sm:inline-flex whitespace-nowrap ${buttonClass({ kind: 'primary', size: 'md' })}`}
           >
-            Pedir soporte
+            Pedir cita
           </AppLink>
 
           <button
@@ -143,7 +143,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               onClick={handleNavClick}
               className={`w-full ${buttonClass({ kind: 'primary', size: 'md' })}`}
             >
-              Pedir soporte
+              Pedir cita
             </AppLink>
           </div>
         </div>

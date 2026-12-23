@@ -206,7 +206,7 @@ export function BlogArticlePageView({
           {relatedZones.length > 0 && (
             <div className="mt-12 pt-8 border-t-2 border-[#E2E8F0]">
               <h2 className="text-xl font-bold text-[#0F172A]">
-                Zonas donde realizamos este servicio
+                Zonas donde damos este servicio
               </h2>
               <ul className="mt-2 flex flex-wrap gap-x-7">
                 {relatedZones.map((zone) => (
