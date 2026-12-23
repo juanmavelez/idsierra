@@ -6,7 +6,7 @@ import { buildPath } from './router';
 export const SITE_ORIGIN = 'https://www.idsierra.net';
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 const DEFAULT_OG_ALT =
-  'ID Sierra (Informática de la Sierra) – Reparación de ordenadores, redes Wi-Fi y soporte informático en Galapagar y Sierra de Madrid';
+  'ID Sierra (Informática de la Sierra): informático a domicilio y reparación de ordenadores en Galapagar y la Sierra de Madrid';
 const ORG_ID = `${SITE_ORIGIN}/#organization`;
 const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 
@@ -42,7 +42,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
       'IDSIERRA',
     ],
     description:
-      'Informática de la Sierra (ID Sierra): empresa local de servicios informáticos y soporte técnico en Galapagar (Madrid) con más de 20 años de experiencia. Reparación de ordenadores, equipos reacondicionados y montaje a medida, recuperación de datos, redes Wi-Fi, cableado estructurado, nube y planes de mantenimiento con soporte remoto por Splashtop SOS y desplazamiento gratuito local.',
+      'Informática de la Sierra (ID Sierra): informático a domicilio y soporte técnico en Galapagar (Madrid), con más de 20 años de experiencia. Vamos a casas y oficinas sin cobrar el desplazamiento en la zona. Reparación de ordenadores, redes Wi-Fi y cableado, copias de seguridad y nube, recuperación de datos, equipos reacondicionados y montaje a medida, y planes de mantenimiento para empresas, con soporte remoto por Splashtop SOS.',
     url: `${SITE_ORIGIN}/`,
     foundingDate: BUSINESS_INFO.foundingDate,
     telephone: '+34616991741',
@@ -71,6 +71,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
       { '@type': 'Country', name: 'España' },
     ],
     knowsAbout: [
+      'Informático a domicilio',
       'Reparación de ordenadores y portátiles',
       'Planes de mantenimiento informático para empresas (igualas)',
       'Soporte técnico remoto con Splashtop SOS',
@@ -139,7 +140,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
       return {
         title: 'Reparación de ordenadores en Galapagar y Sierra | ID Sierra',
         description:
-          'Reparación de ordenadores, mantenimiento informático para empresas, redes Wi-Fi y recuperación de datos en Galapagar y la Sierra de Madrid. Soporte remoto.',
+          'Informático a domicilio en Galapagar y la Sierra de Madrid. Reparación de ordenadores, Wi-Fi, recuperación de datos y mantenimiento para empresas.',
         canonicalUrl: `${SITE_ORIGIN}/`,
         robots: defaultRobots,
         ogType: 'website',
@@ -278,7 +279,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
 
     case 'services': {
       const description =
-        'Servicios informáticos de ID Sierra en Galapagar y Madrid: reparación de PC, planes de mantenimiento, redes Wi-Fi, recuperación de datos y nube.';
+        'Servicios informáticos a domicilio de ID Sierra en Galapagar y Madrid: reparación de PC, planes de mantenimiento, Wi-Fi, recuperación de datos y nube.';
       return {
         title: 'Servicios informáticos en Galapagar y Madrid | ID Sierra',
         description,
@@ -377,9 +378,9 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
 
     case 'zones': {
       const description =
-        'Zonas de cobertura de ID Sierra: Galapagar, Collado Villalba, El Escorial, Torrelodones, Las Rozas, Majadahonda, Tres Cantos, Sierra Norte y Madrid.';
+        'Zonas a las que va ID Sierra a domicilio: Galapagar, Villalba, El Escorial, Torrelodones, Las Rozas, Majadahonda, Tres Cantos, Sierra Norte y Madrid.';
       return {
-        title: 'Zonas de cobertura en la Sierra y Madrid | ID Sierra',
+        title: 'Zonas de servicio a domicilio: Sierra y Madrid | ID Sierra',
         description,
         canonicalUrl,
         robots: defaultRobots,
@@ -392,7 +393,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
             buildOrganizationJsonLd(),
             {
               '@type': 'CollectionPage',
-              name: 'Zonas de cobertura de ID Sierra',
+              name: 'Zonas a las que va ID Sierra',
               description,
               url: canonicalUrl,
               inLanguage: 'es-ES',
@@ -436,7 +437,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
             {
               '@type': 'Service',
               name: zone.h1,
-              serviceType: 'Reparación de ordenadores y soporte técnico informático',
+              serviceType: 'Reparación de ordenadores y soporte informático a domicilio',
               description: zone.seoDescription,
               url: zoneUrl,
               provider: { '@id': ORG_ID },
@@ -496,7 +497,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/` },
-                { '@type': 'ListItem', position: 2, name: 'Blog técnico', item: canonicalUrl },
+                { '@type': 'ListItem', position: 2, name: 'Blog', item: canonicalUrl },
               ],
             },
           ],
@@ -541,7 +542,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
                 {
                   '@type': 'ListItem',
                   position: 2,
-                  name: 'Blog técnico',
+                  name: 'Blog',
                   item: `${SITE_ORIGIN}/blog`,
                 },
                 { '@type': 'ListItem', position: 3, name: article.title, item: articleUrl },
@@ -553,7 +554,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
     }
 
     case 'contacto': {
-      const description = `Contacta con ID Sierra en Galapagar: tel. ${BUSINESS_INFO.phoneDisplay} o ${BUSINESS_INFO.email}. Asistencia a domicilio, soporte remoto y presupuesto para empresas.`;
+      const description = `Llama a ID Sierra en Galapagar: ${BUSINESS_INFO.phoneDisplay} o ${BUSINESS_INFO.email}. Pide una visita a domicilio, soporte remoto o un presupuesto para tu empresa.`;
       return {
         title: 'Contacto y soporte remoto en Galapagar | ID Sierra',
         description,

@@ -30,6 +30,7 @@ Feeds **Google Search** and **Gemini**.
 1. Open **Indexación → Sitemaps** and submit `https://www.idsierra.net/sitemap.xml` (verify discovered URL count matches `public/sitemap.xml` and status is **Correcto**).
 2. Use **Inspección de URLs** at the top and click **Solicitar indexación** on key pages:
    - `https://www.idsierra.net/`
+   - `https://www.idsierra.net/servicios/soporte-in-situ-remoto`
    - `https://www.idsierra.net/servicios/reparacion-mantenimiento`
    - `https://www.idsierra.net/servicios/igualas-mantenimiento`
    - `https://www.idsierra.net/zonas/galapagar`

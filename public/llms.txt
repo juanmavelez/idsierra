@@ -1,6 +1,6 @@
 # ID Sierra (Informática de la Sierra)
 
-> Empresa local de servicios informáticos y soporte técnico con sede en Galapagar (Madrid, España) y más de 20 años de experiencia. Web oficial: https://www.idsierra.net/. Reparación de ordenadores, planes de mantenimiento para pymes, redes Wi-Fi y cableado estructurado, nube y copias de seguridad, recuperación avanzada de datos, equipos reacondicionados y montaje de PC a medida. Asistencia a domicilio sin coste de desplazamiento local y soporte remoto seguro con Splashtop SOS.
+> Informático a domicilio y soporte técnico con taller en Galapagar (Madrid, España) y más de 20 años de experiencia. Web oficial: https://www.idsierra.net/. Va a casas y oficinas sin cobrar el desplazamiento en Galapagar y alrededores, y atiende en remoto con Splashtop SOS. Reparación de ordenadores, planes de mantenimiento para pymes, redes Wi-Fi y cableado estructurado, nube y copias de seguridad, recuperación avanzada de datos, equipos reacondicionados y montaje de PC a medida.
 
 Versión completa y detallada de servicios, FAQs y zonas: https://www.idsierra.net/llms-full.txt
 
@@ -9,7 +9,7 @@ Versión completa y detallada de servicios, FAQs y zonas: https://www.idsierra.n
 - Web oficial: https://www.idsierra.net/
 - Dirección: Calle Ónice, 24, Bajo, 28260 Galapagar, Madrid, España
 - Teléfono principal y WhatsApp: +34 616 99 17 41 (https://wa.me/34616991741)
-- Teléfono fijo de soporte: +34 91 858 82 04
+- Teléfono fijo: +34 91 858 82 04
 - Otro móvil: +34 690 82 84 20
 - Correo de soporte técnico: soporte@idsierra.net
 - Correo directo: juanpvelez@idsierra.net
@@ -17,10 +17,10 @@ Versión completa y detallada de servicios, FAQs y zonas: https://www.idsierra.n
 - Ficha en Google Maps: https://www.google.com/maps/place/Inform%C3%A1tica+de+la+Sierra/@40.6075118,-4.0337597,17z/data=!3m1!4b1!4m6!3m5!1s0xd4175f266e7a149:0x70aa6166bc56a47c!8m2!3d40.6075078!4d-4.0311901!16s%2Fg%2F11stghsh2t
 - Herramienta de soporte remoto: Splashtop SOS (https://sos.splashtop.eu), con código temporal de 9 dígitos.
 
-## Cobertura geográfica (abierta, sin límite cerrado)
-Taller en Galapagar (Sierra Noroeste de Madrid). Atendemos presencialmente toda la Sierra Noroeste, Sierra Norte, la zona norte / A-6 de Madrid capital y pueblos cercanos de la Comunidad de Madrid; además, resolvemos problemas de software en toda España con Splashtop SOS.
+## Zonas a las que vamos (lista abierta)
+Taller en Galapagar (Sierra Noroeste de Madrid). Vamos a casas y oficinas de toda la Sierra Noroeste, la Sierra Norte, la zona norte / A-6 de Madrid capital y pueblos cercanos de la Comunidad de Madrid. Los problemas de software los resolvemos en remoto en toda España con Splashtop SOS.
 
-Ejemplos de municipios y zonas atendidas con frecuencia:
+Municipios y zonas a los que vamos a menudo:
 - Galapagar, Colmenarejo, Valdemorillo y urbanizaciones cercanas
 - El Escorial y San Lorenzo de El Escorial
 - Collado Villalba, Moralzarzal, Alpedrete, Guadarrama, Cercedilla y Becerril de la Sierra
@@ -34,7 +34,7 @@ Ejemplos de municipios y zonas atendidas con frecuencia:
 - Servicios para particulares: https://www.idsierra.net/particulares
 - Mantenimiento para empresas: https://www.idsierra.net/empresas
 - Todos los servicios: https://www.idsierra.net/servicios
-- Zonas de cobertura: https://www.idsierra.net/zonas
+- Zonas a las que vamos: https://www.idsierra.net/zonas
 - Blog de soporte técnico: https://www.idsierra.net/blog
 - Contacto y soporte remoto: https://www.idsierra.net/contacto
 
@@ -57,7 +57,7 @@ Ejemplos de municipios y zonas atendidas con frecuencia:
 - Mantenimiento térmico y limpieza interna de portátiles: https://www.idsierra.net/blog/mantenimiento-termico-portatil-sobrecalentamiento
 - Cómo detectar phishing y facturas falsas en pymes: https://www.idsierra.net/blog/detectar-phishing-facturas-falsas-pymes
 
-## Ejemplos de páginas por zona
+## Páginas por zona
 - https://www.idsierra.net/zonas/galapagar
 - https://www.idsierra.net/zonas/el-escorial-san-lorenzo
 - https://www.idsierra.net/zonas/collado-villalba

@@ -46,7 +46,7 @@ export function getLlmsFullMarkdown(): string {
     `# ${BUSINESS_INFO.name} (${BUSINESS_INFO.brandFullName}) — Guía completa`,
     '',
     `> Web oficial: ${BUSINESS_INFO.domain}/`,
-    `> ${BUSINESS_INFO.tagline}. Más de 20 años de experiencia con sede en Galapagar (Madrid), asistencia presencial sin coste de desplazamiento local y soporte remoto en toda España con ${BUSINESS_INFO.remoteToolName}.`,
+    `> ${BUSINESS_INFO.tagline}. Más de 20 años de experiencia, con taller en Galapagar (Madrid). Vamos a casas y oficinas sin cobrar el desplazamiento en la zona y damos soporte remoto en toda España con ${BUSINESS_INFO.remoteToolName}.`,
     '',
     '## Datos de contacto y horario',
     `- Nombre comercial: ${BUSINESS_INFO.brandFullName} / ${BUSINESS_INFO.name}`,
@@ -58,8 +58,8 @@ export function getLlmsFullMarkdown(): string {
     `- Horario: ${BUSINESS_INFO.hoursSummary}. ${BUSINESS_INFO.weekendHoursNote}.`,
     `- Herramienta de soporte remoto: ${BUSINESS_INFO.remoteToolName} (${BUSINESS_INFO.remoteToolUrl})`,
     '',
-    '## Cobertura geográfica',
-    `Municipios prioritarios: ${GBP_PRIORITY_MUNICIPALITIES.join(', ')}.`,
+    '## Zonas a las que vamos',
+    `Municipios a los que vamos a menudo: ${GBP_PRIORITY_MUNICIPALITIES.join(', ')}.`,
     '',
     '## Todos los servicios',
   ];
@@ -69,7 +69,7 @@ export function getLlmsFullMarkdown(): string {
       `### ${service.number} ${service.title}`,
       `- URL: ${BUSINESS_INFO.domain}/servicios/${service.id}`,
       `- Categoría: ${service.category} | Público: ${service.audience}`,
-      `- Tarifa: ${service.priceLabel} (${service.priceNote}) | Plazo: ${service.turnaround} | Garantía: ${service.warranty}`,
+      `- Precio: ${service.priceLabel} (${service.priceNote}) | Plazo: ${service.turnaround} | Garantía: ${service.warranty}`,
       `- Resumen: ${service.fullDescription}`,
       `- Incluye:`,
       ...service.includes.map((item) => `  - ${item}`),
@@ -78,7 +78,7 @@ export function getLlmsFullMarkdown(): string {
     );
   }
 
-  lines.push('## Zonas de cobertura detalladas');
+  lines.push('## Zonas a las que vamos, una a una');
   for (const zone of SERVICE_ZONES) {
     lines.push(
       `### ${zone.name} (${zone.region} · CP ${zone.postalCodes})`,
