@@ -74,7 +74,7 @@ export default function App({ initialRoute }: AppProps) {
   ) => {
     setContactIntent({
       label: service.title,
-      message: `Hola ID Sierra, soy ${clientType.toLowerCase()} y necesito ayuda con: ${service.title}.`,
+      message: `Hola, ID Sierra. ${clientType === 'Empresa' ? 'Somos una empresa y necesitamos' : 'Soy particular y necesito'} ayuda con: ${service.title}.`,
     });
     navigate({ page: 'contacto' });
   };

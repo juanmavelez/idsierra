@@ -35,16 +35,16 @@ export function AudiencePageView({
 
   const highlights = isHome
     ? [
-        'Desplazamiento gratuito en Galapagar y municipios cercanos de la Sierra',
-        'Conservación de tus fotos, documentos y certificados en cada reparación',
-        'Asistencia remota rápida para lentitud, correo, virus e impresoras',
-        'Presupuesto claro antes de cambiar ninguna pieza',
+        'Vamos a tu casa sin cobrar el desplazamiento en Galapagar y pueblos cercanos de la Sierra',
+        'Conservas tus fotos, documentos y certificados en cada reparación',
+        'Arreglamos en remoto la lentitud, el correo, los virus y las impresoras',
+        'Te damos el presupuesto antes de cambiar ninguna pieza',
       ]
     : [
-        'Planes de mantenimiento informático adaptados al número real de puestos',
-        'Disponibilidad los 7 días según necesidad para urgencias de negocio',
-        'Copias de seguridad 3-2-1, protección ransomware y correo profesional',
-        'Cableado estructurado, redes Wi-Fi y VPN para oficinas y teletrabajo',
+        'Un plan de mantenimiento ajustado a los puestos que tienes de verdad',
+        'Urgencias atendidas los 7 días si tu negocio lo necesita',
+        'Copias de seguridad 3-2-1, protección contra ransomware y correo profesional',
+        'Cableado, Wi-Fi y VPN para la oficina y el teletrabajo',
       ];
 
   return (
@@ -61,18 +61,18 @@ export function AudiencePageView({
         tileClass={isHome ? 'bg-[#047857]' : 'bg-[#2563EB]'}
         label={
           isHome
-            ? 'Hogar y teletrabajo · Sierra Norte, Noroeste y Madrid'
+            ? 'Casa y teletrabajo · Sierra Norte, Noroeste y Madrid'
             : 'Pymes, comercios y autónomos · Sierra Norte, Noroeste y Madrid'
         }
         title={
           isHome
-            ? 'Reparación de ordenadores e informática a domicilio'
+            ? 'Reparación de ordenadores y portátiles a domicilio'
             : 'Mantenimiento y soporte informático para empresas'
         }
         lead={
           isHome
-            ? 'Arreglamos tu portátil o PC de sobremesa, mejoramos el Wi-Fi de casa y te ayudamos a recuperar fluidez sin desplazamientos ni esperas.'
-            : 'Mantenemos tus equipos, servidores, redes y copias de seguridad bajo control con trato directo, soporte remoto ágil y atención presencial.'
+            ? 'Vamos a tu casa, arreglamos el portátil o el ordenador de sobremesa y mejoramos el Wi-Fi. Tú no tienes que desplazarte ni esperar.'
+            : 'Nos ocupamos de los ordenadores, los servidores, la red y las copias de seguridad de tu empresa. Hablas directamente con el técnico, que te atiende en remoto o va a tu oficina.'
         }
         actions={
           <>
@@ -82,7 +82,7 @@ export function AudiencePageView({
               className={buttonClass({ kind: 'primary', size: 'lg' })}
             >
               <span>
-                {isHome ? 'Pedir reparación a domicilio' : 'Pedir propuesta para empresa'}
+                {isHome ? 'Pedir visita a domicilio' : 'Pedir una propuesta'}
               </span>
               <ForwardArrow />
             </AppLink>
@@ -93,7 +93,7 @@ export function AudiencePageView({
         aside={
           <div className="bg-white text-[#0F172A] rounded-3xl p-7 sm:p-8 shadow-[0_18px_40px_rgba(30,64,175,0.14)]">
             <h2 className="text-lg font-bold">
-              {isHome ? 'Por qué nos llaman particulares' : 'Ventajas para tu negocio'}
+              {isHome ? 'Por qué nos llaman' : 'Qué gana tu negocio'}
             </h2>
             <ul className="mt-4 flex flex-col gap-3.5">
               {highlights.map((item) => (
@@ -118,7 +118,7 @@ export function AudiencePageView({
             accent={isHome ? 'green' : 'blue'}
             label="Qué hacemos"
             id="servicios-audiencia-heading"
-            title={isHome ? 'Servicios recomendados para tu hogar' : 'Servicios clave para tu empresa'}
+            title={isHome ? 'Servicios para tu casa' : 'Servicios para tu empresa'}
             action={
               <TextLink route={{ page: isHome ? 'empresas' : 'particulares' }} onNavigate={onNavigate}>
                 {isHome ? 'Ver servicios para empresas' : 'Ver servicios para particulares'}
@@ -161,10 +161,10 @@ export function AudiencePageView({
           <SectionHeader
             className="mb-8"
             accent="green"
-            label="Dónde atendemos"
+            label="A dónde vamos"
             id="zonas-audiencia-heading"
-            title="Selecciona tu zona de servicio"
-            lead="Consulta tiempos habituales, acceso y preguntas frecuentes de cada zona."
+            title="Elige tu zona"
+            lead="Mira cuánto solemos tardar en llegar y las preguntas frecuentes de cada zona."
           />
           <ul className="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-2">
             {SERVICE_ZONES.map((zone) => (
@@ -195,7 +195,7 @@ export function AudiencePageView({
       <section aria-labelledby="dudas-heading" className="bg-white">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-24 flex flex-wrap items-start gap-x-16 gap-y-10">
           <div className="flex-[1_1_280px] min-w-0">
-            <SectionHeader label="Respuestas claras" id="dudas-heading" title="Dudas frecuentes" />
+            <SectionHeader label="Antes de llamar" id="dudas-heading" title="Preguntas frecuentes" />
             <TextLink route={{ page: 'home' }} onNavigate={onNavigate} className="mt-4">
               Volver al inicio
             </TextLink>

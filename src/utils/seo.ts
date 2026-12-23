@@ -210,9 +210,9 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
 
     case 'particulares': {
       const description =
-        'Informático a domicilio en Galapagar, El Escorial, Villalba, Torrelodones y Madrid Norte. Reparación de PC y portátiles, cambio a SSD, virus y Wi-Fi en casa.';
+        'Informático a domicilio en Galapagar, El Escorial, Villalba, Torrelodones y Madrid norte. Reparamos PC y portátiles, quitamos virus y arreglamos el Wi-Fi.';
       return {
-        title: 'Reparación de ordenadores para particulares | ID Sierra',
+        title: 'Reparación de ordenadores a domicilio | ID Sierra',
         description,
         canonicalUrl,
         robots: defaultRobots,
@@ -225,7 +225,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
             buildOrganizationJsonLd(),
             {
               '@type': 'Service',
-              name: 'Reparación de ordenadores e informática a domicilio para particulares',
+              name: 'Reparación de ordenadores y portátiles a domicilio para particulares',
               description,
               url: canonicalUrl,
               provider: { '@id': ORG_ID },

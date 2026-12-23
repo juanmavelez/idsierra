@@ -21,22 +21,22 @@ const SEAT_TIERS: {
     id: 'small',
     label: '1 – 4 puestos',
     sublabel: 'Despachos, clínicas pequeñas y autónomos',
-    remoteSla: 'Remoto < 2 h laborables',
-    onsiteCadence: 'Visitas a tu oficina bajo demanda sin cargo en zona habitual',
+    remoteSla: 'Te atendemos en remoto en menos de 2 h laborables',
+    onsiteCadence: 'Vamos a tu oficina cuando lo necesites, sin cargo en la zona habitual',
   },
   {
     id: 'medium',
     label: '5 – 12 puestos',
     sublabel: 'Pymes y oficinas que comparten red y archivos',
-    remoteSla: 'Remoto prioritario < 1 h',
-    onsiteCadence: 'Revisión preventiva mensual programada en oficina',
+    remoteSla: 'Soporte remoto prioritario en menos de 1 h',
+    onsiteCadence: 'Revisión preventiva cada mes en tu oficina',
   },
   {
     id: 'large',
     label: '13 – 25+ puestos',
-    sublabel: 'Empresas con varias áreas o sedes en la Sierra',
-    remoteSla: 'Canal directo prioritario < 45 min',
-    onsiteCadence: 'Mantenimiento quincenal + inventario y renovación planificada',
+    sublabel: 'Empresas con varios departamentos o sedes en la Sierra',
+    remoteSla: 'Línea directa prioritaria: respuesta en menos de 45 min',
+    onsiteCadence: 'Mantenimiento cada 15 días, inventario y renovación de equipos planificada',
   },
 ];
 
@@ -57,32 +57,32 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
         : 'Plan Completo';
 
   const selectedAddons = [
-    includeNasBackup && 'Servidor / NAS + Copia 3-2-1 verificada',
-    includeWeekend && 'Cobertura extendida 7 días',
-    includeNetworkVpn && 'Wi-Fi profesional + VPN teletrabajo',
+    includeNasBackup && 'Servidor o NAS con copia de seguridad 3-2-1 verificada',
+    includeWeekend && 'Cobertura los 7 días',
+    includeNetworkVpn && 'Wi-Fi profesional y VPN para teletrabajo',
   ].filter((item): item is string => Boolean(item));
 
   const deliverables = [
     activeTier.remoteSla,
     activeTier.onsiteCadence,
     includeNasBackup
-      ? 'Supervisión mensual de copias 3-2-1 y prueba real de restauración'
-      : 'Asesoramiento de copias locales y continuidad por puesto',
+      ? 'Revisamos cada mes las copias 3-2-1 y probamos que se pueden restaurar'
+      : 'Te aconsejamos sobre las copias locales de cada puesto',
     includeNetworkVpn
-      ? 'Gestión de router profesional, firewall, VLAN invitados y VPN'
-      : 'Revisión básica de conectividad y puesto de red',
+      ? 'Gestionamos el router profesional, el firewall, la red de invitados y la VPN'
+      : 'Revisión básica de la conexión y de la red de cada puesto',
     includeWeekend
-      ? 'Atención urgente 7 días por teléfono y WhatsApp para negocios que abren en fin de semana'
-      : 'Horario base L–V 08:30–20:30 con urgencias por WhatsApp',
+      ? 'Urgencias los 7 días por teléfono y WhatsApp, para negocios que abren en fin de semana'
+      : 'Horario base de lunes a viernes, 08:30 – 20:30, con urgencias por WhatsApp',
   ];
 
   const customMessage = [
-    `Hola ID Sierra, queremos valorar un plan de mantenimiento informático para empresa (${planTitle}).`,
+    `Hola, ID Sierra. Queremos un plan de mantenimiento informático para nuestra empresa (${planTitle}).`,
     `• Tamaño: ${activeTier.label}`,
     selectedAddons.length > 0
-      ? `• Alcance adicional: ${selectedAddons.join('; ')}`
-      : '• Alcance adicional: mantenimiento base de puestos y software',
-    '¿Podemos revisar el parque de equipos para darnos presupuesto cerrado?',
+      ? `• También necesitamos: ${selectedAddons.join('; ')}`
+      : '• Solo el mantenimiento básico de los puestos y los programas',
+    '¿Podéis revisar nuestros equipos y darnos un presupuesto cerrado?',
   ].join('\n');
 
   const whatsappUrl = `https://wa.me/34616991741?text=${encodeURIComponent(customMessage)}`;
@@ -91,16 +91,16 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
     <div>
       <SectionHeader
         className="mb-10"
-        label="Configurador orientativo del plan de mantenimiento"
-        title="Calcula el alcance de soporte para tu empresa"
-        lead="Selecciona el tamaño de tu equipo y las capas críticas de infraestructura para recibir una propuesta transparente sin servicios innecesarios."
+        label="Plan de mantenimiento · cálculo orientativo"
+        title="Mira qué plan encaja con tu empresa"
+        lead="Dinos cuántos puestos tienes y qué necesitas cubrir. Te mandamos una propuesta clara, sin servicios que no vayas a usar."
       />
 
       <div className="flex flex-wrap items-start gap-x-10 gap-y-8">
         <div className="flex-[1.3_1_420px] min-w-0 space-y-8">
           <fieldset className="space-y-3">
             <legend className="text-[17px] font-bold text-[#0F172A]">
-              1. Número de puestos de trabajo (PC / portátiles)
+              1. Puestos de trabajo (ordenadores y portátiles)
             </legend>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               {SEAT_TIERS.map((tier) => {
@@ -145,7 +145,7 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
 
           <fieldset className="space-y-3">
             <legend className="text-[17px] font-bold text-[#0F172A]">
-              2. Infraestructura y horario
+              2. Qué quieres cubrir
             </legend>
             <div className="space-y-2.5 pt-1">
               {[
@@ -153,19 +153,19 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
                   id: `${baseId}-nas`,
                   checked: includeNasBackup,
                   set: setIncludeNasBackup,
-                  text: 'Servidor local / NAS y copia 3-2-1 antiransomware verificada',
+                  text: 'Servidor o NAS y copia de seguridad 3-2-1 verificada contra ransomware',
                 },
                 {
                   id: `${baseId}-net`,
                   checked: includeNetworkVpn,
                   set: setIncludeNetworkVpn,
-                  text: 'Gestión de red Wi-Fi corporativa, VLAN invitados y VPN teletrabajo',
+                  text: 'Wi-Fi de la oficina, red de invitados y VPN para teletrabajar',
                 },
                 {
                   id: `${baseId}-weekend`,
                   checked: includeWeekend,
                   set: setIncludeWeekend,
-                  text: 'Disponibilidad extendida 7 días (comercios, clínicas y hostelería)',
+                  text: 'Atención los 7 días (comercios, clínicas y hostelería)',
                 },
               ].map((option) => (
                 <label
@@ -195,12 +195,12 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
             aria-live="polite"
             className="pb-5 border-b-2 border-[#E2E8F0] space-y-1"
           >
-            <div className="text-[15px] font-bold text-[#1D4ED8]">Alcance recomendado</div>
+            <div className="text-[15px] font-bold text-[#1D4ED8]">Plan recomendado</div>
             <h3 className="text-2xl leading-tight tracking-[-0.015em] font-extrabold text-[#0F172A]">
               {planTitle}
             </h3>
             <p className="text-[15px] text-[#475569]">
-              {activeTier.label} · Presupuesto mensual cerrado tras breve inventario inicial
+              {activeTier.label} · Cuota mensual cerrada tras una revisión inicial de tus equipos
             </p>
           </div>
 
@@ -228,7 +228,7 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
               }
               className={`w-full ${buttonClass({ kind: 'primary', size: 'lg' })}`}
             >
-              <span>Pedir propuesta con esta configuración</span>
+              <span>Pedir propuesta de este plan</span>
               <ForwardArrow />
             </button>
             <WhatsAppButton href={whatsappUrl} className="w-full">
