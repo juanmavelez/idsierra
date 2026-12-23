@@ -21,6 +21,17 @@ export interface RouteSeoData {
   jsonLd: Record<string, unknown>;
 }
 
+function toMadridIso(date: string): string {
+  const offset = new Intl.DateTimeFormat('en', {
+    timeZone: 'Europe/Madrid',
+    timeZoneName: 'longOffset',
+  })
+    .formatToParts(new Date(`${date}T12:00:00Z`))
+    .find((part) => part.type === 'timeZoneName')
+    ?.value.replace('GMT', '');
+  return `${date}T00:00:00${offset}`;
+}
+
 function resolveAssetUrl(assetPath?: string): string {
   if (!assetPath) return DEFAULT_OG_IMAGE;
   if (assetPath.startsWith('http://') || assetPath.startsWith('https://')) {
@@ -534,8 +545,8 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
               headline: article.title,
               description: article.seoDescription,
               image: imageUrl,
-              datePublished: article.isoDate,
-              dateModified: article.isoDate,
+              datePublished: toMadridIso(article.isoDate),
+              dateModified: toMadridIso(article.updatedAt),
               inLanguage: 'es-ES',
               mainEntityOfPage: articleUrl,
               author: { '@id': ORG_ID },

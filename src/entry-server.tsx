@@ -114,45 +114,50 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
+const STATIC_PAGE_UPDATED_AT = {
+  '/': '2026-12-23',
+  '/sobre-nosotros': '2026-12-23',
+  '/particulares': '2026-12-23',
+  '/empresas': '2026-12-23',
+  '/servicios': '2026-12-23',
+  '/zonas': '2026-12-23',
+  '/blog': '2026-12-23',
+  '/contacto': '2026-12-23',
+};
+
 export function getSitemapXml(): string {
-  const latestArticleDate = BLOG_ARTICLES.map((article) => article.isoDate).sort().at(-1);
-  const entries: { loc: string; lastmod?: string; changefreq: string; priority: string }[] = [
-    { loc: `${BUSINESS_INFO.domain}/`, changefreq: 'weekly', priority: '1.0' },
-    { loc: `${BUSINESS_INFO.domain}/sobre-nosotros`, changefreq: 'monthly', priority: '0.9' },
-    { loc: `${BUSINESS_INFO.domain}/particulares`, changefreq: 'monthly', priority: '0.9' },
-    { loc: `${BUSINESS_INFO.domain}/empresas`, changefreq: 'monthly', priority: '0.9' },
-    { loc: `${BUSINESS_INFO.domain}/servicios`, changefreq: 'monthly', priority: '0.9' },
+  const staticEntry = (path: keyof typeof STATIC_PAGE_UPDATED_AT) => ({
+    loc: `${BUSINESS_INFO.domain}${path}`,
+    lastmod: STATIC_PAGE_UPDATED_AT[path],
+  });
+  const entries: { loc: string; lastmod: string }[] = [
+    staticEntry('/'),
+    staticEntry('/sobre-nosotros'),
+    staticEntry('/particulares'),
+    staticEntry('/empresas'),
+    staticEntry('/servicios'),
     ...SERVICES.map((service) => ({
       loc: `${BUSINESS_INFO.domain}/servicios/${service.id}`,
-      changefreq: 'monthly',
-      priority: '0.8',
+      lastmod: service.updatedAt,
     })),
-    { loc: `${BUSINESS_INFO.domain}/zonas`, changefreq: 'monthly', priority: '0.9' },
+    staticEntry('/zonas'),
     ...SERVICE_ZONES.map((zone) => ({
       loc: `${BUSINESS_INFO.domain}/zonas/${zone.slug}`,
-      changefreq: 'monthly',
-      priority: '0.8',
+      lastmod: zone.updatedAt,
     })),
-    {
-      loc: `${BUSINESS_INFO.domain}/blog`,
-      lastmod: latestArticleDate,
-      changefreq: 'weekly',
-      priority: '0.9',
-    },
+    staticEntry('/blog'),
     ...BLOG_ARTICLES.map((article) => ({
       loc: `${BUSINESS_INFO.domain}/blog/${article.slug}`,
-      lastmod: article.isoDate,
-      changefreq: 'yearly',
-      priority: '0.7',
+      lastmod: article.updatedAt,
     })),
-    { loc: `${BUSINESS_INFO.domain}/contacto`, changefreq: 'monthly', priority: '0.9' },
+    staticEntry('/contacto'),
   ];
 
-  // lastmod only where the date is real: a build date on every URL teaches crawlers to ignore it
-  const urlNodes = entries.map((entry) => {
-    const lastmod = entry.lastmod ? `\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>` : '';
-    return `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>${lastmod}\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`;
-  });
+  // lastmod is hand-maintained: a build date on every URL teaches crawlers to ignore it
+  const urlNodes = entries.map(
+    (entry) =>
+      `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n  </url>`
+  );
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlNodes.join('\n')}\n</urlset>\n`;
 }

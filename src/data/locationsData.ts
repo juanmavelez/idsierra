@@ -3,6 +3,7 @@ import type { ServiceZone } from '../types/site';
 export const SERVICE_ZONES: ServiceZone[] = [
   {
     slug: 'galapagar',
+    updatedAt: '2026-12-23',
     name: 'Galapagar',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28260',
@@ -11,8 +12,6 @@ export const SERVICE_ZONES: ServiceZone[] = [
     seoDescription:
       'Informático a domicilio en Galapagar (28260): reparamos ordenadores y portátiles e instalamos Wi-Fi. Vamos a tu casa sin cobrar el desplazamiento.',
     h1: 'Reparación de ordenadores e informático a domicilio en Galapagar',
-    summary:
-      'Nuestro taller está en Calle Ónice, 24 (Galapagar), lo que nos permite dar la respuesta más rápida a vecinos, urbanizaciones y negocios del municipio.',
     localContext:
       'Nuestro taller está en Galapagar, así que llegamos rápido a tu casa o negocio. Vamos al casco urbano y a urbanizaciones como Parquelagos, La Navata, El Guijo o Colonia España, donde los muros gruesos y las casas de varias plantas suelen cortar el Wi-Fi.',
     accessRoute: 'Desde el taller, en Galapagar (M-505 / M-510)',
@@ -22,16 +21,10 @@ export const SERVICE_ZONES: ServiceZone[] = [
     businessTip:
       'Planes de mantenimiento para comercios, clínicas y gestorías de Galapagar: vigilamos las copias de seguridad y atendemos los 7 días.',
     commonNeeds: [
-      'Reparación urgente de portátiles y PC de sobremesa a domicilio',
-      'Wi-Fi estable y cableado Ethernet para chalets y teletrabajo',
-      'Mantenimiento informático para comercios, clínicas y gestorías',
-      'Cambio de disco duro por SSD y limpieza de virus sin perder datos',
-    ],
-    targetKeywords: [
-      'reparación de ordenadores Galapagar',
-      'informático a domicilio Galapagar',
-      'mantenimiento informático Galapagar',
-      'tienda de informática Galapagar',
+      { text: 'Reparación urgente de portátiles y PC de sobremesa a domicilio', serviceId: 'reparacion-mantenimiento' },
+      { text: 'Wi-Fi estable y cableado Ethernet para chalets y teletrabajo', serviceId: 'redes-cableado-estructurado' },
+      { text: 'Mantenimiento informático para comercios, clínicas y gestorías', serviceId: 'igualas-mantenimiento' },
+      { text: 'Cambio de disco duro por SSD y limpieza de virus sin perder datos', serviceId: 'reparacion-mantenimiento' },
     ],
     localFaq: [
       {
@@ -54,6 +47,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'el-escorial-san-lorenzo',
+    updatedAt: '2026-12-23',
     name: 'El Escorial y San Lorenzo',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28280 · 28200',
@@ -62,8 +56,6 @@ export const SERVICE_ZONES: ServiceZone[] = [
     seoDescription:
       '¿Necesitas reparar tu ordenador en El Escorial o San Lorenzo? Vamos a tu casa sin coste extra. Cambio a SSD, Wi-Fi y mantenimiento para empresas.',
     h1: 'Reparación de ordenadores a domicilio en El Escorial y San Lorenzo',
-    summary:
-      'Soporte informático directo para viviendas, despachos, hostelería y comercios en ambos municipios y Las Zorreras.',
     localContext:
       'Vamos a tu casa o negocio en El Escorial y San Lorenzo, a 15 minutos de nuestro taller por la M-505. En las casas de piedra de San Lorenzo y los chalets de El Escorial el Wi-Fi pierde mucha señal entre plantas, y lo arreglamos sin que tengas que bajar a Madrid.',
     accessRoute: '15 min desde Galapagar por la M-505',
@@ -73,16 +65,10 @@ export const SERVICE_ZONES: ServiceZone[] = [
     businessTip:
       'Mantenimiento para hoteles, restaurantes, despachos y comercios de San Lorenzo y El Escorial: TPV, Wi-Fi para clientes y copias de seguridad en la nube.',
     commonNeeds: [
-      'Reparación de ordenadores y portátiles en El Escorial y San Lorenzo',
-      'Redes Wi-Fi profesionales para casas de piedra, comercios y hostelería',
-      'Ampliación de SSD y RAM sin perder documentos ni certificados digitales',
-      'Copia de seguridad en la nube y recuperación de datos',
-    ],
-    targetKeywords: [
-      'reparar ordenador El Escorial',
-      'reparación de ordenadores El Escorial',
-      'informático San Lorenzo de El Escorial',
-      'técnico informático El Escorial a domicilio',
+      { text: 'Reparación de ordenadores y portátiles en El Escorial y San Lorenzo', serviceId: 'reparacion-mantenimiento' },
+      { text: 'Redes Wi-Fi profesionales para casas de piedra, comercios y hostelería', serviceId: 'redes-cableado-estructurado' },
+      { text: 'Ampliación de SSD y RAM sin perder documentos ni certificados digitales', serviceId: 'reparacion-mantenimiento' },
+      { text: 'Copia de seguridad en la nube y recuperación de datos', serviceId: 'nube-copias-seguridad' },
     ],
     localFaq: [
       {
@@ -110,6 +96,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'collado-villalba',
+    updatedAt: '2026-12-23',
     name: 'Collado Villalba',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28400',
@@ -118,8 +105,6 @@ export const SERVICE_ZONES: ServiceZone[] = [
     seoDescription:
       'Reparación de portátiles y PC, cableado estructurado y planes de mantenimiento en Collado Villalba (28400) para empresas, Polígono P-29 y particulares.',
     h1: 'Reparación de ordenadores y soporte informático en Collado Villalba',
-    summary:
-      'Cobertura directa para el tejido comercial, despachos, el Polígono P-29 y viviendas de Collado Villalba.',
     localContext:
       'Collado Villalba es donde más empresas y comercios hay en la zona. Vamos a tu oficina, a tu nave del P-29 o a tu casa para arreglar la red, los servidores, las copias de seguridad, el TPV o los ordenadores de trabajo.',
     accessRoute: '10 – 15 min por la M-510 o la A-6',
@@ -129,16 +114,10 @@ export const SERVICE_ZONES: ServiceZone[] = [
     businessTip:
       'Planes de mantenimiento informático, cableado Cat6 y soporte los 7 días para oficinas, clínicas y naves del Polígono P-29.',
     commonNeeds: [
-      'Planes de mantenimiento informático para pymes y naves del P-29',
-      'Cableado estructurado, armarios rack y redes Wi-Fi profesionales',
-      'Reparación rápida de ordenadores de oficina y portátiles de trabajo',
-      'Copias de seguridad automáticas y paso a la nube',
-    ],
-    targetKeywords: [
-      'reparación de ordenadores Villalba',
-      'técnico informático Collado Villalba',
-      'mantenimiento informático Villalba',
-      'arreglar portátil Collado Villalba',
+      { text: 'Planes de mantenimiento informático para pymes y naves del P-29', serviceId: 'igualas-mantenimiento' },
+      { text: 'Cableado estructurado, armarios rack y redes Wi-Fi profesionales', serviceId: 'redes-cableado-estructurado' },
+      { text: 'Reparación rápida de ordenadores de oficina y portátiles de trabajo', serviceId: 'reparacion-mantenimiento' },
+      { text: 'Copias de seguridad automáticas y paso a la nube', serviceId: 'nube-copias-seguridad' },
     ],
     localFaq: [
       {
@@ -161,6 +140,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'torrelodones',
+    updatedAt: '2026-12-23',
     name: 'Torrelodones',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28250',
@@ -169,8 +149,6 @@ export const SERVICE_ZONES: ServiceZone[] = [
     seoDescription:
       'Informático a domicilio en Torrelodones (28250): reparamos ordenadores e instalamos Wi-Fi en chalets. Vamos sin cobrar el desplazamiento, o en remoto.',
     h1: 'Informático a domicilio y reparación de ordenadores en Torrelodones',
-    summary:
-      'Asistencia técnica en el casco urbano, Torrelodones Colonia y urbanizaciones residenciales junto a la A-6.',
     localContext:
       'En Torrelodones mucha gente teletrabaja desde casas de dos o tres plantas (Los Peñascales, Los Robles, La Berzosilla). Vamos a tu casa, instalamos puntos de acceso por cable para que el Wi-Fi llegue a todas las plantas y dejamos funcionando la VPN de tu empresa.',
     accessRoute: '12 min por la M-519 o la A-6',
@@ -180,16 +158,10 @@ export const SERVICE_ZONES: ServiceZone[] = [
     businessTip:
       'Soporte técnico para despachos, clínicas y comercios de Torrelodones y Hoyo de Manzanares, en tu oficina o en remoto.',
     commonNeeds: [
-      'Wi-Fi sin zonas muertas en casas grandes y despachos',
-      'Configuración de VPN, impresoras en red y puestos de teletrabajo',
-      'Reparación de ordenadores Windows y Mac a domicilio',
-      'Consejo y venta de ordenadores nuevos, listos para usar',
-    ],
-    targetKeywords: [
-      'reparación de ordenadores Torrelodones',
-      'informático a domicilio Torrelodones',
-      'instalar Wi-Fi chalet Torrelodones',
-      'soporte informático Torrelodones',
+      { text: 'Wi-Fi sin zonas muertas en casas grandes y despachos', serviceId: 'redes-cableado-estructurado' },
+      { text: 'Configuración de VPN, impresoras en red y puestos de teletrabajo', serviceId: 'internet-comunicaciones' },
+      { text: 'Reparación de ordenadores Windows y Mac a domicilio', serviceId: 'reparacion-mantenimiento' },
+      { text: 'Consejo y venta de ordenadores nuevos, listos para usar', serviceId: 'venta-asesoramiento-equipos' },
     ],
     localFaq: [
       {
@@ -212,6 +184,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'las-rozas-majadahonda',
+    updatedAt: '2026-12-23',
     name: 'Las Rozas y Majadahonda',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28230 – 28232 · 28220',
@@ -220,8 +193,6 @@ export const SERVICE_ZONES: ServiceZone[] = [
     seoDescription:
       'Soporte informático, redes, nube y reparación de ordenadores en Las Rozas y Majadahonda. Vamos a tu oficina o tu casa, o lo vemos en remoto.',
     h1: 'Mantenimiento informático y reparación en Las Rozas y Majadahonda',
-    summary:
-      'Servicio técnico ágil para la zona empresarial de la A-6, centros de negocios y urbanizaciones.',
     localContext:
       'Para pymes, clínicas y autónomos de Las Rozas (Európolis, Parque Empresarial) y Majadahonda que quieren un técnico de confianza cerca. Vamos a tu oficina o a tu casa, y no esperas como con las grandes subcontratas.',
     accessRoute: '18 – 22 min por la A-6 o la M-50',
@@ -231,16 +202,10 @@ export const SERVICE_ZONES: ServiceZone[] = [
     businessTip:
       'Planes de mantenimiento informático, correo de empresa, protección contra phishing y ransomware, y cableado de oficinas.',
     commonNeeds: [
-      'Planes de mantenimiento informático y soporte prioritario para pymes',
-      'Correo de empresa, Microsoft 365 y copias de seguridad cifradas',
-      'Venta y puesta en marcha de equipos profesionales',
-      'Cableado estructurado y redes Wi-Fi para oficinas y clínicas',
-    ],
-    targetKeywords: [
-      'mantenimiento informático Las Rozas',
-      'reparación de ordenadores Las Rozas',
-      'soporte informático Majadahonda',
-      'informático empresas A-6',
+      { text: 'Planes de mantenimiento informático y soporte prioritario para pymes', serviceId: 'igualas-mantenimiento' },
+      { text: 'Correo de empresa, Microsoft 365 y copias de seguridad cifradas', serviceId: 'nube-copias-seguridad' },
+      { text: 'Venta y puesta en marcha de equipos profesionales', serviceId: 'venta-asesoramiento-equipos' },
+      { text: 'Cableado estructurado y redes Wi-Fi para oficinas y clínicas', serviceId: 'redes-cableado-estructurado' },
     ],
     localFaq: [
       {
@@ -263,6 +228,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'madrid',
+    updatedAt: '2026-12-23',
     name: 'Madrid (zona norte y A-6)',
     region: 'Madrid capital · zona norte / A-6',
     postalCodes: '28023 · 28034 · 28035 · 28049 · 28050',
@@ -271,8 +237,6 @@ export const SERVICE_ZONES: ServiceZone[] = [
     seoDescription:
       'Soporte informático para empresas y particulares en Madrid (Moncloa-Aravaca, Fuencarral, Las Tablas, Sanchinarro, Tetuán). Remoto y visita con cita.',
     h1: 'Soporte informático y mantenimiento en Madrid (zona norte y A-6)',
-    summary:
-      'Atención ágil para pymes, despachos y particulares de Madrid cerca de la A-6 y la M-607, con soporte remoto inmediato en toda la capital.',
     localContext:
       'No somos un gran taller del centro: hablas directamente con el técnico. Vamos con cita a empresas y casas de Moncloa-Aravaca, Puerta de Hierro, Mirasierra, Barrio del Pilar, Las Tablas, Sanchinarro, Chamartín y Chamberí, y lo que se puede lo resolvemos antes en remoto.',
     accessRoute: '20 – 30 min por la A-6 y la M-607',
@@ -282,16 +246,10 @@ export const SERVICE_ZONES: ServiceZone[] = [
     businessTip:
       'Mantenimiento informático cercano para pymes, estudios y asesorías del norte de Madrid: copias de seguridad 3-2-1, ciberseguridad y cableado estructurado.',
     commonNeeds: [
-      'Mantenimiento informático para oficinas del norte de Madrid y la A-6',
-      'Soporte remoto al momento, sin esperar turno en una centralita',
-      'Wi-Fi, VPN y seguridad para quienes teletrabajan',
-      'Copias de seguridad automáticas y correo profesional',
-    ],
-    targetKeywords: [
-      'soporte informático Madrid Norte',
-      'mantenimiento informático pymes Madrid',
-      'informático a domicilio Aravaca Moncloa',
-      'reparación de ordenadores Las Tablas Mirasierra',
+      { text: 'Mantenimiento informático para oficinas del norte de Madrid y la A-6', serviceId: 'igualas-mantenimiento' },
+      { text: 'Soporte remoto al momento, sin esperar turno en una centralita', serviceId: 'soporte-in-situ-remoto' },
+      { text: 'Wi-Fi, VPN y seguridad para quienes teletrabajan', serviceId: 'internet-comunicaciones' },
+      { text: 'Copias de seguridad automáticas y correo profesional', serviceId: 'nube-copias-seguridad' },
     ],
     localFaq: [
       {
@@ -320,6 +278,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'moralzarzal-alpedrete-guadarrama',
+    updatedAt: '2026-12-23',
     name: 'Moralzarzal, Alpedrete y Guadarrama',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28411 · 28430 · 28440',
@@ -328,8 +287,6 @@ export const SERVICE_ZONES: ServiceZone[] = [
     seoDescription:
       'Técnico informático a domicilio en Moralzarzal, Alpedrete, Guadarrama y Cercedilla. Reparación de PC y portátiles, Wi-Fi y mantenimiento para negocios.',
     h1: 'Reparación de ordenadores en Moralzarzal, Alpedrete y Guadarrama',
-    summary:
-      'Servicio presencial y remoto para municipios y urbanizaciones de la zona alta de la Sierra de Guadarrama.',
     localContext:
       'En pueblos de montaña como Guadarrama, Becerril de la Sierra o Navacerrada, las subidas de tensión y los cortes de conexión afectan a menudo a routers, fuentes de alimentación y discos duros. Vamos a tu casa o negocio con cita, y lo que sea de software lo miramos antes en remoto.',
     accessRoute: '18 – 25 min por la M-607, la M-608 o la A-6',
@@ -339,16 +296,10 @@ export const SERVICE_ZONES: ServiceZone[] = [
     businessTip:
       'Nos ocupamos de la red, el TPV, las copias de seguridad y los ordenadores de comercios, clínicas y alojamientos de la Sierra de Guadarrama.',
     commonNeeds: [
-      'Protección contra subidas de tensión (SAI) y puesta en marcha tras un apagón',
-      'Reparación de ordenadores lentos y cambio de fuentes o discos',
-      'Mejora de la conexión a Internet y del Wi-Fi en casas y alojamientos',
-      'Soporte remoto rápido, sin bajar a Madrid',
-    ],
-    targetKeywords: [
-      'reparación de ordenadores Guadarrama',
-      'informático Moralzarzal',
-      'técnico informático Alpedrete',
-      'arreglar ordenador Cercedilla',
+      { text: 'Protección contra subidas de tensión (SAI) y puesta en marcha tras un apagón' },
+      { text: 'Reparación de ordenadores lentos y cambio de fuentes o discos', serviceId: 'reparacion-mantenimiento' },
+      { text: 'Mejora de la conexión a Internet y del Wi-Fi en casas y alojamientos', serviceId: 'internet-comunicaciones' },
+      { text: 'Soporte remoto rápido, sin bajar a Madrid', serviceId: 'soporte-in-situ-remoto' },
     ],
     localFaq: [
       {
@@ -371,6 +322,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'colmenar-viejo-tres-cantos',
+    updatedAt: '2026-12-23',
     name: 'Colmenar Viejo y Tres Cantos',
     region: 'Sierra Norte · M-607 / A-1',
     postalCodes: '28770 · 28760',
@@ -379,8 +331,6 @@ export const SERVICE_ZONES: ServiceZone[] = [
     seoDescription:
       'Mantenimiento informático para pymes, redes, nube y reparación de equipos en Colmenar Viejo y Tres Cantos (M-607). Soporte remoto y en tu oficina.',
     h1: 'Mantenimiento informático y reparación en Colmenar Viejo y Tres Cantos',
-    summary:
-      'Cobertura técnica profesional para la zona de la M-607: empresas, polígonos, autónomos y particulares.',
     localContext:
       'En Tres Cantos y Colmenar Viejo hay muchos despachos, ingenierías y naves industriales. Les damos soporte informático cercano: copias de seguridad fiables, cableado estructurado y respuesta rápida, en remoto o en la oficina.',
     accessRoute: 'Por la M-607 y la M-609',
@@ -390,16 +340,10 @@ export const SERVICE_ZONES: ServiceZone[] = [
     businessTip:
       'Planes de mantenimiento, protección contra ransomware, cableado Ethernet y soporte prioritario para pymes.',
     commonNeeds: [
-      'Planes de mantenimiento informático y asistencia remota al momento',
-      'Redes por cable, switches y Wi-Fi profesional para oficinas',
-      'Copias de seguridad 3-2-1 y protección contra ransomware',
-      'Renovación de varios portátiles y ordenadores de sobremesa a la vez',
-    ],
-    targetKeywords: [
-      'mantenimiento informático Tres Cantos',
-      'reparación de ordenadores Colmenar Viejo',
-      'soporte informático pymes Colmenar Viejo',
-      'técnico informático Tres Cantos',
+      { text: 'Planes de mantenimiento informático y asistencia remota al momento', serviceId: 'igualas-mantenimiento' },
+      { text: 'Redes por cable, switches y Wi-Fi profesional para oficinas', serviceId: 'redes-cableado-estructurado' },
+      { text: 'Copias de seguridad 3-2-1 y protección contra ransomware', serviceId: 'nube-copias-seguridad' },
+      { text: 'Renovación de varios portátiles y ordenadores de sobremesa a la vez', serviceId: 'venta-asesoramiento-equipos' },
     ],
     localFaq: [
       {
@@ -422,6 +366,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'soto-del-real-guadalix',
+    updatedAt: '2026-12-23',
     name: 'Soto del Real y Guadalix de la Sierra',
     region: 'Sierra Norte · M-607 / A-1',
     postalCodes: '28791 · 28794',
@@ -430,8 +375,6 @@ export const SERVICE_ZONES: ServiceZone[] = [
     seoDescription:
       'Reparación de ordenadores, Wi-Fi, copias de seguridad y soporte técnico para empresas y casas en Soto del Real, Miraflores y Guadalix de la Sierra.',
     h1: 'Informático y soporte técnico en Soto del Real y Guadalix de la Sierra',
-    summary:
-      'Asistencia técnica adaptada a comercios, autónomos, alojamientos rurales y viviendas de la cuenca del Manzanares.',
     localContext:
       'En pueblos residenciales y de teletrabajo como Soto del Real, Miraflores de la Sierra o Guadalix suele hacer falta un Wi-Fi de largo alcance, consejo sobre la fibra y el router, y un técnico que te atienda sin bajar a Madrid. Empezamos en remoto y vamos con cita.',
     accessRoute: 'Por la M-608 y la M-607',
@@ -441,16 +384,10 @@ export const SERVICE_ZONES: ServiceZone[] = [
     businessTip:
       'Redes para casas rurales y comercios, copias de seguridad en la nube y soporte rápido para autónomos.',
     commonNeeds: [
-      'Asistencia remota rápida para fallos de software, correo y certificados',
-      'Redes Wi-Fi estables para casas rurales, hoteles pequeños y chalets',
-      'Reparación y puesta a punto de portátiles y ordenadores de oficina',
-      'Copias de seguridad automáticas en la nube y en disco externo',
-    ],
-    targetKeywords: [
-      'informático Soto del Real',
-      'reparación de ordenadores Soto del Real',
-      'soporte técnico Guadalix de la Sierra',
-      'técnico informático Miraflores de la Sierra',
+      { text: 'Asistencia remota rápida para fallos de software, correo y certificados', serviceId: 'soporte-in-situ-remoto' },
+      { text: 'Redes Wi-Fi estables para casas rurales, hoteles pequeños y chalets', serviceId: 'redes-cableado-estructurado' },
+      { text: 'Reparación y puesta a punto de portátiles y ordenadores de oficina', serviceId: 'reparacion-mantenimiento' },
+      { text: 'Copias de seguridad automáticas en la nube y en disco externo', serviceId: 'nube-copias-seguridad' },
     ],
     localFaq: [
       {
@@ -468,6 +405,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'buitrago-sierra-norte',
+    updatedAt: '2026-12-23',
     name: 'Buitrago del Lozoya y Sierra Norte',
     region: 'Sierra Norte · M-607 / A-1',
     postalCodes: '28730 · 28720 – 28750',
@@ -476,8 +414,6 @@ export const SERVICE_ZONES: ServiceZone[] = [
     seoDescription:
       'Soporte informático remoto y visitas con cita para pymes, comercios y particulares en Buitrago del Lozoya, El Molar, Venturada y la Sierra Norte.',
     h1: 'Soporte informático y redes en Buitrago y la Sierra Norte de Madrid',
-    summary:
-      'Atención cercana para negocios rurales, comercios y teletrabajadores de la zona de la A-1.',
     localContext:
       'En los pueblos del norte de la Comunidad de Madrid hay pocos técnicos cerca, y arreglar un ordenador suele costar una mañana entera. Te atendemos primero en remoto y vamos con cita cuando hay que instalar una red o reparar el equipo.',
     accessRoute: 'Por la A-1 (El Molar, Venturada, Buitrago del Lozoya)',
@@ -487,16 +423,10 @@ export const SERVICE_ZONES: ServiceZone[] = [
     businessTip:
       'Wi-Fi para negocios y turismo rural, copias de seguridad en la nube y soporte continuo para comercios.',
     commonNeeds: [
-      'Soporte remoto prioritario, para que no tengas que desplazarte',
-      'Instalación de Wi-Fi e Internet en negocios y casas rurales',
-      'Copias de seguridad y protección de datos para comercios y oficinas',
-      'Ordenadores nuevos, entregados ya configurados y con tus datos',
-    ],
-    targetKeywords: [
-      'informática Sierra Norte Madrid',
-      'soporte informático Buitrago del Lozoya',
-      'técnico informático El Molar',
-      'reparación ordenadores Venturada',
+      { text: 'Soporte remoto prioritario, para que no tengas que desplazarte', serviceId: 'soporte-in-situ-remoto' },
+      { text: 'Instalación de Wi-Fi e Internet en negocios y casas rurales', serviceId: 'redes-cableado-estructurado' },
+      { text: 'Copias de seguridad y protección de datos para comercios y oficinas', serviceId: 'nube-copias-seguridad' },
+      { text: 'Ordenadores nuevos, entregados ya configurados y con tus datos', serviceId: 'venta-asesoramiento-equipos' },
     ],
     localFaq: [
       {

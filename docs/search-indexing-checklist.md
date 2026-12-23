@@ -20,7 +20,7 @@ Before requesting re-indexing in Google or Bing, confirm the latest `main` build
 Feeds **Google Search** and **Gemini**.
 
 ### Property setup (already done)
-- **Domain property (`idsierra.net`):** Verified via DNS `TXT` record.
+- **Domain property (`idsierra.net`):** Confirm under **Settings > Ownership verification** that it is verified; no `google-site-verification` `TXT` record was visible on 2026-12-23.
 - **URL-prefix property (`https://www.idsierra.net/`):** Verified automatically from the domain property so `www` traffic and sitemaps are tracked directly. *(If ever adding on another account without DNS access, add `<meta name="google-site-verification" ...>` to `index.html`.)*
 
 ### After each major site deploy
@@ -45,6 +45,7 @@ Feeds **Bing**, **Microsoft Copilot**, and **ChatGPT Search**.
 3. Open **Sitemaps** under `idsierra.net` and submit **`https://www.idsierra.net/sitemap.xml`** so `Status: Success` and `URLs discovered` matches `public/sitemap.xml` with `0` errors.
 4. Open **URL Inspection** for key `https://www.idsierra.net/...` URLs and click **Request indexing** if any show stale crawl status or `Not discovered` (Bing processes these without CAPTCHA within daily quota).
 5. Note: **Search Performance** and **Site Explorer** metrics can take up to **48 hours** to populate after updates.
+6. **IndexNow:** the deploy workflow posts the URLs whose `lastmod` changed to IndexNow (key file in `public/`); when a page's content changes, bump its `updatedAt` (`src/data/siteData.ts`, `src/data/locationsData.ts`, or `STATIC_PAGE_UPDATED_AT` in `src/entry-server.tsx`), because that date feeds `lastmod`, `dateModified` and the IndexNow submission.
 
 ---
 
@@ -56,9 +57,9 @@ Because `idsierra.com` is no longer under your control, external profiles must p
   - Website: `https://www.idsierra.net/` (remove any `.com` link or `@idsierra.com` email)
   - Primary phone: `+34 616 99 17 41`
   - Hours: `Lunes a domingo 08:30 – 20:30` (outside hours via WhatsApp `+34 616 99 17 41`)
-  - Categories: *Servicio de reparación de ordenadores*, *Consultor informático*, *Tienda de informática*
+  - Categories: *Servicio de reparación de ordenadores*, *Consultora informática*, *Tienda de informática*
   - Service areas: verify your priority Sierra de Madrid & Madrid Norte municipalities
-  - Reviews: ask satisfied home & business clients for Google reviews mentioning the service and town (e.g., *"reparación de portátil en Galapagar"*, *"red Wi-Fi en Torrelodones"*) using `https://g.page/r/CXykVrxmYapwEBM/review`.
+  - Reviews: ask every home & business customer for a Google review, not only the satisfied ones (Google's review policy forbids selective solicitation), and let them mention the service and town if they wish (e.g., *"reparación de portátil en Galapagar"*, *"red Wi-Fi en Torrelodones"*) using `https://g.page/r/CXykVrxmYapwEBM/review`.
 - **Local Directories & Social Profiles:**
   - Update URL and email (`soporte@idsierra.net` / `juanpvelez@idsierra.net`) on *Páginas Amarillas*, *NegociosCerca*, *QDQ*, *Apple Business Connect*, and *LinkedIn*.
 - **Google Workspace (`admin.google.com`):**

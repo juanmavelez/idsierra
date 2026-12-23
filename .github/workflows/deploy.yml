@@ -55,6 +55,11 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
+      - name: Snapshot the live sitemap for IndexNow
+        continue-on-error: true
+        timeout-minutes: 1
+        run: curl -fsS --max-time 10 https://www.idsierra.net/sitemap.xml -o "$RUNNER_TEMP/sitemap-before.xml"
+
       - name: Build and push container image
         uses: docker/build-push-action@v7
         with:
@@ -73,3 +78,31 @@ jobs:
             --region "${{ env.GCP_REGION }}" \
             --project "${{ env.GCP_PROJECT_ID }}" \
             --quiet
+
+      - name: Submit changed URLs to IndexNow
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          before="$RUNNER_TEMP/sitemap-before.xml"
+          if ! grep -q '</urlset>' "$before"; then
+            echo "No live sitemap from before the deploy; nothing submitted"
+            exit 0
+          fi
+          npm run build
+          pairs() {
+            awk '/<loc>/ { gsub(/.*<loc>|<\/loc>.*/, ""); loc = $0 }
+                 /<lastmod>/ { gsub(/.*<lastmod>|<\/lastmod>.*/, ""); print loc " " $0 }' "$1" | sort
+          }
+          urls=$(comm -13 <(pairs "$before") <(pairs dist/sitemap.xml) | cut -d' ' -f1)
+          if [ -z "$urls" ]; then
+            echo "No URL changed; nothing submitted"
+            exit 0
+          fi
+          key_file=$(ls public | grep -E '^[0-9a-f]{32}\.txt$')
+          key="${key_file%.txt}"
+          printf 'Submitting:\n%s\n' "$urls"
+          jq -n --arg key "$key" --arg urls "$urls" \
+            '{host: "www.idsierra.net", key: $key, keyLocation: "https://www.idsierra.net/\($key).txt", urlList: ($urls | split("\n"))}' |
+            curl -sS --max-time 20 -X POST https://api.indexnow.org/indexnow \
+              -H 'Content-Type: application/json; charset=utf-8' --data-binary @- \
+              -o /dev/null -w 'IndexNow answered HTTP %{http_code}\n'

@@ -142,13 +142,23 @@ export function ZonePageView({
             </h2>
             <ul className="mt-6 border-y-2 border-[#CBD5E1] divide-y-2 divide-[#CBD5E1]">
               {zone.commonNeeds.map((need) => (
-                <li key={need} className="flex gap-3.5 py-4 text-[17px] leading-snug">
+                <li key={need.text} className="flex gap-3.5 py-4 text-[17px] leading-snug">
                   <Check
                     className="w-[22px] h-[22px] shrink-0 mt-px text-[#047857]"
                     strokeWidth={2.8}
                     aria-hidden="true"
                   />
-                  <span>{need}</span>
+                  {need.serviceId ? (
+                    <AppLink
+                      route={{ page: 'service', slug: need.serviceId }}
+                      onNavigate={onNavigate}
+                      className="text-[#1D4ED8] underline underline-offset-4 hover:text-[#1E40AF] transition-colors"
+                    >
+                      {need.text}
+                    </AppLink>
+                  ) : (
+                    <span>{need.text}</span>
+                  )}
                 </li>
               ))}
             </ul>

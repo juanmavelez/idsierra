@@ -9,6 +9,7 @@ export type AudienceType = 'Particular' | 'Empresa' | 'Ambos';
 
 export interface ServiceItem {
   id: string;
+  updatedAt: string;
   number: string;
   title: string;
   seoTitle: string;
@@ -25,6 +26,7 @@ export interface ServiceItem {
   imageAlt?: string;
   includes: string[];
   idealFor: string;
+  relatedArticleSlugs?: string[];
   commonCases?: string[];
   process?: {
     title: string;
@@ -62,6 +64,7 @@ export interface BlogArticle {
   topic: Exclude<BlogTopic, 'Todos'>;
   publishedDate: string;
   isoDate: string;
+  updatedAt: string;
   readingMinutes: number;
   author: string;
   authorRole: string;
@@ -88,8 +91,14 @@ export type ZoneRegion =
   | 'Sierra Norte · M-607 / A-1'
   | 'Madrid capital · zona norte / A-6';
 
+export interface ZoneNeed {
+  text: string;
+  serviceId?: string;
+}
+
 export interface ServiceZone {
   slug: string;
+  updatedAt: string;
   name: string;
   region: ZoneRegion;
   postalCodes: string;
@@ -97,14 +106,12 @@ export interface ServiceZone {
   seoTitle: string;
   seoDescription: string;
   h1: string;
-  summary: string;
   localContext: string;
   accessRoute: string;
   responseEstimate: string;
   homeTip: string;
   businessTip: string;
-  commonNeeds: string[];
-  targetKeywords: string[];
+  commonNeeds: ZoneNeed[];
   localFaq: {
     question: string;
     answer: string;

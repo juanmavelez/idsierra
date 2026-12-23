@@ -15,6 +15,13 @@ interface BlogArticlePageViewProps {
   onAskTechnician: (service: ServiceItem | undefined, articleTitle: string) => void;
 }
 
+const longDate = new Intl.DateTimeFormat('es-ES', {
+  timeZone: 'UTC',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
 const HELPFUL_STORAGE_KEY = 'idsierra_helpful_articles';
 
 function readHelpfulMap(): Record<string, boolean> {
@@ -81,6 +88,15 @@ export function BlogArticlePageView({
             </span>
             {' · '}
             <time dateTime={article.isoDate}>{article.publishedDate}</time>
+            {article.updatedAt !== article.isoDate && (
+              <>
+                {' · '}
+                Actualizado el{' '}
+                <time dateTime={article.updatedAt}>
+                  {longDate.format(new Date(`${article.updatedAt}T00:00:00Z`))}
+                </time>
+              </>
+            )}
             {' · '}
             <span className="tabular-nums">{article.readingMinutes} min de lectura</span>
             {' · '}

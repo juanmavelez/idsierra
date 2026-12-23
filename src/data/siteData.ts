@@ -61,6 +61,7 @@ export const PROOF_METRICS = [
 export const SERVICES: ServiceItem[] = [
   {
     id: 'soporte-in-situ-remoto',
+    updatedAt: '2026-12-23',
     number: '01.',
     title: 'Soporte técnico a domicilio y asistencia remota',
     seoTitle: 'Soporte técnico a domicilio y asistencia remota | ID Sierra',
@@ -122,6 +123,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'reparacion-mantenimiento',
+    updatedAt: '2026-12-23',
     number: '02.',
     title: 'Reparación y mantenimiento de ordenadores y portátiles',
     seoTitle: 'Reparación de ordenadores y portátiles | ID Sierra',
@@ -194,6 +196,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'igualas-mantenimiento',
+    updatedAt: '2026-12-23',
     number: '03.',
     title: 'Planes de mantenimiento informático para empresas',
     seoTitle: 'Igualas de mantenimiento informático para pymes | ID Sierra',
@@ -215,6 +218,7 @@ export const SERVICES: ServiceItem[] = [
       'Te aconsejamos cuándo y cómo renovar equipos y programas',
     ],
     idealFor: 'Empresas, gestorías, clínicas, comercios y autónomos de Galapagar y alrededores.',
+    relatedArticleSlugs: ['regla-copias-seguridad-3-2-1-pymes'],
     commonCases: [
       'Un puesto se bloquea o va lento y la oficina no puede esperar días a que llegue un técnico',
       'Nadie comprueba si las copias de seguridad se están haciendo de verdad',
@@ -266,6 +270,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'redes-cableado-estructurado',
+    updatedAt: '2026-12-23',
     number: '04.',
     title: 'Instalación de redes Wi-Fi y cableado estructurado',
     seoTitle: 'Instalación de Wi-Fi y cableado estructurado | ID Sierra',
@@ -297,6 +302,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'internet-comunicaciones',
+    updatedAt: '2026-12-23',
     number: '05.',
     title: 'Internet y comunicaciones',
     seoTitle: 'Internet, routers y VPN en la Sierra de Madrid | ID Sierra',
@@ -318,6 +324,7 @@ export const SERVICES: ServiceItem[] = [
       'Medimos la velocidad real por cable y por Wi-Fi',
     ],
     idealFor: 'Profesionales que teletrabajan y pymes con varias sedes o acceso remoto.',
+    relatedArticleSlugs: ['mejorar-cobertura-wifi-chalets-oficinas-sierra'],
     faqs: [
       {
         question: '¿Podéis ayudarme a conectar dos oficinas o trabajar desde casa como si estuviera allí?',
@@ -328,6 +335,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'nube-copias-seguridad',
+    updatedAt: '2026-12-23',
     number: '06.',
     title: 'Servicios en la nube y copias de seguridad',
     seoTitle: 'Servicios en la nube y copias de seguridad | ID Sierra',
@@ -359,6 +367,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'venta-asesoramiento-equipos',
+    updatedAt: '2026-12-23',
     number: '07.',
     title: 'Venta y asesoramiento de equipos informáticos',
     seoTitle: 'Venta y asesoramiento de equipos informáticos | ID Sierra',
@@ -380,6 +389,7 @@ export const SERVICES: ServiceItem[] = [
       'Lo dejamos funcionando en tu casa u oficina si lo necesitas',
     ],
     idealFor: 'Quienes quieren cambiar de ordenador sin complicaciones técnicas ni sorpresas.',
+    relatedArticleSlugs: ['cuando-cambiar-disco-duro-por-ssd-nvme'],
     faqs: [
       {
         question: '¿Entregáis el ordenador nuevo con mis datos ya pasados?',
@@ -390,6 +400,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'equipos-reacondicionados-montaje-medida',
+    updatedAt: '2026-12-23',
     number: '08.',
     title: 'Equipos reacondicionados y montaje a medida',
     seoTitle: 'Equipos reacondicionados y montaje a medida | ID Sierra',
@@ -421,6 +432,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'recuperacion-avanzada-datos',
+    updatedAt: '2026-12-23',
     number: '09.',
     title: 'Recuperación avanzada de datos',
     seoTitle: 'Recuperación avanzada de datos en Galapagar | ID Sierra',
@@ -442,6 +454,7 @@ export const SERVICES: ServiceItem[] = [
       'Si la avería mecánica es grave, gestionamos el envío a un laboratorio de cámara limpia',
     ],
     idealFor: 'Particulares con fotos o documentos importantes y empresas con bases de datos o contabilidad.',
+    relatedArticleSlugs: ['regla-copias-seguridad-3-2-1-pymes'],
     commonCases: [
       'El disco externo ya no aparece en el ordenador o pide formatear',
       'El disco hace clics o ruidos extraños al encenderlo',
@@ -502,6 +515,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Hardware',
     publishedDate: '12 dic 2026',
     isoDate: '2026-12-12',
+    updatedAt: '2026-12-23',
     readingMinutes: 5,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Soporte de hardware en Galapagar',
@@ -555,6 +569,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Redes Wi-Fi',
     publishedDate: '4 dic 2026',
     isoDate: '2026-12-04',
+    updatedAt: '2026-12-23',
     readingMinutes: 6,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Especialistas en redes y cableado',
@@ -601,6 +616,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Seguridad',
     publishedDate: '26 nov 2026',
     isoDate: '2026-11-26',
+    updatedAt: '2026-12-23',
     readingMinutes: 5,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Nube y copias de seguridad',
@@ -646,6 +662,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Windows',
     publishedDate: '18 nov 2026',
     isoDate: '2026-11-18',
+    updatedAt: '2026-12-23',
     readingMinutes: 4,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Soporte técnico en Galapagar',
@@ -695,6 +712,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Mantenimiento',
     publishedDate: '9 nov 2026',
     isoDate: '2026-11-09',
+    updatedAt: '2026-12-23',
     readingMinutes: 4,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Mantenimiento de equipos',
@@ -734,6 +752,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Seguridad',
     publishedDate: '30 oct 2026',
     isoDate: '2026-10-30',
+    updatedAt: '2026-12-23',
     readingMinutes: 5,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Redes y seguridad informática',

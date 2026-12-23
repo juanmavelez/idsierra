@@ -30,7 +30,8 @@ export function ServicePageView({
     service.audience === 'Empresa' ? 'Empresa' : 'Particular';
 
   const relatedArticles = BLOG_ARTICLES.filter(
-    (article) => article.relatedServiceId === service.id
+    (article) =>
+      article.relatedServiceId === service.id || service.relatedArticleSlugs?.includes(article.slug)
   );
   const relevance = (item: ServiceItem) =>
     (item.category === service.category ? 4 : 0) +
@@ -42,7 +43,6 @@ export function ServicePageView({
   const siblingServices = SERVICES.filter((item) => item.id !== service.id)
     .sort((a, b) => relevance(b) - relevance(a))
     .slice(0, 3);
-  const keyZones = SERVICE_ZONES.slice(0, 6);
 
   const theme = getServiceCategoryTheme(service.category);
   const steps = service.process ?? [
@@ -56,7 +56,7 @@ export function ServicePageView({
         Zonas a las que vamos
       </h2>
       <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-1">
-        {keyZones.map((zone) => (
+        {SERVICE_ZONES.map((zone) => (
           <li key={zone.slug}>
             <AppLink
               route={{ page: 'zone', slug: zone.slug }}
