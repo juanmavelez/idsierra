@@ -115,7 +115,7 @@ export function BlogArticlePageView({
 
       <article className="bg-white">
         <div className="max-w-[820px] mx-auto px-5 md:px-8 pt-8 md:pt-12 pb-14 md:pb-24">
-          <TopicSchematic topic={article.topic} />
+          <TopicSchematic topic={article.topic} slug={article.slug} />
 
           <div className="mt-10 space-y-9">
             {article.sections.map((section) => (

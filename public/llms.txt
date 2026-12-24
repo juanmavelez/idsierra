@@ -50,6 +50,7 @@ Municipios y zonas a los que vamos a menudo:
 - Recuperación avanzada de datos: https://www.idsierra.net/servicios/recuperacion-avanzada-datos
 
 ## Guías técnicas publicadas
+- Cuánto cobra un informático a domicilio: https://www.idsierra.net/blog/cuanto-cobra-informatico-a-domicilio
 - Cambio a SSD NVMe en portátiles lentos: https://www.idsierra.net/blog/cuando-cambiar-disco-duro-por-ssd-nvme
 - Mejora de señal Wi-Fi en viviendas y chalets: https://www.idsierra.net/blog/mejorar-cobertura-wifi-chalets-oficinas-sierra
 - Estrategia de copias de seguridad 3-2-1 contra ransomware: https://www.idsierra.net/blog/regla-copias-seguridad-3-2-1-pymes

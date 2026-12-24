@@ -83,7 +83,7 @@ export function BlogSection({ onNavigate, variant = 'full' }: BlogSectionProps) 
 
           <div className="flex flex-wrap gap-x-10 gap-y-10">
             <article className="flex-[1.3_1_460px] min-w-0">
-              <TopicSchematic topic={leadArticle.topic} />
+              <TopicSchematic topic={leadArticle.topic} slug={leadArticle.slug} />
               <div className="mt-5">
                 <ArticleMeta article={leadArticle} />
               </div>
@@ -200,7 +200,7 @@ export function BlogSection({ onNavigate, variant = 'full' }: BlogSectionProps) 
             {leadArticle && (
               <article className="flex flex-wrap items-center gap-x-12 gap-y-8">
                 <div className="flex-[1_1_380px] min-w-0">
-                  <TopicSchematic topic={leadArticle.topic} />
+                  <TopicSchematic topic={leadArticle.topic} slug={leadArticle.slug} />
                 </div>
                 <div className="flex-[1.1_1_420px] min-w-0">
                   <ArticleMeta article={leadArticle} />

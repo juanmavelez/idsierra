@@ -121,7 +121,7 @@ const STATIC_PAGE_UPDATED_AT = {
   '/empresas': '2026-12-23',
   '/servicios': '2026-12-23',
   '/zonas': '2026-12-23',
-  '/blog': '2026-12-23',
+  '/blog': '2026-12-24',
   '/contacto': '2026-12-23',
 };
 
