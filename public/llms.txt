@@ -15,7 +15,7 @@ Versión completa y detallada de servicios, FAQs y zonas: https://www.idsierra.n
 - Correo directo: juanpvelez@idsierra.net
 - Horario habitual: Lunes a domingo 08:30 – 20:30. Fuera de ese horario o urgencias: contacto por WhatsApp al +34 616 99 17 41.
 - Ficha en Google Maps: https://www.google.com/maps/place/Inform%C3%A1tica+de+la+Sierra/@40.6075118,-4.0337597,17z/data=!3m1!4b1!4m6!3m5!1s0xd4175f266e7a149:0x70aa6166bc56a47c!8m2!3d40.6075078!4d-4.0311901!16s%2Fg%2F11stghsh2t
-- Herramienta de soporte remoto: Splashtop SOS (https://sos.splashtop.eu), con código temporal de 9 dígitos.
+- Herramienta de soporte remoto: Splashtop SOS (https://my.splashtop.eu/sos/packages/download/PZ45SPJYRLXPEU), con código temporal de 9 dígitos.
 
 ## Zonas a las que vamos (lista abierta)
 Taller en Galapagar (Sierra Noroeste de Madrid). Vamos a casas y oficinas de toda la Sierra Noroeste, la Sierra Norte, la zona norte / A-6 de Madrid capital y pueblos cercanos de la Comunidad de Madrid. Los problemas de software los resolvemos en remoto en toda España con Splashtop SOS.
