@@ -86,11 +86,35 @@ export function TopicSchematic({
     );
   }
 
+  if (slug === 'detectar-phishing-facturas-falsas-pymes') {
+    const checks: [string, string, string][] = [
+      ['01 · Dirección completa del remitente', 'Mirar', 'text-[#1D4ED8]'],
+      ['02 · Mensajes que meten prisa o recargos', 'Desconfiar', 'text-[#0F172A]'],
+      ['03 · Destino real del enlace', 'Comprobar', 'text-[#1D4ED8]'],
+      ['04 · Cambio de cuenta bancaria', 'Llamar', 'text-[#047857]'],
+    ];
+    return (
+      <ChartShell
+        title="Antes de abrir el correo o el adjunto"
+        footer={['Cuatro comprobaciones habituales', 'Antes de hacer clic']}
+      >
+        <ul className="divide-y-2 divide-[#DBEAFE]">
+          {checks.map(([label, status, tone]) => (
+            <li key={label} className="py-2.5 flex items-center justify-between gap-3">
+              <span className="text-[#0F172A]">{label}</span>
+              <span className={`font-bold shrink-0 ${tone}`}>{status}</span>
+            </li>
+          ))}
+        </ul>
+      </ChartShell>
+    );
+  }
+
   if (topic === 'Redes Wi-Fi') {
     return (
       <ChartShell
-        title="Topología chalet / oficina"
-        footer={['Retorno cableado sin pérdida de señal', '2,4 + 5 GHz']}
+        title="Wi-Fi en un chalet o una oficina"
+        footer={['Puntos de acceso conectados por cable, sin pérdida de señal', '2,4 + 5 GHz']}
       >
         <svg viewBox="0 0 300 112" className="w-full h-auto" aria-hidden="true">
           <rect x="8" y="38" width="76" height="36" rx="8" fill="#ffffff" stroke="#2563EB" strokeWidth="2" />
@@ -125,7 +149,7 @@ export function TopicSchematic({
     ];
     return (
       <ChartShell
-        title="Protocolo de arranque Windows"
+        title="Protocolo de arranque de Windows"
         footer={['Fotos, correo y certificados protegidos', '24–48 h']}
       >
         <ul className="divide-y-2 divide-[#DBEAFE]">
@@ -158,7 +182,7 @@ export function TopicSchematic({
           barClass="w-[78%] bg-[#0EA5E9]"
         />
         <Bar
-          label="Pasta seca · throttling o apagados"
+          label="Pasta seca · bajada de rendimiento o apagados"
           value="> 90 °C"
           barClass="w-[95%] bg-[#64748B]"
         />

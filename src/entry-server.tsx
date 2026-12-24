@@ -115,11 +115,11 @@ function escapeXml(value: string): string {
 }
 
 const STATIC_PAGE_UPDATED_AT = {
-  '/': '2026-12-23',
+  '/': '2026-12-24',
   '/sobre-nosotros': '2026-12-23',
-  '/particulares': '2026-12-23',
-  '/empresas': '2026-12-23',
-  '/servicios': '2026-12-23',
+  '/particulares': '2026-12-24',
+  '/empresas': '2026-12-24',
+  '/servicios': '2026-12-24',
   '/zonas': '2026-12-23',
   '/blog': '2026-12-24',
   '/contacto': '2026-12-23',

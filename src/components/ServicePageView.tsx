@@ -45,6 +45,16 @@ export function ServicePageView({
     .slice(0, 3);
 
   const theme = getServiceCategoryTheme(service.category);
+  const audienceLabel =
+    service.audience === 'Ambos'
+      ? 'Particulares y empresas'
+      : service.audience === 'Empresa'
+        ? 'Empresas y pymes'
+        : 'Particulares';
+  const categoryLabel =
+    service.category === 'Empresas' && service.audience === 'Empresa'
+      ? audienceLabel
+      : `${service.category} · ${audienceLabel}`;
   const steps = service.process ?? [
     { title: 'Nos llamas o escribes', text: 'Por teléfono o WhatsApp. Si hace falta, abrimos una sesión remota.' },
     { title: 'Diagnóstico y presupuesto', text: service.priceNote },
@@ -86,13 +96,7 @@ export function ServicePageView({
         onNavigate={onNavigate}
         icon={getServiceIcon(service.id)}
         tileClass={theme.tile}
-        label={`${service.category} · ${
-          service.audience === 'Ambos'
-            ? 'Particulares y empresas'
-            : service.audience === 'Empresa'
-              ? 'Empresas y pymes'
-              : 'Particulares'
-        }`}
+        label={categoryLabel}
         title={<SafeLineText text={service.title} />}
         lead={service.fullDescription}
         actions={

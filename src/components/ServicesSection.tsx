@@ -18,6 +18,7 @@ interface ServicesSectionProps {
 const CATEGORIES: ServiceCategory[] = [
   'Todos',
   'Reparación',
+  'Equipos',
   'Empresas',
   'Redes y seguridad',
   'Datos y nube',

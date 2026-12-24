@@ -1,6 +1,7 @@
 export type ServiceCategory =
   | 'Todos'
   | 'Reparación'
+  | 'Equipos'
   | 'Empresas'
   | 'Redes y seguridad'
   | 'Datos y nube';

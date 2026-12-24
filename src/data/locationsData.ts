@@ -11,7 +11,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
     seoTitle: 'Reparación de ordenadores en Galapagar | ID Sierra',
     seoDescription:
       'Informático a domicilio en Galapagar (28260): reparamos ordenadores y portátiles e instalamos Wi-Fi. Vamos a tu casa sin cobrar el desplazamiento.',
-    h1: 'Reparación de ordenadores e informático a domicilio en Galapagar',
+    h1: 'Informático a domicilio y reparación de ordenadores en Galapagar',
     localContext:
       'Nuestro taller está en Galapagar, así que llegamos rápido a tu casa o negocio. Vamos al casco urbano y a urbanizaciones como Parquelagos, La Navata, El Guijo o Colonia España, donde los muros gruesos y las casas de varias plantas suelen cortar el Wi-Fi.',
     accessRoute: 'Desde el taller, en Galapagar (M-505 / M-510)',
@@ -48,7 +48,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'el-escorial-san-lorenzo',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     name: 'El Escorial y San Lorenzo',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28280 · 28200',
@@ -68,7 +68,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
     commonNeeds: [
       { text: 'Reparación de ordenadores y portátiles en El Escorial y San Lorenzo', serviceId: 'reparacion-mantenimiento' },
       { text: 'Redes Wi-Fi profesionales para casas de piedra, comercios y hostelería', serviceId: 'redes-cableado-estructurado' },
-      { text: 'Ampliación de SSD y RAM sin perder documentos ni certificados digitales', serviceId: 'reparacion-mantenimiento' },
+      { text: 'Cambio a SSD y ampliación de RAM sin perder documentos ni certificados digitales', serviceId: 'reparacion-mantenimiento' },
       { text: 'Copia de seguridad en la nube y recuperación de datos', serviceId: 'nube-copias-seguridad' },
     ],
     localFaq: [
@@ -185,7 +185,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'las-rozas-majadahonda',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     name: 'Las Rozas y Majadahonda',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28230 – 28232 · 28220',
@@ -195,7 +195,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
       'Soporte informático, redes, nube y reparación de ordenadores en Las Rozas y Majadahonda. Vamos a tu oficina o tu casa, o lo vemos en remoto.',
     h1: 'Mantenimiento informático y reparación en Las Rozas y Majadahonda',
     localContext:
-      'Para pymes, clínicas y autónomos de Las Rozas (Európolis, Parque Empresarial) y Majadahonda que quieren un técnico de confianza cerca. Vamos a tu oficina o a tu casa, y no esperas como con las grandes subcontratas.',
+      'Para pymes, clínicas y autónomos de Las Rozas (Európolis, Parque Empresarial) y Majadahonda que quieren un técnico de confianza cerca. Vamos a tu oficina o a tu casa, y no tienes que esperar como con las grandes empresas subcontratadas.',
     accessRoute: '18 – 22 min por la A-6 o la M-50',
     responseEstimate: 'Remoto en menos de 2 h · visita con cita',
     homeTip:
@@ -367,7 +367,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'soto-del-real-guadalix',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     name: 'Soto del Real y Guadalix de la Sierra',
     region: 'Sierra Norte · M-607 / A-1',
     postalCodes: '28791 · 28794',
@@ -377,7 +377,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
       'Reparación de ordenadores, Wi-Fi, copias de seguridad y soporte técnico para empresas y casas en Soto del Real, Miraflores y Guadalix de la Sierra.',
     h1: 'Informático y soporte técnico en Soto del Real y Guadalix de la Sierra',
     localContext:
-      'En pueblos residenciales y de teletrabajo como Soto del Real, Miraflores de la Sierra o Guadalix suele hacer falta un Wi-Fi de largo alcance, consejo sobre la fibra y el router, y un técnico que te atienda sin bajar a Madrid. Empezamos en remoto y vamos con cita.',
+      'En pueblos residenciales y de teletrabajo como Soto del Real, Miraflores de la Sierra o Guadalix suele hacer falta un Wi-Fi con buena cobertura, consejo sobre la fibra y el router, y un técnico que te atienda sin bajar a Madrid. Empezamos en remoto y vamos con cita.',
     accessRoute: 'Por la M-608 y la M-607',
     responseEstimate: 'Remoto en el día · visita con cita',
     homeTip:

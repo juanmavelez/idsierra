@@ -21,6 +21,8 @@ export function getServiceCategoryTheme(category: ServiceItem['category']): Cate
   switch (category) {
     case 'Reparación':
       return { tile: 'bg-[#047857]', label: 'text-[#065F46]' };
+    case 'Equipos':
+      return { tile: 'bg-[#0F766E]', label: 'text-[#115E59]' };
     case 'Empresas':
       return { tile: 'bg-[#2563EB]', label: 'text-[#1D4ED8]' };
     case 'Redes y seguridad':
