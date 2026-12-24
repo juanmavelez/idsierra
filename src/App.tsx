@@ -26,6 +26,7 @@ import { BLOG_ARTICLES, SERVICES } from './data/siteData';
 import type { AppRoute, ServiceItem, ServiceZone } from './types/site';
 import { buildPath, parseRoute } from './utils/router';
 import { applySeoToDocument } from './utils/seo';
+import { trackContactClicks, trackPageView } from './utils/track';
 
 interface AppProps {
   initialRoute?: AppRoute;
@@ -46,8 +47,11 @@ export default function App({ initialRoute }: AppProps) {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  useEffect(() => trackContactClicks(), []);
+
   useEffect(() => {
     applySeoToDocument(route);
+    trackPageView();
   }, [route]);
 
   const navigate = (nextRoute: AppRoute, sectionId?: string) => {

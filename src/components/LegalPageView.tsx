@@ -98,6 +98,16 @@ export function LegalPageView({ topic, onNavigate }: LegalPageViewProps) {
                 salvo obligación legal.
               </p>
               <p>
+                <strong>Estadísticas de visitas:</strong> para saber qué páginas se leen y cuántas
+                personas nos llaman o escriben desde la web, contamos las visitas a cada página, los
+                toques en los enlaces de teléfono, WhatsApp y correo, y la web desde la que llegas
+                (por ejemplo, Google). No usamos cookies ni herramientas de terceros: lo anota
+                nuestro propio servidor, alojado en Google Cloud, como cualquier petición a la web
+                (página, hora, navegador y dirección IP), y borra ese registro a los 30 días. Solo
+                sacamos totales por día, sin identificar a nadie ni combinarlos con otros datos, con
+                base en nuestro interés legítimo en saber cómo se usa la web.
+              </p>
+              <p>
                 <strong>Tus derechos:</strong> puedes ejercer los derechos de acceso, rectificación,
                 supresión, oposición, limitación y portabilidad escribiendo a{' '}
                 <a
