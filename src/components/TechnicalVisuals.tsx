@@ -49,7 +49,30 @@ function Bar({
   );
 }
 
-export function TopicSchematic({ topic }: { topic: BlogArticle['topic'] }) {
+export function TopicSchematic({
+  topic,
+  slug,
+}: {
+  topic: BlogArticle['topic'];
+  slug?: string;
+}) {
+  if (slug === 'cuanto-cobra-informatico-a-domicilio') {
+    return (
+      <ChartShell
+        title="Cómo se cierra una visita a domicilio"
+        footer={['Presupuesto antes de reparar', 'Sin tarifa única']}
+      >
+        <Bar label="Contar el fallo por teléfono o WhatsApp" value="Primero" barClass="w-[34%] bg-[#64748B]" />
+        <Bar label="Remoto si es software, visita si hay que tocar" value="Después" barClass="w-[67%] bg-[#0EA5E9]" />
+        <Bar
+          label="Precio del trabajo, dicho antes de cambiar piezas"
+          value="Antes de empezar"
+          barClass="w-full bg-[#2563EB]"
+          strong
+        />
+      </ChartShell>
+    );
+  }
   if (topic === 'Hardware') {
     return (
       <ChartShell

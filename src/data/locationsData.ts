@@ -3,7 +3,7 @@ import type { ServiceZone } from '../types/site';
 export const SERVICE_ZONES: ServiceZone[] = [
   {
     slug: 'galapagar',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     name: 'Galapagar',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28260',
@@ -41,6 +41,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
     includedTowns: ['Galapagar centro', 'La Navata', 'Parquelagos', 'Colmenarejo'],
     nearbyZoneSlugs: ['collado-villalba', 'torrelodones', 'el-escorial-san-lorenzo'],
     relatedArticleSlugs: [
+      'cuanto-cobra-informatico-a-domicilio',
       'cuando-cambiar-disco-duro-por-ssd-nvme',
       'mejorar-cobertura-wifi-chalets-oficinas-sierra',
     ],

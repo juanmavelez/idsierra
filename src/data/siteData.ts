@@ -61,7 +61,7 @@ export const PROOF_METRICS = [
 export const SERVICES: ServiceItem[] = [
   {
     id: 'soporte-in-situ-remoto',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     number: '01.',
     title: 'Soporte técnico a domicilio y asistencia remota',
     seoTitle: 'Soporte técnico a domicilio y asistencia remota | ID Sierra',
@@ -108,11 +108,17 @@ export const SERVICES: ServiceItem[] = [
         text: 'Te damos un presupuesto cerrado según el trabajo y, al terminar, te explicamos la causa.',
       },
     ],
+    relatedArticleSlugs: ['cuanto-cobra-informatico-a-domicilio'],
     faqs: [
       {
         question: '¿Cobráis el desplazamiento por venir a casa?',
         answer:
           'No. Vamos a tu casa u oficina sin cobrar el desplazamiento en Galapagar y en nuestra zona habitual de la Sierra Noroeste de Madrid.',
+      },
+      {
+        question: '¿Cuánto cobra un informático a domicilio?',
+        answer:
+          'Depende del trabajo. El desplazamiento no se cobra en Galapagar y la zona habitual. Antes de cambiar una pieza o empezar la reparación te damos el precio. La guía del blog explica qué mueve ese precio.',
       },
       {
         question: '¿Es seguro el acceso remoto a mi ordenador?',
@@ -507,6 +513,84 @@ export const SERVICES: ServiceItem[] = [
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: 'cuanto-cobra-informatico-a-domicilio',
+    title: 'Cuánto cobra un informático a domicilio y cómo se cierra el presupuesto',
+    seoTitle: 'Cuánto cobra un informático a domicilio | ID Sierra',
+    seoDescription:
+      'Qué incluye una visita de informático a domicilio, por qué el precio depende del trabajo y cómo se da el presupuesto antes de reparar. ID Sierra, Galapagar.',
+    topic: 'Mantenimiento',
+    publishedDate: '24 dic 2026',
+    isoDate: '2026-12-24',
+    updatedAt: '2026-12-24',
+    readingMinutes: 5,
+    author: 'Equipo técnico ID Sierra',
+    authorRole: 'Soporte a domicilio en Galapagar',
+    excerpt:
+      'No hay una tarifa única para ir a casa. El desplazamiento no se cobra en la zona habitual, y el precio del trabajo se dice antes de cambiar ninguna pieza.',
+    featured: true,
+    difficulty: 'Básico',
+    relatedServiceId: 'soporte-in-situ-remoto',
+    relatedZoneSlugs: ['galapagar', 'collado-villalba', 'torrelodones'],
+    sections: [
+      {
+        heading: 'No hay un precio único por ir a casa',
+        paragraphs: [
+          'Quien busca «informático a domicilio precio» suele querer una cifra cerrada antes de llamar. Esa cifra no existe de antemano, porque no es lo mismo configurar una impresora que clonar un disco o recuperar archivos de un disco que hace ruido.',
+          'Lo que sí se puede saber antes de la visita es cómo se forma el presupuesto, qué no se cobra aparte y en qué momento se dice el precio. En ID Sierra el desplazamiento no se cobra en Galapagar y en la zona habitual de la Sierra. El trabajo se presupuesta cuando se ha visto qué falla.',
+        ],
+      },
+      {
+        heading: 'Qué se mira para dar el precio',
+        paragraphs: [
+          'El precio depende del trabajo, no de una tarifa publicada por horas. Estas son las cosas que más lo cambian.',
+        ],
+        steps: [
+          'Si el fallo es de software, correo, impresora o configuración, a menudo se puede ver en remoto, sin visita.',
+          'Si hace falta ir a casa, se mira el equipo, la red o la impresora en el sitio.',
+          'Si hay que cambiar una pieza, el precio incluye esa pieza y la mano de obra, y se dice antes de cambiarla.',
+          'Si no compensa reparar el equipo frente a uno nuevo o reacondicionado, se dice también antes de empezar.',
+        ],
+      },
+      {
+        heading: 'Remoto o visita: no siempre hace falta que vayamos',
+        paragraphs: [
+          'Si el ordenador enciende y el problema es de programas, correo, Wi-Fi o impresora, muchas veces basta con una sesión remota. Llamas o escribes por WhatsApp al 616 99 17 41, abres Splashtop SOS y nos das el código temporal de 9 dígitos. Ves en pantalla lo que se hace.',
+          'La visita a domicilio es para lo que hay que tocar: un portátil que no arranca, un disco, una ampliación, una red que no llega a otra planta, o un equipo que no se puede dejar en manos de una conexión remota.',
+        ],
+      },
+      {
+        heading: 'El desplazamiento en la zona habitual',
+        paragraphs: [
+          'En Galapagar y en la zona habitual de la Sierra Noroeste no se cobra el desplazamiento. Fuera de esa zona se confirma antes de salir si hay coste de desplazamiento y cuánto se tarda. En la web, el comprobador de zonas sirve para una urbanización, un pueblo o un código postal.',
+          'El taller de Galapagar, en Calle Ónice 24, es con cita previa. También se puede recoger el equipo o llevarlo al taller cuando la reparación no se puede hacer en casa.',
+        ],
+      },
+      {
+        heading: 'Cuándo se dice el precio',
+        paragraphs: [
+          'Primero se cuenta qué pasa, por teléfono o por WhatsApp. Si se puede orientar en ese momento, se dice si conviene remoto o visita.',
+          'Antes de cambiar una pieza o de empezar la reparación se da un presupuesto. Si el cliente no quiere seguir, no se empieza. Al terminar se prueba el equipo delante y se explica qué se ha hecho.',
+          'Los archivos, fotos, correo y certificados se copian o se clonan antes de tocar el disco, cuando el trabajo lo requiere. Eso forma parte del trabajo, no es un extra sorpresa al final.',
+        ],
+      },
+      {
+        heading: 'Qué preguntar antes de aceptar un presupuesto',
+        paragraphs: [
+          'Sirve para cualquier técnico, no solo para nosotros.',
+        ],
+        steps: [
+          '¿El desplazamiento está incluido o se cobra aparte?',
+          '¿El precio es del trabajo terminado o solo del diagnóstico?',
+          '¿Qué pasa si al abrirlo aparece otra avería?',
+          '¿Se conservan los archivos?',
+          '¿Hay garantía sobre la reparación y, si hay pieza, sobre esa pieza?',
+        ],
+      },
+    ],
+    summaryTip:
+      'Si quieres saber qué costaría tu caso, llámanos o escribe por WhatsApp al 616 99 17 41 y cuéntanos qué le pasa al equipo. Te decimos si se puede ver en remoto o si vamos a casa.',
+  },
+  {
     slug: 'cuando-cambiar-disco-duro-por-ssd-nvme',
     title: 'Cómo saber si tu portátil necesita un SSD NVMe antes de comprar otro',
     seoTitle: 'Cómo saber si tu portátil lento necesita un SSD NVMe',
@@ -521,7 +605,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorRole: 'Soporte de hardware en Galapagar',
     excerpt:
       'Antes de jubilar un ordenador de cuatro o cinco años, mira cuánto disco y memoria usa en el Administrador de tareas. Muchas veces basta con ampliarlo para que vuelva a ir rápido.',
-    featured: true,
     difficulty: 'Básico',
     relatedServiceId: 'reparacion-mantenimiento',
     relatedZoneSlugs: ['galapagar', 'el-escorial-san-lorenzo', 'collado-villalba'],
