@@ -71,7 +71,7 @@ export const SERVICES: ServiceItem[] = [
       'Vamos a tu casa u oficina sin cobrar el desplazamiento en la zona, o nos conectamos en remoto para arreglar fallos de software y configuración.',
     fullDescription:
       'No siempre se puede desenchufar el ordenador y llevarlo a un taller. Vamos a tu casa o negocio en Galapagar y la Sierra de Madrid, o nos conectamos en remoto con tu permiso para arreglar en el momento problemas de correo, impresoras o sistema.',
-    priceLabel: '0 € desplazamiento',
+    priceLabel: '0 € de desplazamiento',
     priceNote: 'Presupuesto cerrado según el trabajo',
     turnaround: 'En el día según disponibilidad',
     warranty: 'Garantía directa sobre la reparación',
@@ -86,7 +86,7 @@ export const SERVICES: ServiceItem[] = [
     commonCases: [
       'La impresora o el escáner han dejado de funcionar',
       'El ordenador va lento o se queda bloqueado',
-      'El correo no envía o no recibe',
+      'El correo no se envía o no se recibe',
       'Windows o macOS dan un error que no sabes resolver',
       'Hay que dejar listo un puesto para teletrabajar',
     ],
@@ -202,7 +202,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'igualas-mantenimiento',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     number: '03.',
     title: 'Planes de mantenimiento informático para empresas',
     seoTitle: 'Igualas de mantenimiento informático para pymes | ID Sierra',
@@ -373,22 +373,22 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'venta-asesoramiento-equipos',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     number: '07.',
     title: 'Venta y asesoramiento de equipos informáticos',
     seoTitle: 'Venta y asesoramiento de equipos informáticos | ID Sierra',
-    category: 'Reparación',
+    category: 'Equipos',
     audience: 'Particular',
     shortDescription:
       'Ordenadores de sobremesa, portátiles, componentes y periféricos elegidos según tu uso real y tu presupuesto, entregados listos para usar.',
     fullDescription:
       'Te ahorramos pagar de más por prestaciones que no necesitas, o quedarte corto de memoria y de disco. Elegimos equipos fiables, los preparamos en limpio y pasamos todos tus datos y programas desde el ordenador antiguo.',
     priceLabel: 'Presupuesto cerrado',
-    priceNote: 'Sin compromiso · entregado y configurado',
+    priceNote: 'Sin compromiso · incluye entrega y configuración',
     turnaround: 'Según disponibilidad del fabricante',
     warranty: 'Garantía oficial + puesta en marcha',
     includes: [
-      'Te aconsejamos comparando marcas y lo que duran de verdad',
+      'Comparamos marcas y te decimos cuáles duran de verdad',
       'Ordenadores de sobremesa, portátiles, monitores e impresoras',
       'Instalación inicial, actualizaciones y configuración de seguridad',
       'Pasamos todos tus documentos, fotos, correo y certificados',
@@ -406,11 +406,11 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'equipos-reacondicionados-montaje-medida',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     number: '08.',
     title: 'Equipos reacondicionados y montaje a medida',
     seoTitle: 'Equipos reacondicionados y montaje a medida | ID Sierra',
-    category: 'Reparación',
+    category: 'Equipos',
     audience: 'Ambos',
     shortDescription:
       'Ordenadores profesionales reacondicionados, revisados y con garantía, y montaje de PC a medida para oficina, estudio, diseño o gaming.',
@@ -432,13 +432,13 @@ export const SERVICES: ServiceItem[] = [
       {
         question: '¿Qué diferencia hay entre un equipo reacondicionado profesional y uno de segunda mano?',
         answer:
-          'Los reacondicionados que vendemos vienen de gama empresarial, se limpian y revisan por completo, llevan el disco y la batería comprobados y tienen garantía directa de ID Sierra.',
+          'Los reacondicionados que vendemos son de gama empresarial, se limpian y revisan por completo, llevan el disco y la batería comprobados y tienen garantía directa de ID Sierra.',
       },
     ],
   },
   {
     id: 'recuperacion-avanzada-datos',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     number: '09.',
     title: 'Recuperación avanzada de datos',
     seoTitle: 'Recuperación avanzada de datos en Galapagar | ID Sierra',
@@ -471,7 +471,7 @@ export const SERVICES: ServiceItem[] = [
     process: [
       {
         title: 'Deja de usar el dispositivo',
-        text: 'Apágalo y desconéctalo. Cada intento de lectura o programa de reparación puede sobrescribir lo que todavía se puede recuperar.',
+        text: 'Apágalo y desconéctalo. Cada intento de lectura o programa de recuperación puede sobrescribir lo que todavía se puede recuperar.',
       },
       {
         title: 'Diagnóstico sin escribir en el disco',
@@ -483,14 +483,14 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: 'Entrega de tus archivos',
-        text: 'Recibes los datos recuperados en un disco nuevo o en una copia de seguridad. Si la avería mecánica es grave, gestionamos el laboratorio de cámara limpia.',
+        text: 'Recibes los datos recuperados en un disco nuevo o en una copia de seguridad. Si la avería mecánica es grave, gestionamos el envío a un laboratorio de cámara limpia.',
       },
     ],
     faqs: [
       {
         question: '¿Qué hago si mi disco duro hace ruido o no se abre?',
         answer:
-          'Apágalo y desconéctalo enseguida. No pases programas de reparación ni intentes leerlo una y otra vez: puedes dañar los platos o sobrescribir archivos que aún se pueden recuperar.',
+          'Apágalo y desconéctalo enseguida. No uses programas de recuperación ni intentes leerlo una y otra vez: puedes dañar los platos o sobrescribir archivos que aún se pueden recuperar.',
       },
       {
         question: '¿Se pueden recuperar archivos después de formatear?',
@@ -652,7 +652,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Redes Wi-Fi',
     publishedDate: '4 dic 2026',
     isoDate: '2026-12-04',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     readingMinutes: 6,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Especialistas en redes y cableado',
@@ -699,7 +699,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Seguridad',
     publishedDate: '26 nov 2026',
     isoDate: '2026-11-26',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     readingMinutes: 5,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Nube y copias de seguridad',
@@ -729,12 +729,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: 'Sincronizar con la nube no es hacer copia de seguridad',
         paragraphs: [
-          'Los discos en la nube sincronizan los cambios al momento: si borras archivos por error o entra un virus, el cambio también puede llegar a la nube. Usa siempre copias con historial de versiones o una copia independiente.',
+          'Los servicios de almacenamiento en la nube sincronizan los cambios al momento: si borras archivos por error o entra un virus, el cambio también puede llegar a la nube. Usa siempre copias con historial de versiones o una copia independiente.',
         ],
       },
     ],
     summaryTip:
-      'Si quieres copias automáticas, locales y en la nube, para tu empresa en la Sierra de Madrid, pregúntanos sin compromiso.',
+      'Si quieres copias automáticas locales y en la nube para tu empresa en la Sierra de Madrid, pregúntanos sin compromiso.',
   },
   {
     slug: 'solucionar-ordenador-no-enciende-windows',
@@ -745,7 +745,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Windows',
     publishedDate: '18 nov 2026',
     isoDate: '2026-11-18',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     readingMinutes: 4,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Soporte técnico en Galapagar',
@@ -756,7 +756,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     relatedZoneSlugs: ['el-escorial-san-lorenzo', 'moralzarzal-alpedrete-guadarrama', 'galapagar'],
     sections: [
       {
-        heading: '1. Descarga la energía residual',
+        heading: '1. Descarga la carga residual',
         paragraphs: [
           'En muchos portátiles modernos con USB-C, el circuito de carga se queda bloqueado cuando la suspensión falla o hay una pequeña variación de tensión.',
         ],
@@ -795,7 +795,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Mantenimiento',
     publishedDate: '9 nov 2026',
     isoDate: '2026-11-09',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     readingMinutes: 4,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Mantenimiento de equipos',
@@ -835,7 +835,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Seguridad',
     publishedDate: '30 oct 2026',
     isoDate: '2026-10-30',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
     readingMinutes: 5,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Redes y seguridad informática',
@@ -852,7 +852,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
         steps: [
           'Mira siempre la dirección completa del remitente, no solo el nombre.',
-          'Desconfía de los mensajes con mucha prisa, cuentas bloqueadas o recargos inmediatos.',
+          'Desconfía de los mensajes que te meten prisa o hablan de cuentas bloqueadas o recargos inmediatos.',
           'Pasa el cursor por encima del enlace antes de pulsar y mira a qué dirección lleva de verdad.',
           'Si un proveedor te avisa de que cambia de cuenta bancaria, confírmalo llamando al teléfono que ya tenías guardado.',
         ],

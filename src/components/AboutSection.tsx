@@ -11,7 +11,7 @@ interface AboutSectionProps {
 const WORKFLOW_STEPS = [
   {
     title: 'Nos cuentas qué pasa',
-    description: `Llámanos o escríbenos por WhatsApp al ${BUSINESS_INFO.phoneDisplay}. Te decimos si se puede arreglar en el momento por remoto o si es mejor ir a tu casa u oficina.`,
+    description: `Llámanos o escríbenos por WhatsApp al ${BUSINESS_INFO.phoneDisplay}. Te decimos si se puede arreglar en el momento en remoto o si es mejor ir a tu casa u oficina.`,
   },
   {
     title: 'Vamos, lo miramos y te damos precio',
