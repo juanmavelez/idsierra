@@ -10,9 +10,9 @@ export function trackPageView() {
   if (path === lastPath) return;
 
   const params: Record<string, string> = { t: 'pv', p: path };
-  if (lastPath === null && document.referrer) {
-    const source = new URL(document.referrer).hostname;
-    if (source !== window.location.hostname) params.r = source;
+  if (lastPath === null) {
+    const source = document.referrer ? new URL(document.referrer).hostname : '';
+    params.r = source === window.location.hostname ? '' : source;
   }
   lastPath = path;
   send(params);
