@@ -25,13 +25,13 @@ export function BrandMark({
       className={className}
     >
       <path
-        d="M6.5 29.5L22.5 6.8L32 23.2L40 12.8L52 29.5"
+        d="M6 30L21.5 7L31.5 22L39.5 11.5L52 30"
         stroke={peakColor}
-        strokeWidth="5.8"
+        strokeWidth="6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <rect x="47.5" y="3.8" width="8.5" height="8.5" rx="1.6" fill={pixelColor} />
+      <rect x="46.5" y="3.5" width="9.5" height="9.5" rx="2.2" fill={pixelColor} />
     </svg>
   );
 }
