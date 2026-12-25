@@ -44,9 +44,9 @@ const WORK_MODES = [
   },
   {
     icon: MapPin,
-    title: 'En nuestro taller de Galapagar (con cita previa)',
+    title: 'En el taller, con recogida y entrega',
     description:
-      'En nuestro taller reparamos placas base y fuentes, limpiamos el interior de los equipos, recuperamos datos de discos, preparamos ordenadores reacondicionados y montamos PC a medida.',
+      'Recogemos el equipo, y en el taller reparamos placas base y fuentes, limpiamos el interior de los equipos, recuperamos datos de discos, preparamos ordenadores reacondicionados y montamos PC a medida.',
   },
   {
     icon: Laptop,
@@ -67,7 +67,7 @@ export function AboutPageView({ onNavigate }: AboutPageViewProps) {
         icon={MapPin}
         tileClass="bg-[#047857]"
         accent="green"
-        label={`${BUSINESS_INFO.address} · ${BUSINESS_INFO.cityLine} · Cita previa`}
+        label={`${BUSINESS_INFO.publicLocation} · A domicilio y en remoto`}
         title="Más de 20 años reparando ordenadores en la Sierra de Madrid"
         lead={`En ${BUSINESS_INFO.brandFullName} (${BUSINESS_INFO.name}) vamos a casas, despachos y negocios de Galapagar y toda la Sierra a arreglar ordenadores, redes y averías informáticas. Hablas directamente con el técnico, sin centralitas.`}
         secondaryLead="Cuando tu portátil no arranca o falla la red de la oficina, necesitas una respuesta clara y práctica, sin palabrería técnica ni sorpresas en la factura."

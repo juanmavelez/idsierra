@@ -75,8 +75,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div>
             <h3 className={HEADING}>Contacto</h3>
-            <p>{BUSINESS_INFO.address}</p>
-            <p>{BUSINESS_INFO.cityLine}</p>
+            <p>{BUSINESS_INFO.publicServiceArea}</p>
             <ul className="mt-2">
               <li>
                 <a

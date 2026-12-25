@@ -42,7 +42,7 @@ function resolveAssetUrl(assetPath?: string): string {
 
 export function buildOrganizationJsonLd(): Record<string, unknown> {
   return {
-    '@type': ['ComputerStore', 'ProfessionalService'],
+    '@type': 'ProfessionalService',
     '@id': ORG_ID,
     name: 'ID Sierra — Informática de la Sierra',
     legalName: BUSINESS_INFO.brandFullName,
@@ -61,20 +61,11 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
     priceRange: '€€',
     logo: `${SITE_ORIGIN}/apple-touch-icon.png`,
     image: DEFAULT_OG_IMAGE,
-    hasMap: BUSINESS_INFO.googleMapsUrl,
-    sameAs: [BUSINESS_INFO.googleMapsUrl],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: BUSINESS_INFO.address,
       addressLocality: 'Galapagar',
       addressRegion: 'Madrid',
-      postalCode: '28260',
       addressCountry: 'ES',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: BUSINESS_INFO.coordinates.lat,
-      longitude: BUSINESS_INFO.coordinates.lng,
     },
     areaServed: [
       ...GBP_PRIORITY_MUNICIPALITIES.map((name) => ({ '@type': 'City', name })),

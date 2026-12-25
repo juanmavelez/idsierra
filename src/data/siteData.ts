@@ -6,8 +6,11 @@ export const BUSINESS_INFO = {
   legalName: 'Informática de la Sierra (ID Sierra)',
   domain: 'https://www.idsierra.net',
   tagline: 'Informático a domicilio y reparación de ordenadores en Galapagar y la Sierra de Madrid',
+  // Postal domicile kept for /aviso-legal and /politica-de-privacidad (LSSI-CE / GDPR).
   address: 'Calle Ónice, 24, Bajo',
   cityLine: '28260 Galapagar, Madrid',
+  publicLocation: 'Galapagar, Madrid',
+  publicServiceArea: 'Galapagar, Sierra de Madrid y Madrid Norte',
   district: 'Galapagar · Sierra de Madrid',
   phoneDisplay: '616 99 17 41',
   phoneHref: 'tel:+34616991741',
@@ -30,12 +33,8 @@ export const BUSINESS_INFO = {
   foundingDate: '2004-04-03',
   googleMapsUrl:
     'https://www.google.com/maps/place/Inform%C3%A1tica+de+la+Sierra/@40.6075118,-4.0337597,17z/data=!3m1!4b1!4m6!3m5!1s0xd4175f266e7a149:0x70aa6166bc56a47c!8m2!3d40.6075078!4d-4.0311901!16s%2Fg%2F11stghsh2t',
-  coordinates: {
-    lat: 40.6075078,
-    lng: -4.0311901,
-  },
   accessNote:
-    'Vamos a tu casa u oficina sin cobrar el desplazamiento. También recogemos el equipo o te atendemos en el taller con cita previa.',
+    'Vamos a tu casa u oficina sin cobrar el desplazamiento. Si hace falta, recogemos el equipo y te lo devolvemos.',
   serviceAreas: [
     'Galapagar',
     'Torrelodones',
@@ -166,7 +165,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: 'Diagnóstico en el taller',
-        text: 'Lo recogemos en tu casa sin coste de desplazamiento, o lo traes con cita. En el taller de Galapagar revisamos alimentación, memoria, disco y temperatura.',
+        text: 'Lo recogemos en tu casa sin coste de desplazamiento. En el taller revisamos alimentación, memoria, disco y temperatura.',
       },
       {
         title: 'Presupuesto antes de reparar',
@@ -191,7 +190,7 @@ export const SERVICES: ServiceItem[] = [
       {
         question: '¿Tengo que llevar el ordenador al taller?',
         answer:
-          'No hace falta. Lo recogemos y te lo devolvemos sin cobrar el desplazamiento. Si prefieres traerlo, en el taller de Galapagar atendemos con cita previa. Los problemas de software se pueden resolver en remoto.',
+          'No hace falta. Lo recogemos y te lo devolvemos sin cobrar el desplazamiento. Los problemas de software se pueden resolver en remoto.',
       },
       {
         question: '¿Cada cuánto conviene hacer una limpieza interna?',
@@ -276,7 +275,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'redes-cableado-estructurado',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
     number: '04.',
     title: 'Instalación de redes Wi-Fi y cableado estructurado',
     seoTitle: 'Instalación de Wi-Fi y cableado estructurado | ID Sierra',
@@ -308,7 +307,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'internet-comunicaciones',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
     number: '05.',
     title: 'Internet y comunicaciones',
     seoTitle: 'Internet, routers y VPN en la Sierra de Madrid | ID Sierra',
@@ -341,7 +340,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'nube-copias-seguridad',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
     number: '06.',
     title: 'Servicios en la nube y copias de seguridad',
     seoTitle: 'Servicios en la nube y copias de seguridad | ID Sierra',
@@ -373,7 +372,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'venta-asesoramiento-equipos',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     number: '07.',
     title: 'Venta y asesoramiento de equipos informáticos',
     seoTitle: 'Venta y asesoramiento de equipos informáticos | ID Sierra',
@@ -406,7 +405,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'equipos-reacondicionados-montaje-medida',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     number: '08.',
     title: 'Equipos reacondicionados y montaje a medida',
     seoTitle: 'Equipos reacondicionados y montaje a medida | ID Sierra',
@@ -438,7 +437,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'recuperacion-avanzada-datos',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     number: '09.',
     title: 'Recuperación avanzada de datos',
     seoTitle: 'Recuperación avanzada de datos en Galapagar | ID Sierra',
@@ -495,7 +494,7 @@ export const SERVICES: ServiceItem[] = [
       {
         question: '¿Se pueden recuperar archivos después de formatear?',
         answer:
-          'En muchos casos sí, siempre que no se haya seguido escribiendo en la unidad. Por eso conviene dejar de usarla en cuanto notes el error y traerla tal cual está.',
+          'En muchos casos sí, siempre que no se haya seguido escribiendo en la unidad. Por eso conviene dejar de usarla en cuanto notes el error y guardarla tal cual está hasta que la recojamos.',
       },
       {
         question: '¿Y si el disco tiene una avería mecánica?',
@@ -562,7 +561,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: 'El desplazamiento',
         paragraphs: [
           'No cobramos el desplazamiento en ninguno de los sitios a los que vamos. Si tu pueblo no aparece en la web, escríbenos y te confirmamos si podemos ir y cuánto solemos tardar. En la web, el comprobador de zonas sirve para una urbanización, un pueblo o un código postal.',
-          'El taller de Galapagar, en Calle Ónice 24, es con cita previa. También se puede recoger el equipo o llevarlo al taller cuando la reparación no se puede hacer en casa.',
+          'Si la reparación no se puede hacer en casa, recogemos el equipo y te lo devolvemos, sin cobrar el desplazamiento.',
         ],
       },
       {
@@ -599,7 +598,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Hardware',
     publishedDate: '12 dic 2026',
     isoDate: '2026-12-12',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
     readingMinutes: 5,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Soporte de hardware en Galapagar',
@@ -641,7 +640,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
     summaryTip:
-      'Haz siempre una copia de tus documentos antes de abrir el ordenador o clonar el disco. Si prefieres no arriesgarte, lo hacemos nosotros sin que pierdas tus datos: lo recogemos en tu casa o lo traes al taller.',
+      'Haz siempre una copia de tus documentos antes de abrir el ordenador o clonar el disco. Si prefieres no arriesgarte, lo hacemos nosotros sin que pierdas tus datos: lo recogemos en tu casa y te lo devolvemos.',
   },
   {
     slug: 'mejorar-cobertura-wifi-chalets-oficinas-sierra',
@@ -652,7 +651,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Redes Wi-Fi',
     publishedDate: '4 dic 2026',
     isoDate: '2026-12-04',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     readingMinutes: 6,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Especialistas en redes y cableado',
@@ -699,7 +698,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Seguridad',
     publishedDate: '26 nov 2026',
     isoDate: '2026-11-26',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     readingMinutes: 5,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Nube y copias de seguridad',
@@ -745,7 +744,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Windows',
     publishedDate: '18 nov 2026',
     isoDate: '2026-11-18',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     readingMinutes: 4,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Soporte técnico en Galapagar',
@@ -795,7 +794,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Mantenimiento',
     publishedDate: '9 nov 2026',
     isoDate: '2026-11-09',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     readingMinutes: 4,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Mantenimiento de equipos',
@@ -835,7 +834,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Seguridad',
     publishedDate: '30 oct 2026',
     isoDate: '2026-10-30',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     readingMinutes: 5,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Redes y seguridad informática',
