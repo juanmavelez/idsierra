@@ -6,7 +6,7 @@ The live site is a prerendered React app served by nginx on Google Cloud Run. A 
 
 ## Local development
 
-Requires Node.js 22.
+Requires Node.js 26.
 
 ```bash
 npm ci
