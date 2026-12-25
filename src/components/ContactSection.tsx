@@ -1,6 +1,6 @@
 import { ChevronDown, Mail, MapPin, Phone, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/siteData';
-import { buttonClass, OutwardArrow, WhatsAppButton } from './Button';
+import { buttonClass, WhatsAppButton } from './Button';
 
 export interface ContactIntent {
   label: string;
@@ -181,21 +181,19 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 ))}
               </ol>
               <div className="flex flex-col gap-3 @min-[32rem]:flex-row">
+                <a
+                  href={BUSINESS_INFO.remoteToolUrl}
+                  className={`${buttonClass({ kind: 'primary', size: 'md' })} w-full @min-[32rem]:flex-1`}
+                >
+                  Descargar Splashtop
+                </a>
                 <WhatsAppButton
                   href={whatsappUrl}
                   size="md"
-                  kind="primary"
                   className="w-full @min-[32rem]:flex-1"
                 >
                   Pedir sesión por WhatsApp
                 </WhatsAppButton>
-                <a
-                  href={BUSINESS_INFO.remoteToolUrl}
-                  className={`${buttonClass({ kind: 'outline', size: 'md' })} w-full @min-[32rem]:flex-1`}
-                >
-                  <span>Abrir Splashtop SOS</span>
-                  <OutwardArrow className="w-[18px] h-[18px]" />
-                </a>
               </div>
 
               <details className="pt-4 border-t-2 border-[#DBEAFE] group">
@@ -210,7 +208,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 <div className="pt-3 space-y-4 text-[15px] text-[#334155]">
                   <ol className="space-y-2 list-decimal list-inside leading-relaxed">
                     <li>
-                      Pulsa en <strong className="text-[#0F172A]">Abrir Splashtop SOS</strong> para
+                      Pulsa en <strong className="text-[#0F172A]">Descargar Splashtop</strong> para
                       descargar el programa temporal para Windows o Mac.
                     </li>
                     <li>
