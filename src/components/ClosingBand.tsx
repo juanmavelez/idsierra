@@ -1,7 +1,7 @@
 import { Laptop, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/siteData';
 import type { AppRoute } from '../types/site';
-import { OutwardArrow, TextLink } from './Button';
+import { TextLink } from './Button';
 import { SectionHeader } from './SectionHeader';
 
 interface ClosingBandProps {
@@ -65,9 +65,8 @@ export function ClosingBand({ onNavigate }: ClosingBandProps) {
               <Laptop className="w-[22px] h-[22px]" strokeWidth={2.2} aria-hidden="true" />
               Soporte remoto
             </span>
-            <span className="flex items-center gap-2.5 font-display text-[26px] font-extrabold tracking-[-0.02em] leading-[1.15]">
-              Abrir {BUSINESS_INFO.remoteToolName}
-              <OutwardArrow className="w-[22px] h-[22px]" />
+            <span className="font-display text-[26px] font-extrabold tracking-[-0.02em] leading-[1.15]">
+              Descargar Splashtop
             </span>
             <span className="text-base leading-snug text-[#CBD5E1]">
               Nos das un código de 9 dígitos y ves todo lo que hacemos.

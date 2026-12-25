@@ -88,7 +88,7 @@ export function HomeTriageCard({ onNavigate, onRequestService }: HomeTriageCardP
               type="button"
               aria-pressed={isActive}
               onClick={() => setSelectedSymptom(symptom.id)}
-              className={`min-h-11 lg:min-h-10 px-3.5 rounded-full text-[15px] font-semibold cursor-pointer transition-colors ${
+              className={`min-h-11 px-3.5 rounded-full text-[15px] font-semibold cursor-pointer transition-colors ${
                 isActive
                   ? 'bg-[#0F172A] text-white'
                   : 'bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0]'

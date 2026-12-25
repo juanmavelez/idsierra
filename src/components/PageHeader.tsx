@@ -130,7 +130,11 @@ export function PageHeader({
                 {secondaryLead}
               </p>
             )}
-            {actions && <div className="mt-8 flex flex-wrap items-center gap-3.5">{actions}</div>}
+            {actions && (
+              <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 [&>*]:w-full sm:[&>*]:w-auto">
+                {actions}
+              </div>
+            )}
             {phoneLine && (
               <div className="mt-5">
                 <PhoneLine onDark={dark} />

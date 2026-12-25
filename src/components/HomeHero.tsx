@@ -43,16 +43,16 @@ export function HomeHero({ onNavigate, onRequestService }: HomeHeroProps) {
               portátiles, arreglamos el Wi-Fi y llevamos el mantenimiento informático de empresas.
               Hablas siempre con el técnico.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
               <AppLink
                 route={{ page: 'contacto' }}
                 onNavigate={onNavigate}
-                className={buttonClass({ kind: 'primary', size: 'lg' })}
+                className={`${buttonClass({ kind: 'primary', size: 'lg' })} w-full sm:w-auto`}
               >
                 <span>Pedir visita a domicilio</span>
                 <ForwardArrow />
               </AppLink>
-              <WhatsAppButton onDark />
+              <WhatsAppButton onDark className="w-full sm:w-auto" />
             </div>
             <div className="mt-4 lg:hidden">
               <PhoneLine onDark />
