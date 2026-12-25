@@ -281,15 +281,15 @@ export function ZoneCorridorVisual({ zone }: { zone: ServiceZone }) {
         </span>
       </div>
 
-      <div className="grid grid-cols-[auto_minmax(1.25rem,1fr)_minmax(0,1.2fr)] items-center gap-2 sm:gap-3 text-[15px]">
-        <div className="px-3 py-2 rounded-xl bg-[#0F172A] text-white font-semibold whitespace-nowrap">
+      <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[auto_minmax(1.25rem,1fr)_minmax(9.5rem,1.15fr)] sm:items-center sm:gap-3 text-[15px]">
+        <div className="self-start px-3 py-2 rounded-xl bg-[#0F172A] text-white font-semibold whitespace-nowrap">
           Galapagar · 28260
         </div>
-        <div className="relative flex items-center min-w-0" aria-hidden="true">
+        <div className="hidden sm:flex relative items-center min-w-0" aria-hidden="true">
           <div className="w-full border-t-[3px] border-dashed border-[#93C5FD]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#059669] shrink-0" />
         </div>
-        <div className="min-w-0 px-3 py-2 rounded-xl bg-[#ECFDF5] text-[#065F46] font-bold text-right leading-snug break-words">
+        <div className="px-3 py-2 rounded-xl bg-[#ECFDF5] text-[#065F46] font-bold leading-snug sm:text-right">
           {zone.name}
         </div>
       </div>
