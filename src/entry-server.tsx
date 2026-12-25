@@ -46,7 +46,7 @@ export function getLlmsFullMarkdown(): string {
     `# ${BUSINESS_INFO.name} (${BUSINESS_INFO.brandFullName}) — Guía completa`,
     '',
     `> Web oficial: ${BUSINESS_INFO.domain}/`,
-    `> ${BUSINESS_INFO.tagline}. Más de 20 años de experiencia, con taller en Galapagar (Madrid). Vamos a casas y oficinas sin cobrar el desplazamiento en la zona y damos soporte remoto en toda España con ${BUSINESS_INFO.remoteToolName}.`,
+    `> ${BUSINESS_INFO.tagline}. Más de 20 años de experiencia, con taller en Galapagar (Madrid). Vamos a casas y oficinas sin cobrar el desplazamiento y damos soporte remoto en toda España con ${BUSINESS_INFO.remoteToolName}.`,
     '',
     '## Datos de contacto y horario',
     `- Nombre comercial: ${BUSINESS_INFO.brandFullName} / ${BUSINESS_INFO.name}`,
@@ -115,14 +115,14 @@ function escapeXml(value: string): string {
 }
 
 const STATIC_PAGE_UPDATED_AT = {
-  '/': '2026-12-24',
-  '/sobre-nosotros': '2026-12-23',
-  '/particulares': '2026-12-24',
-  '/empresas': '2026-12-24',
-  '/servicios': '2026-12-24',
-  '/zonas': '2026-12-23',
-  '/blog': '2026-12-24',
-  '/contacto': '2026-12-23',
+  '/': '2026-12-25',
+  '/sobre-nosotros': '2026-12-25',
+  '/particulares': '2026-12-25',
+  '/empresas': '2026-12-25',
+  '/servicios': '2026-12-25',
+  '/zonas': '2026-12-25',
+  '/blog': '2026-12-25',
+  '/contacto': '2026-12-25',
 };
 
 export function getSitemapXml(): string {

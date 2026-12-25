@@ -60,7 +60,7 @@ export function ServicesSection({ onNavigate, onRequestService }: ServicesSectio
           label="Qué hacemos"
           id="servicios-heading"
           title="Servicios informáticos"
-          lead="Para particulares y empresas de Galapagar, la Sierra y Madrid. Vamos a tu casa u oficina sin cobrar el desplazamiento en la zona, o lo arreglamos en remoto. Presupuesto claro antes de empezar."
+          lead="Para particulares y empresas de Galapagar, la Sierra y Madrid. Vamos a tu casa u oficina sin cobrar el desplazamiento, o lo arreglamos en remoto. Presupuesto claro antes de empezar."
           action={
             <search className="relative w-full lg:w-80 shrink-0">
               <Search

@@ -35,7 +35,7 @@ export function AudiencePageView({
 
   const highlights = isHome
     ? [
-        'Vamos a tu casa sin cobrar el desplazamiento en Galapagar y pueblos cercanos de la Sierra',
+        'Vamos a tu casa sin cobrar el desplazamiento',
         'Conservas tus fotos, documentos y certificados en cada reparación',
         'Arreglamos en remoto la lentitud, el correo, los virus y las impresoras',
         'Te damos el presupuesto antes de cambiar ninguna pieza',

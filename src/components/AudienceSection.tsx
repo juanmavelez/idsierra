@@ -99,7 +99,7 @@ export function AudienceSection({ onNavigate }: AudienceSectionProps) {
                 <span>Ver servicios para particulares</span>
                 <ForwardArrow />
               </AppLink>
-              <span className="text-[15px] font-bold text-[#065F46]">0 € de desplazamiento en la zona</span>
+              <span className="text-[15px] font-bold text-[#065F46]">0 € de desplazamiento</span>
             </div>
           </article>
 

@@ -53,7 +53,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
       'IDSIERRA',
     ],
     description:
-      'Informática de la Sierra (ID Sierra): informático a domicilio y soporte técnico en Galapagar (Madrid), con más de 20 años de experiencia. Vamos a casas y oficinas sin cobrar el desplazamiento en la zona. Reparación de ordenadores, redes Wi-Fi y cableado, copias de seguridad y nube, recuperación de datos, equipos reacondicionados y montaje a medida, y planes de mantenimiento para empresas, con soporte remoto por Splashtop SOS.',
+      'Informática de la Sierra (ID Sierra): informático a domicilio y soporte técnico en Galapagar (Madrid), con más de 20 años de experiencia. Vamos a casas y oficinas sin cobrar el desplazamiento. Reparación de ordenadores, redes Wi-Fi y cableado, copias de seguridad y nube, recuperación de datos, equipos reacondicionados y montaje a medida, y planes de mantenimiento para empresas, con soporte remoto por Splashtop SOS.',
     url: `${SITE_ORIGIN}/`,
     foundingDate: BUSINESS_INFO.foundingDate,
     telephone: '+34616991741',
@@ -195,7 +195,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
 
     case 'about': {
       const description =
-        'Conoce a Informática de la Sierra (ID Sierra), en Galapagar: más de 20 años reparando ordenadores a domicilio, sin cobrar el desplazamiento en la zona.';
+        'Conoce a Informática de la Sierra (ID Sierra), en Galapagar: más de 20 años reparando ordenadores a domicilio, sin cobrar el desplazamiento.';
       return {
         title: 'Sobre nosotros: más de 20 años en Galapagar | ID Sierra',
         description,

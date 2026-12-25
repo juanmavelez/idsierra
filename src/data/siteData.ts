@@ -35,7 +35,7 @@ export const BUSINESS_INFO = {
     lng: -4.0311901,
   },
   accessNote:
-    'Vamos a tu casa u oficina sin cobrar el desplazamiento en Galapagar y alrededores. También recogemos el equipo o te atendemos en el taller con cita previa.',
+    'Vamos a tu casa u oficina sin cobrar el desplazamiento. También recogemos el equipo o te atendemos en el taller con cita previa.',
   serviceAreas: [
     'Galapagar',
     'Torrelodones',
@@ -53,7 +53,7 @@ export const BUSINESS_INFO = {
 
 export const PROOF_METRICS = [
   { value: '+20 años', label: 'De experiencia en la Sierra de Madrid' },
-  { value: '0 €', label: 'Desplazamiento en Galapagar y alrededores' },
+  { value: '0 €', label: 'Desplazamiento en todas las zonas' },
   { value: '7 días', label: 'Atendemos de lunes a domingo' },
   { value: 'A domicilio y remoto', label: 'Para particulares y empresas' },
 ];
@@ -61,14 +61,14 @@ export const PROOF_METRICS = [
 export const SERVICES: ServiceItem[] = [
   {
     id: 'soporte-in-situ-remoto',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     number: '01.',
     title: 'Soporte técnico a domicilio y asistencia remota',
     seoTitle: 'Soporte técnico a domicilio y asistencia remota | ID Sierra',
     category: 'Reparación',
     audience: 'Ambos',
     shortDescription:
-      'Vamos a tu casa u oficina sin cobrar el desplazamiento en la zona, o nos conectamos en remoto para arreglar fallos de software y configuración.',
+      'Vamos a tu casa u oficina sin cobrar el desplazamiento, o nos conectamos en remoto para arreglar fallos de software y configuración.',
     fullDescription:
       'No siempre se puede desenchufar el ordenador y llevarlo a un taller. Vamos a tu casa o negocio en Galapagar y la Sierra de Madrid, o nos conectamos en remoto con tu permiso para arreglar en el momento problemas de correo, impresoras o sistema.',
     priceLabel: '0 € de desplazamiento',
@@ -76,7 +76,7 @@ export const SERVICES: ServiceItem[] = [
     turnaround: 'En el día según disponibilidad',
     warranty: 'Garantía directa sobre la reparación',
     includes: [
-      'Vamos a tu casa u oficina sin cobrar el desplazamiento en Galapagar y nuestra zona habitual de la Sierra',
+      'Vamos a tu casa u oficina sin cobrar el desplazamiento',
       'Nos conectamos en remoto con Splashtop SOS y un código temporal que tú nos das',
       'Configuramos impresoras, escáneres y puestos de teletrabajo',
       'Arreglamos bloqueos, lentitud y errores de Windows o macOS',
@@ -101,7 +101,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: 'Si hace falta, vamos',
-        text: 'Vamos a tu casa u oficina, en el día según disponibilidad, sin cobrar el desplazamiento en la zona.',
+        text: 'Vamos a tu casa u oficina, en el día según disponibilidad, sin cobrar el desplazamiento.',
       },
       {
         title: 'Presupuesto y explicación',
@@ -113,12 +113,12 @@ export const SERVICES: ServiceItem[] = [
       {
         question: '¿Cobráis el desplazamiento por venir a casa?',
         answer:
-          'No. Vamos a tu casa u oficina sin cobrar el desplazamiento en Galapagar y en nuestra zona habitual de la Sierra Noroeste de Madrid.',
+          'No. Vamos a tu casa u oficina sin cobrar el desplazamiento en todas las zonas a las que vamos.',
       },
       {
         question: '¿Cuánto cobra un informático a domicilio?',
         answer:
-          'Depende del trabajo. El desplazamiento no se cobra en Galapagar y la zona habitual. Antes de cambiar una pieza o empezar la reparación te damos el precio. La guía del blog explica qué mueve ese precio.',
+          'Depende del trabajo. El desplazamiento no se cobra. Antes de cambiar una pieza o empezar la reparación te damos el precio. La guía del blog explica qué mueve ese precio.',
       },
       {
         question: '¿Es seguro el acceso remoto a mi ordenador?',
@@ -129,7 +129,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'reparacion-mantenimiento',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
     number: '02.',
     title: 'Reparación y mantenimiento de ordenadores y portátiles',
     seoTitle: 'Reparación de ordenadores y portátiles | ID Sierra',
@@ -166,7 +166,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: 'Diagnóstico en el taller',
-        text: 'Lo recogemos en tu casa sin coste en la zona, o lo traes con cita. En el taller de Galapagar revisamos alimentación, memoria, disco y temperatura.',
+        text: 'Lo recogemos en tu casa sin coste de desplazamiento, o lo traes con cita. En el taller de Galapagar revisamos alimentación, memoria, disco y temperatura.',
       },
       {
         title: 'Presupuesto antes de reparar',
@@ -191,7 +191,7 @@ export const SERVICES: ServiceItem[] = [
       {
         question: '¿Tengo que llevar el ordenador al taller?',
         answer:
-          'No hace falta. Lo recogemos y te lo devolvemos sin cobrar el desplazamiento en Galapagar y nuestra zona habitual de la Sierra. Si prefieres traerlo, en el taller de Galapagar atendemos con cita previa. Los problemas de software se pueden resolver en remoto.',
+          'No hace falta. Lo recogemos y te lo devolvemos sin cobrar el desplazamiento. Si prefieres traerlo, en el taller de Galapagar atendemos con cita previa. Los problemas de software se pueden resolver en remoto.',
       },
       {
         question: '¿Cada cuánto conviene hacer una limpieza interna?',
@@ -202,7 +202,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'igualas-mantenimiento',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     number: '03.',
     title: 'Planes de mantenimiento informático para empresas',
     seoTitle: 'Igualas de mantenimiento informático para pymes | ID Sierra',
@@ -217,7 +217,7 @@ export const SERVICES: ServiceItem[] = [
     turnaround: 'Atención prioritaria 7 días',
     warranty: 'Acuerdo de mantenimiento sin sorpresas',
     includes: [
-      'Te atendemos en remoto y en tu oficina, sin cobrar el desplazamiento en nuestra zona habitual',
+      'Te atendemos en remoto y en tu oficina, sin cobrar el desplazamiento',
       'Revisamos ordenadores, portátiles, servidores y TPV antes de que fallen',
       'Vigilamos las copias de seguridad, el antivirus y las actualizaciones críticas',
       'Soporte prioritario los 7 días de la semana para urgencias del negocio',
@@ -265,7 +265,7 @@ export const SERVICES: ServiceItem[] = [
       {
         question: '¿El plan incluye las visitas a la oficina?',
         answer:
-          'Sí. En nuestra zona habitual no cobramos el desplazamiento. La frecuencia de las revisiones preventivas depende del tamaño de la oficina: bajo demanda en despachos pequeños y programadas en pymes con más puestos.',
+          'Sí. No cobramos el desplazamiento. La frecuencia de las revisiones preventivas depende del tamaño de la oficina: bajo demanda en despachos pequeños y programadas en pymes con más puestos.',
       },
       {
         question: '¿Sirve para un autónomo o un despacho de dos o tres puestos?',
@@ -521,12 +521,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     topic: 'Mantenimiento',
     publishedDate: '24 dic 2026',
     isoDate: '2026-12-24',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     readingMinutes: 5,
     author: 'Equipo técnico ID Sierra',
     authorRole: 'Soporte a domicilio en Galapagar',
     excerpt:
-      'No hay una tarifa única para ir a casa. El desplazamiento no se cobra en la zona habitual, y el precio del trabajo se dice antes de cambiar ninguna pieza.',
+      'No hay una tarifa única para ir a casa. El desplazamiento no se cobra, y el precio del trabajo se dice antes de cambiar ninguna pieza.',
     featured: true,
     difficulty: 'Básico',
     relatedServiceId: 'soporte-in-situ-remoto',
@@ -536,7 +536,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: 'No hay un precio único por ir a casa',
         paragraphs: [
           'Quien busca «informático a domicilio precio» suele querer una cifra cerrada antes de llamar. Esa cifra no existe de antemano, porque no es lo mismo configurar una impresora que clonar un disco o recuperar archivos de un disco que hace ruido.',
-          'Lo que sí se puede saber antes de la visita es cómo se forma el presupuesto, qué no se cobra aparte y en qué momento se dice el precio. En ID Sierra el desplazamiento no se cobra en Galapagar y en la zona habitual de la Sierra. El trabajo se presupuesta cuando se ha visto qué falla.',
+          'Lo que sí se puede saber antes de la visita es cómo se forma el presupuesto, qué no se cobra aparte y en qué momento se dice el precio. En ID Sierra el desplazamiento no se cobra. El trabajo se presupuesta cuando se ha visto qué falla.',
         ],
       },
       {
@@ -559,9 +559,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
       },
       {
-        heading: 'El desplazamiento en la zona habitual',
+        heading: 'El desplazamiento',
         paragraphs: [
-          'En Galapagar y en la zona habitual de la Sierra Noroeste no se cobra el desplazamiento. Fuera de esa zona se confirma antes de salir si hay coste de desplazamiento y cuánto se tarda. En la web, el comprobador de zonas sirve para una urbanización, un pueblo o un código postal.',
+          'No cobramos el desplazamiento en ninguno de los sitios a los que vamos. Si tu pueblo no aparece en la web, escríbenos y te confirmamos si podemos ir y cuánto solemos tardar. En la web, el comprobador de zonas sirve para una urbanización, un pueblo o un código postal.',
           'El taller de Galapagar, en Calle Ónice 24, es con cita previa. También se puede recoger el equipo o llevarlo al taller cuando la reparación no se puede hacer en casa.',
         ],
       },
@@ -873,9 +873,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-desplazamiento',
     audience: 'Ambos',
-    question: '¿Cobráis desplazamiento por ir a domicilio en Galapagar y la Sierra?',
+    question: '¿Cobráis desplazamiento por ir a domicilio?',
     answer:
-      'No. Vamos a tu casa u oficina sin cobrar el desplazamiento en Galapagar y en nuestra zona habitual de la Sierra Noroeste de Madrid.',
+      'No. Vamos a tu casa u oficina sin cobrar el desplazamiento en todas las zonas a las que vamos.',
   },
   {
     id: 'faq-remoto',

@@ -16,7 +16,7 @@ const WORKFLOW_STEPS = [
   {
     title: 'Vamos, lo miramos y te damos precio',
     description:
-      'No cobramos el desplazamiento en Galapagar y nuestra zona habitual de la Sierra. Antes de cambiar ninguna pieza te damos un presupuesto claro.',
+      'No cobramos el desplazamiento. Antes de cambiar ninguna pieza te damos un presupuesto claro.',
   },
   {
     title: 'Lo dejamos funcionando delante de ti',
