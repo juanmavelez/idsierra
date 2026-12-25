@@ -76,15 +76,17 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0F172A]">
                   Llámanos o escríbenos por WhatsApp
                 </h2>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                   <a
                     href={BUSINESS_INFO.phoneHref}
-                    className={`${buttonClass({ kind: 'primary', size: 'lg' })} tabular-nums whitespace-nowrap`}
+                    className={`${buttonClass({ kind: 'primary', size: 'lg' })} w-full sm:w-auto tabular-nums whitespace-nowrap`}
                   >
                     <Phone className="w-5 h-5" aria-hidden="true" />
                     <span>Llamar: +34 {BUSINESS_INFO.phoneDisplay}</span>
                   </a>
-                  <WhatsAppButton href={whatsappUrl}>Escribir por WhatsApp</WhatsAppButton>
+                  <WhatsAppButton href={whatsappUrl} className="w-full sm:w-auto">
+                    Escribir por WhatsApp
+                  </WhatsAppButton>
                 </div>
                 <p className="text-base text-[#334155] leading-relaxed">
                   Mándanos una foto de la pantalla o del error y te orientamos al momento.
