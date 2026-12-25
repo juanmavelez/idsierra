@@ -59,8 +59,6 @@ export function ClosingBand({ onNavigate }: ClosingBandProps) {
           </a>
           <a
             href={BUSINESS_INFO.remoteToolUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className={`${TILE} hover:bg-white/10 shadow-[inset_0_0_0_2px_rgba(255,255,255,0.32)]`}
           >
             <span className="flex items-center gap-2.5 text-base font-bold text-[#7DD3FC]">

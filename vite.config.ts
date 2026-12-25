@@ -45,6 +45,13 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      proxy: {
+        '/sos/archivo': {
+          target: 'https://my.splashtop.eu',
+          changeOrigin: true,
+          rewrite: () => '/api/web/v1/teams/packages/TJXPRWP7PTRREU/cloud_build_file',
+        },
+      },
     },
   };
 });

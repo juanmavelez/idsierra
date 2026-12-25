@@ -134,5 +134,6 @@ export type AppRoute =
   | { page: 'blog' }
   | { page: 'article'; slug: string }
   | { page: 'contacto' }
+  | { page: 'soporteRemoto' }
   | { page: 'legal'; topic: 'aviso' | 'privacidad' }
   | { page: 'notFound' };

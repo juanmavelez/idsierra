@@ -29,6 +29,9 @@ export function parseRoute(pathname: string): AppRoute {
   if (clean === '/contacto' || clean === '/es/contacto') {
     return { page: 'contacto' };
   }
+  if (clean === '/soporte-remoto' || clean === '/es/soporte-remoto') {
+    return { page: 'soporteRemoto' };
+  }
   if (clean === '/aviso-legal' || clean === '/es/aviso-legal') {
     return { page: 'legal', topic: 'aviso' };
   }
@@ -89,6 +92,9 @@ export function buildPath(route: AppRoute, sectionId?: string): string {
       break;
     case 'contacto':
       base = '/contacto';
+      break;
+    case 'soporteRemoto':
+      base = '/soporte-remoto';
       break;
     case 'legal':
       base = route.topic === 'privacidad' ? '/politica-de-privacidad' : '/aviso-legal';

@@ -572,6 +572,40 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
       };
     }
 
+    case 'soporteRemoto': {
+      const description =
+        'Descarga el soporte remoto de ID Sierra en español. Abre el programa, danos el código de 9 dígitos y te ayudamos en tu ordenador.';
+      return {
+        title: 'Soporte remoto en español | ID Sierra',
+        description,
+        canonicalUrl,
+        robots: defaultRobots,
+        ogType: 'website',
+        ogImage: DEFAULT_OG_IMAGE,
+        ogImageAlt: DEFAULT_OG_ALT,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildOrganizationJsonLd(),
+            {
+              '@type': 'WebPage',
+              name: 'Soporte remoto de ID Sierra',
+              description,
+              url: canonicalUrl,
+              inLanguage: 'es-ES',
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/` },
+                { '@type': 'ListItem', position: 2, name: 'Soporte remoto', item: canonicalUrl },
+              ],
+            },
+          ],
+        },
+      };
+    }
+
     case 'contacto': {
       const description = `Llama a ID Sierra en Galapagar: ${BUSINESS_INFO.phoneDisplay} o ${BUSINESS_INFO.email}. Pide una visita a domicilio, soporte remoto o un presupuesto para tu empresa.`;
       return {

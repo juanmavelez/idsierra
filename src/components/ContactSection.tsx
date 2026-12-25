@@ -187,8 +187,6 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
               <div className="flex flex-wrap gap-3 pt-1">
                 <a
                   href={BUSINESS_INFO.remoteToolUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className={buttonClass({ kind: 'nav', size: 'md' })}
                 >
                   <span>Abrir Splashtop SOS</span>

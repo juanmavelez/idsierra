@@ -16,6 +16,7 @@ import { HomeHero } from './components/HomeHero';
 import { LegalPageView } from './components/LegalPageView';
 import { NotFoundPageView } from './components/NotFoundPageView';
 import { PageHeader } from './components/PageHeader';
+import { RemoteSupportPage } from './components/RemoteSupportPage';
 import { ServicePageView } from './components/ServicePageView';
 import { ServicesIndexPageView } from './components/ServicesIndexPageView';
 import { ZonePageView } from './components/ZonePageView';
@@ -211,6 +212,8 @@ export default function App({ initialRoute }: AppProps) {
           />
         )}
 
+        {route.page === 'soporteRemoto' && <RemoteSupportPage />}
+
         {route.page === 'contacto' && (
           <>
             <PageHeader
@@ -232,7 +235,7 @@ export default function App({ initialRoute }: AppProps) {
         )}
 
         {route.page === 'notFound' && <NotFoundPageView onNavigate={navigate} />}
-        {route.page !== 'contacto' && route.page !== 'legal' && (
+        {route.page !== 'contacto' && route.page !== 'legal' && route.page !== 'soporteRemoto' && (
           <ClosingBand onNavigate={navigate} />
         )}
       </main>

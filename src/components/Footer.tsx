@@ -114,8 +114,6 @@ export function Footer({ onNavigate }: FooterProps) {
               <li>
                 <a
                   href={BUSINESS_INFO.remoteToolUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className={`${LINK} text-[#7DD3FC] font-semibold`}
                 >
                   Soporte remoto: {BUSINESS_INFO.remoteToolName}

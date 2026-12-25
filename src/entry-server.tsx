@@ -26,6 +26,7 @@ export function getAllPrerenderRoutes(): AppRoute[] {
     { page: 'blog' },
     ...BLOG_ARTICLES.map((article): AppRoute => ({ page: 'article', slug: article.slug })),
     { page: 'contacto' },
+    { page: 'soporteRemoto' },
     { page: 'legal', topic: 'aviso' },
     { page: 'legal', topic: 'privacidad' },
     { page: 'notFound' },
@@ -123,6 +124,7 @@ const STATIC_PAGE_UPDATED_AT = {
   '/zonas': '2026-12-25',
   '/blog': '2026-12-25',
   '/contacto': '2026-12-25',
+  '/soporte-remoto': '2026-12-25',
 };
 
 export function getSitemapXml(): string {
@@ -151,6 +153,7 @@ export function getSitemapXml(): string {
       lastmod: article.updatedAt,
     })),
     staticEntry('/contacto'),
+    staticEntry('/soporte-remoto'),
   ];
 
   // lastmod is hand-maintained: a build date on every URL teaches crawlers to ignore it
