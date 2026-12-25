@@ -56,6 +56,7 @@ interface WhatsAppButtonProps {
   href?: string;
   onDark?: boolean;
   size?: ButtonSize;
+  kind?: 'outline' | 'primary';
   className?: string;
   children?: ReactNode;
 }
@@ -64,18 +65,22 @@ export function WhatsAppButton({
   href = BUSINESS_INFO.whatsappHref,
   onDark = false,
   size = 'lg',
+  kind = 'outline',
   className = '',
   children = 'WhatsApp',
 }: WhatsAppButtonProps) {
+  const iconTone =
+    kind === 'primary' ? 'text-white' : onDark ? 'text-[#34D399]' : 'text-[#047857]';
+
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${buttonClass({ kind: 'outline', size, onDark })} ${className}`}
+      className={`${buttonClass({ kind, size, onDark })} ${className}`}
     >
       <MessageCircle
-        className={`w-5 h-5 shrink-0 ${onDark ? 'text-[#34D399]' : 'text-[#047857]'}`}
+        className={`w-5 h-5 shrink-0 ${iconTone}`}
         strokeWidth={2.2}
         aria-hidden="true"
       />
