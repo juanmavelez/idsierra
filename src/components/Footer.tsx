@@ -8,7 +8,8 @@ interface FooterProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void;
 }
 
-const LINK = 'inline-flex items-center min-h-11 hover:text-white transition-colors';
+const LINK =
+  'inline-flex items-center min-h-11 py-1.5 leading-snug hover:text-white transition-colors';
 const HEADING = 'text-base font-bold text-white mb-2';
 
 const NAV_LINKS: { label: string; route: AppRoute }[] = [
@@ -21,6 +22,16 @@ const NAV_LINKS: { label: string; route: AppRoute }[] = [
   { label: 'Contacto y soporte remoto', route: { page: 'contacto' } },
 ];
 
+/** Concise footer labels; canonical `service.title` stays on service pages and SEO. */
+const SERVICE_FOOTER_LABELS: Record<string, string> = {
+  'soporte-in-situ-remoto': 'Soporte a domicilio y remoto',
+  'reparacion-mantenimiento': 'Reparación de ordenadores',
+  'igualas-mantenimiento': 'Mantenimiento para empresas',
+  'redes-cableado-estructurado': 'Redes Wi-Fi y cableado',
+  'internet-comunicaciones': 'Internet y comunicaciones',
+  'nube-copias-seguridad': 'Nube y copias de seguridad',
+};
+
 export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="text-[#CBD5E1]">
@@ -29,17 +40,25 @@ export function Footer({ onNavigate }: FooterProps) {
       </div>
 
       <div className="bg-[#090E17]">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-8 pb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-10 text-[15px] leading-relaxed">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-8 pb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.08fr_1.12fr_1.05fr] gap-x-10 lg:gap-x-6 gap-y-8 sm:gap-y-10 text-[15px] leading-relaxed">
           <div>
             <BrandLogo variant="dark" />
-            <p className="mt-4 max-w-xs">
-              {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}): informático a domicilio y
-              soporte técnico en Galapagar, la Sierra y Madrid desde 2004.
+            <p className="mt-4 leading-snug">
+              Informático a domicilio y soporte técnico en Galapagar, la Sierra y Madrid
+              desde 2004.
             </p>
-            <p className="mt-3 text-[#94A3B8]">
+            <p className="mt-3 text-[#94A3B8] leading-snug">
               {BUSINESS_INFO.hoursSummary}
               <br />
-              {BUSINESS_INFO.weekendHoursNote}
+              <span className="sm:hidden">Fuera de horario, escríbenos por WhatsApp</span>
+              <span className="hidden sm:inline">
+                Fuera de horario,
+                <br />
+                escríbenos por WhatsApp
+              </span>
+            </p>
+            <p className="mt-3 text-[#94A3B8] leading-snug">
+              Desplazamiento gratis · Soporte 7 días
             </p>
           </div>
 
@@ -66,7 +85,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     onNavigate={onNavigate}
                     className={LINK}
                   >
-                    {service.title}
+                    {SERVICE_FOOTER_LABELS[service.id] ?? service.title}
                   </AppLink>
                 </li>
               ))}
@@ -75,7 +94,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div>
             <h3 className={HEADING}>Contacto</h3>
-            <p>{BUSINESS_INFO.publicServiceArea}</p>
+            <p className="leading-snug text-pretty">{BUSINESS_INFO.publicServiceArea}</p>
             <ul className="mt-2">
               <li>
                 <a
@@ -111,10 +130,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a
-                  href={BUSINESS_INFO.remoteToolUrl}
-                  className={`${LINK} text-[#7DD3FC] font-semibold`}
-                >
+                <a href={BUSINESS_INFO.remoteToolUrl} className={LINK}>
                   Soporte remoto: {BUSINESS_INFO.remoteToolName}
                 </a>
               </li>
@@ -123,9 +139,9 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-          <div className="pt-5 pb-6 border-t border-[#1E293B] flex flex-col md:flex-row md:items-center justify-between gap-x-6 gap-y-1 text-[15px] text-[#94A3B8]">
-            <p>
-              © 2026 {BUSINESS_INFO.legalName} · Galapagar, Madrid. Todos los derechos reservados.
+          <div className="pt-5 pb-6 border-t border-[#1E293B] flex flex-col md:flex-row md:items-center justify-between gap-x-6 gap-y-3 text-[15px] text-[#94A3B8]">
+            <p className="leading-snug">
+              © 2026 {BUSINESS_INFO.brandFullName} · Galapagar, Madrid
             </p>
             <div className="flex flex-wrap items-center gap-x-6">
               <AppLink
@@ -142,7 +158,6 @@ export function Footer({ onNavigate }: FooterProps) {
               >
                 Política de privacidad
               </AppLink>
-              <span>Desplazamiento gratis · Soporte 7 días</span>
             </div>
           </div>
         </div>
