@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Serve static files with Nginx on Cloud Run
-FROM nginx:1.27-alpine
+FROM nginx:1.31-alpine
 ENV PORT=8080
 ENV NGINX_ENVSUBST_FILTER=^PORT$
 
