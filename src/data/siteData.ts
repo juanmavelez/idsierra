@@ -20,7 +20,6 @@ export const BUSINESS_INFO = {
   remoteToolName: 'Splashtop SOS',
   remoteToolUrl: 'https://www.idsierra.net/soporte-remoto',
   secondaryPhones: [
-    { label: 'Teléfono fijo', display: '91 858 82 04', href: 'tel:+34918588204' },
     { label: 'Otro móvil', display: '690 82 84 20', href: 'tel:+34690828420' },
   ],
   email: 'soporte@idsierra.net',
@@ -560,7 +559,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: 'El desplazamiento',
         paragraphs: [
-          'No cobramos el desplazamiento en ninguno de los sitios a los que vamos. Si tu pueblo no aparece en la web, escríbenos y te confirmamos si podemos ir y cuánto solemos tardar. En la web, el comprobador de zonas sirve para una urbanización, un pueblo o un código postal.',
+          'No cobramos el desplazamiento en ninguno de los sitios a los que vamos. En la página de zonas puedes consultar los municipios, pueblos y urbanizaciones a los que vamos a menudo. Si tu zona no aparece, escríbenos y te confirmamos si podemos ir y cuánto solemos tardar.',
           'Si la reparación no se puede hacer en casa, recogemos el equipo y te lo devolvemos, sin cobrar el desplazamiento.',
         ],
       },
