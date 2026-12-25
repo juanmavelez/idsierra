@@ -79,7 +79,7 @@ export function ZonesSection({ onNavigate }: ZonesSectionProps) {
             label="A dónde vamos"
             id="zonas-heading"
             title="Zonas a las que vamos en la Sierra y Madrid"
-            lead={`No cobramos el desplazamiento en Galapagar y alrededores. Con ${BUSINESS_INFO.remoteToolName} te atendemos en remoto estés donde estés.`}
+            lead={`No cobramos el desplazamiento. Con ${BUSINESS_INFO.remoteToolName} te atendemos en remoto estés donde estés.`}
           />
           <div className="mt-8">
             <ZoneCoverageChecker onNavigate={onNavigate} />

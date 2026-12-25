@@ -3,11 +3,11 @@ import type { ServiceZone } from '../types/site';
 export const SERVICE_ZONES: ServiceZone[] = [
   {
     slug: 'galapagar',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     name: 'Galapagar',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28260',
-    travelNote: 'Nuestro taller · desplazamiento gratuito',
+    travelNote: 'Desplazamiento gratuito',
     seoTitle: 'Reparación de ordenadores en Galapagar | ID Sierra',
     seoDescription:
       'Informático a domicilio en Galapagar (28260): reparamos ordenadores y portátiles e instalamos Wi-Fi. Vamos a tu casa sin cobrar el desplazamiento.',
@@ -48,14 +48,14 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'el-escorial-san-lorenzo',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     name: 'El Escorial y San Lorenzo',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28280 · 28200',
-    travelNote: 'Zona habitual · sin coste extra',
+    travelNote: 'Desplazamiento gratuito',
     seoTitle: 'Reparar ordenador en El Escorial y San Lorenzo | ID Sierra',
     seoDescription:
-      '¿Necesitas reparar tu ordenador en El Escorial o San Lorenzo? Vamos a tu casa sin coste extra. Cambio a SSD, Wi-Fi y mantenimiento para empresas.',
+      '¿Necesitas reparar tu ordenador en El Escorial o San Lorenzo? Vamos a tu casa sin cobrar el desplazamiento. Cambio a SSD, Wi-Fi y mantenimiento para empresas.',
     h1: 'Reparación de ordenadores a domicilio en El Escorial y San Lorenzo',
     localContext:
       'Vamos a tu casa o negocio en El Escorial y San Lorenzo, a 15 minutos de nuestro taller por la M-505. En las casas de piedra de San Lorenzo y los chalets de El Escorial el Wi-Fi pierde mucha señal entre plantas, y lo arreglamos sin que tengas que bajar a Madrid.',
@@ -97,14 +97,14 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'collado-villalba',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
     name: 'Collado Villalba',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28400',
-    travelNote: 'Desplazamiento gratuito desde Galapagar',
+    travelNote: 'Desplazamiento gratuito',
     seoTitle: 'Reparación de ordenadores en Collado Villalba | ID Sierra',
     seoDescription:
-      'Reparación de portátiles y PC, cableado estructurado y planes de mantenimiento en Collado Villalba (28400) para empresas, Polígono P-29 y particulares.',
+      'Reparación de portátiles y PC, cableado estructurado y planes de mantenimiento en Collado Villalba (28400) para empresas, Polígono P-29 y particulares. Desplazamiento gratuito.',
     h1: 'Reparación de ordenadores y soporte informático en Collado Villalba',
     localContext:
       'Collado Villalba es donde más empresas y comercios hay en la zona. Vamos a tu oficina, a tu nave del P-29 o a tu casa para arreglar la red, los servidores, las copias de seguridad, el TPV o los ordenadores de trabajo.',
@@ -141,7 +141,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'torrelodones',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
     name: 'Torrelodones',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28250',
@@ -185,14 +185,14 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'las-rozas-majadahonda',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     name: 'Las Rozas y Majadahonda',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28230 – 28232 · 28220',
-    travelNote: 'A domicilio y en tu empresa',
+    travelNote: 'Desplazamiento gratuito',
     seoTitle: 'Soporte informático en Las Rozas y Majadahonda | ID Sierra',
     seoDescription:
-      'Soporte informático, redes, nube y reparación de ordenadores en Las Rozas y Majadahonda. Vamos a tu oficina o tu casa, o lo vemos en remoto.',
+      'Soporte informático, redes, nube y reparación de ordenadores en Las Rozas y Majadahonda. Vamos a tu oficina o tu casa, o lo vemos en remoto. Desplazamiento gratuito.',
     h1: 'Mantenimiento informático y reparación en Las Rozas y Majadahonda',
     localContext:
       'Para pymes, clínicas y autónomos de Las Rozas (Európolis, Parque Empresarial) y Majadahonda que quieren un técnico de confianza cerca. Vamos a tu oficina o a tu casa, y no tienes que esperar como con las grandes empresas subcontratadas.',
@@ -233,10 +233,10 @@ export const SERVICE_ZONES: ServiceZone[] = [
     name: 'Madrid (zona norte y A-6)',
     region: 'Madrid capital · zona norte / A-6',
     postalCodes: '28023 · 28034 · 28035 · 28049 · 28050',
-    travelNote: 'Remoto en toda la ciudad · visitas en el norte y la A-6',
+    travelNote: 'Desplazamiento gratuito',
     seoTitle: 'Soporte informático en Madrid Norte y A-6 | ID Sierra',
     seoDescription:
-      'Soporte informático para empresas y particulares en Madrid (Moncloa-Aravaca, Fuencarral, Las Tablas, Sanchinarro, Tetuán). Remoto y visita con cita.',
+      'Soporte informático para empresas y particulares en Madrid (Moncloa-Aravaca, Fuencarral, Las Tablas, Sanchinarro, Tetuán). Remoto y visita con cita. Desplazamiento gratuito.',
     h1: 'Soporte informático y mantenimiento en Madrid (zona norte y A-6)',
     localContext:
       'No somos un gran taller del centro: hablas directamente con el técnico. Hacemos reparación de ordenadores a domicilio en Madrid Norte: vamos con cita a empresas y casas de Moncloa-Aravaca, Puerta de Hierro, Mirasierra, Barrio del Pilar, Las Tablas, Sanchinarro, Chamartín y Chamberí, y lo que se puede lo resolvemos antes en remoto.',
@@ -280,14 +280,14 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'moralzarzal-alpedrete-guadarrama',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
     name: 'Moralzarzal, Alpedrete y Guadarrama',
     region: 'Sierra Noroeste · A-6',
     postalCodes: '28411 · 28430 · 28440',
-    travelNote: 'Zona alta de la Sierra · con cita',
+    travelNote: 'Desplazamiento gratuito',
     seoTitle: 'Reparar ordenador en Moralzarzal, Alpedrete y Guadarrama',
     seoDescription:
-      'Técnico informático a domicilio en Moralzarzal, Alpedrete, Guadarrama y Cercedilla. Reparación de PC y portátiles, Wi-Fi y mantenimiento para negocios.',
+      'Técnico informático a domicilio en Moralzarzal, Alpedrete, Guadarrama y Cercedilla. Reparación de PC y portátiles, Wi-Fi y mantenimiento para negocios. Desplazamiento gratuito.',
     h1: 'Reparación de ordenadores en Moralzarzal, Alpedrete y Guadarrama',
     localContext:
       'En pueblos de montaña como Guadarrama, Becerril de la Sierra o Navacerrada, las subidas de tensión y los cortes de conexión afectan a menudo a routers, fuentes de alimentación y discos duros. Vamos a tu casa o negocio con cita, y lo que sea de software lo miramos antes en remoto.',
@@ -324,14 +324,14 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'colmenar-viejo-tres-cantos',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
     name: 'Colmenar Viejo y Tres Cantos',
     region: 'Sierra Norte · M-607 / A-1',
     postalCodes: '28770 · 28760',
-    travelNote: 'Soporte a empresas · visitas con cita previa',
+    travelNote: 'Desplazamiento gratuito',
     seoTitle: 'Informático en Colmenar Viejo y Tres Cantos | ID Sierra',
     seoDescription:
-      'Mantenimiento informático para pymes, redes, nube y reparación de equipos en Colmenar Viejo y Tres Cantos (M-607). Soporte remoto y en tu oficina.',
+      'Mantenimiento informático para pymes, redes, nube y reparación de equipos en Colmenar Viejo y Tres Cantos (M-607). Soporte remoto y en tu oficina. Desplazamiento gratuito.',
     h1: 'Mantenimiento informático y reparación en Colmenar Viejo y Tres Cantos',
     localContext:
       'En Tres Cantos y Colmenar Viejo hay muchos despachos, ingenierías y naves industriales. Les damos soporte informático cercano: copias de seguridad fiables, cableado estructurado y respuesta rápida, en remoto o en la oficina.',
@@ -368,14 +368,14 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'soto-del-real-guadalix',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     name: 'Soto del Real y Guadalix de la Sierra',
     region: 'Sierra Norte · M-607 / A-1',
     postalCodes: '28791 · 28794',
-    travelNote: 'Soporte remoto y visita con cita',
+    travelNote: 'Desplazamiento gratuito',
     seoTitle: 'Soporte informático en Soto del Real y Guadalix | ID Sierra',
     seoDescription:
-      'Reparación de ordenadores, Wi-Fi, copias de seguridad y soporte técnico para empresas y casas en Soto del Real, Miraflores y Guadalix de la Sierra.',
+      'Reparación de ordenadores, Wi-Fi, copias de seguridad y soporte técnico para empresas y casas en Soto del Real, Miraflores y Guadalix de la Sierra. Desplazamiento gratuito.',
     h1: 'Informático y soporte técnico en Soto del Real y Guadalix de la Sierra',
     localContext:
       'En pueblos residenciales y de teletrabajo como Soto del Real, Miraflores de la Sierra o Guadalix suele hacer falta un Wi-Fi con buena cobertura, consejo sobre la fibra y el router, y un técnico que te atienda sin bajar a Madrid. Empezamos en remoto y vamos con cita.',
@@ -407,14 +407,14 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'buitrago-sierra-norte',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
     name: 'Buitrago del Lozoya y Sierra Norte',
     region: 'Sierra Norte · M-607 / A-1',
     postalCodes: '28730 · 28720 – 28750',
-    travelNote: 'Primero en remoto · visita con cita',
+    travelNote: 'Desplazamiento gratuito',
     seoTitle: 'Soporte informático en Buitrago y Sierra Norte | ID Sierra',
     seoDescription:
-      'Soporte informático remoto y visitas con cita para pymes, comercios y particulares en Buitrago del Lozoya, El Molar, Venturada y la Sierra Norte.',
+      'Soporte informático remoto y visitas con cita para pymes, comercios y particulares en Buitrago del Lozoya, El Molar, Venturada y la Sierra Norte. Desplazamiento gratuito.',
     h1: 'Soporte informático y redes en Buitrago y la Sierra Norte de Madrid',
     localContext:
       'En los pueblos del norte de la Comunidad de Madrid hay pocos técnicos cerca, y arreglar un ordenador suele costar una mañana entera. Te atendemos primero en remoto y vamos con cita cuando hay que instalar una red o reparar el equipo.',

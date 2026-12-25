@@ -24,7 +24,7 @@ export function ZonesIndexPageView({ onNavigate, onSelectZone }: ZonesIndexPageV
         accent="green"
         label="A domicilio y en remoto"
         title="Servicio a domicilio en la Sierra de Madrid y soporte remoto en toda España"
-        lead={`Nuestro taller está en Galapagar (${BUSINESS_INFO.address}). Vamos a tu casa u oficina sin cobrar el desplazamiento en nuestra zona habitual de la Sierra Noroeste, y atendemos en remoto, de forma segura, con ${BUSINESS_INFO.remoteToolName}.`}
+        lead={`Nuestro taller está en Galapagar (${BUSINESS_INFO.address}). Vamos a tu casa u oficina sin cobrar el desplazamiento, y atendemos en remoto, de forma segura, con ${BUSINESS_INFO.remoteToolName}.`}
         ridgeTo="green"
       />
 

@@ -42,6 +42,21 @@ function normalizeText(value: string): string {
     .trim();
 }
 
+const QUERY_STOPWORDS = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y']);
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function containsWholePhrase(text: string, phrase: string): boolean {
+  if (!phrase) return false;
+  return new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(phrase)}(?:[^a-z0-9]|$)`).test(text);
+}
+
+function significantTokens(query: string): string[] {
+  return query.split(/\s+/).filter((token) => token && !QUERY_STOPWORDS.has(token));
+}
+
 export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
   const inputId = useId();
   const hintId = useId();
@@ -71,13 +86,40 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
 
   const matches = useMemo(() => {
     if (!normalizedQuery) return [];
-    const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
-    return searchableZones
-      .filter((entry) => tokens.every((token) => entry.haystack.includes(token)))
+
+    const tokens = significantTokens(normalizedQuery);
+    const scored = searchableZones
       .map((entry) => {
-        const exactPlace = entry.terms.find((term) => normalizeText(term).includes(normalizedQuery));
-        return { zone: entry.zone, matchedTerm: exactPlace };
-      });
+        const containedTerms = entry.terms.filter((term) => {
+          const normalizedTerm = normalizeText(term);
+          return (
+            normalizedTerm.length >= 4 && containsWholePhrase(normalizedQuery, normalizedTerm)
+          );
+        });
+        const tokenMatch =
+          tokens.length > 0 && tokens.every((token) => entry.haystack.includes(token));
+        if (!containedTerms.length && !tokenMatch) return null;
+
+        const exactPlace =
+          containedTerms.sort((a, b) => normalizeText(b).length - normalizeText(a).length)[0] ??
+          entry.terms.find((term) => normalizeText(term).includes(normalizedQuery));
+        const score = exactPlace ? normalizeText(exactPlace).length : 0;
+        return { zone: entry.zone, matchedTerm: exactPlace, score, contained: containedTerms.length > 0 };
+      })
+      .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+
+    const containedMatches = scored.filter((entry) => entry.contained);
+    const queryHasExtraWords = containedMatches.some(
+      (entry) => entry.matchedTerm && normalizeText(entry.matchedTerm) !== normalizedQuery
+    );
+    const selected =
+      queryHasExtraWords && containedMatches.length > 0
+        ? containedMatches.filter(
+            (entry) => entry.score === Math.max(...containedMatches.map((item) => item.score))
+          )
+        : scored;
+
+    return selected.map(({ zone, matchedTerm }) => ({ zone, matchedTerm }));
   }, [normalizedQuery, searchableZones]);
 
   const buildZoneWhatsAppUrl = (zone?: ServiceZone) => {
@@ -95,8 +137,8 @@ export function ZoneCoverageChecker({ onNavigate }: ZoneCoverageCheckerProps) {
           ¿Vamos a tu urbanización, pueblo o código postal?
         </label>
         <p id={hintId} className="mt-1.5 text-[15px] leading-relaxed text-[#475569]">
-          Escribe, por ejemplo, Parquelagos, La Navata, P-29, 28260 o Valdemorillo. Verás si
-          cobramos el desplazamiento y cuánto tardamos.
+          Escribe, por ejemplo, Parquelagos, La Navata, P-29, 28260 o Valdemorillo. Verás cómo
+          llegamos y cuánto solemos tardar.
         </p>
         <div className="relative mt-3.5">
           <Search

@@ -22,7 +22,7 @@ const SEAT_TIERS: {
     label: '1 – 4 puestos',
     sublabel: 'Despachos, clínicas pequeñas y autónomos',
     remoteSla: 'Te atendemos en remoto en menos de 2 h laborables',
-    onsiteCadence: 'Vamos a tu oficina cuando lo necesites, sin cargo en la zona habitual',
+    onsiteCadence: 'Vamos a tu oficina cuando lo necesites, sin cargo por desplazamiento',
   },
   {
     id: 'medium',

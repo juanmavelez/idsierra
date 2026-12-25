@@ -39,7 +39,7 @@ export function HomeHero({ onNavigate, onRequestService }: HomeHeroProps) {
             </h1>
             <p className="mt-4 max-w-[58ch] text-base md:text-[17px] leading-[1.6] text-[#CBD5E1]">
               En {BUSINESS_INFO.brandFullName} ({BUSINESS_INFO.name}) vamos a tu casa u oficina sin
-              cobrar el desplazamiento en Galapagar y alrededores. Reparamos ordenadores y
+              cobrar el desplazamiento. Reparamos ordenadores y
               portátiles, arreglamos el Wi-Fi y llevamos el mantenimiento informático de empresas.
               Hablas siempre con el técnico.
             </p>

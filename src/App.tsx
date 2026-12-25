@@ -218,7 +218,7 @@ export default function App({ initialRoute }: AppProps) {
               onNavigate={navigate}
               headingId="contacto-heading"
               title="Contacto: pide visita a domicilio o soporte remoto"
-              lead="Llámanos o escríbenos por WhatsApp. Vamos a tu casa u oficina sin cobrar el desplazamiento en Galapagar y alrededores, o nos conectamos a tu ordenador en remoto."
+              lead="Llámanos o escríbenos por WhatsApp. Vamos a tu casa u oficina sin cobrar el desplazamiento, o nos conectamos a tu ordenador en remoto."
             />
             <ContactSection
               contactIntent={contactIntent}

@@ -24,7 +24,7 @@ export function ClosingBand({ onNavigate }: ClosingBandProps) {
           label="Contacto"
           id="contacto-heading"
           title="¿Vamos a tu casa u oficina o lo vemos en remoto?"
-          lead="Llámanos o escríbenos por WhatsApp. Te decimos si podemos arreglarlo en remoto o si vamos a verlo, sin cobrar el desplazamiento en Galapagar y alrededores."
+          lead="Llámanos o escríbenos por WhatsApp. Te decimos si podemos arreglarlo en remoto o si vamos a verlo, sin cobrar el desplazamiento."
         />
         <div className="mt-10 flex flex-wrap gap-5">
           <a

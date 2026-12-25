@@ -38,9 +38,9 @@ const COMMITMENTS = [
 const WORK_MODES = [
   {
     icon: Home,
-    title: 'En tu casa u oficina (0 € de desplazamiento en la zona)',
+    title: 'En tu casa u oficina (0 € de desplazamiento)',
     description:
-      'Vamos sin cobrar el desplazamiento en Galapagar y pueblos cercanos de la Sierra para reparar ordenadores, configurar impresoras o mejorar el Wi-Fi de tu casa o negocio.',
+      'Vamos sin cobrar el desplazamiento para reparar ordenadores, configurar impresoras o mejorar el Wi-Fi de tu casa o negocio.',
   },
   {
     icon: MapPin,

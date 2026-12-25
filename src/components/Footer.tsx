@@ -145,7 +145,7 @@ export function Footer({ onNavigate }: FooterProps) {
               >
                 Política de privacidad
               </AppLink>
-              <span>Desplazamiento gratis en la zona · Soporte 7 días</span>
+              <span>Desplazamiento gratis · Soporte 7 días</span>
             </div>
           </div>
         </div>
