@@ -1,6 +1,6 @@
 import { Mail, MapPin, Phone, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/siteData';
-import { buttonClass, ExternalTextLink, OutwardArrow, WhatsAppButton } from './Button';
+import { buttonClass, OutwardArrow, WhatsAppButton } from './Button';
 
 export interface ContactIntent {
   label: string;
@@ -96,15 +96,11 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   <MapPin className="w-5 h-5 text-[#047857] mt-0.5 shrink-0" aria-hidden="true" />
                   <div>
                     <div className="text-base font-bold text-[#0F172A]">
-                      Taller en Galapagar (con cita previa)
+                      Recogida y entrega
                     </div>
-                    <address className="not-italic mt-1 text-base text-[#334155] leading-relaxed">
-                      {BUSINESS_INFO.address}
-                      <br />
-                      {BUSINESS_INFO.cityLine}
-                    </address>
-                    <p className="mt-1 text-[15px] text-[#475569]">
-                      Ven con cita previa, o recogemos y entregamos el equipo en tu casa.
+                    <p className="mt-1 text-base text-[#334155] leading-relaxed">
+                      Si hace falta, recogemos el equipo en tu casa u oficina y te lo devolvemos
+                      allí.
                     </p>
                   </div>
                 </div>
@@ -354,10 +350,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 </text>
               </svg>
               <div className="px-6 py-3 flex flex-wrap items-center justify-between gap-x-4 text-[15px] text-[#334155]">
-                <span>Taller en Galapagar · Calle Ónice, 24</span>
-                <ExternalTextLink href={BUSINESS_INFO.googleMapsUrl}>
-                  Abrir en Google Maps
-                </ExternalTextLink>
+                <span>Mapa de zonas · Galapagar</span>
               </div>
             </div>
           </div>

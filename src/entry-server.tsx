@@ -51,7 +51,7 @@ export function getLlmsFullMarkdown(): string {
     '',
     '## Datos de contacto y horario',
     `- Nombre comercial: ${BUSINESS_INFO.brandFullName} / ${BUSINESS_INFO.name}`,
-    `- Dirección física: ${BUSINESS_INFO.address}, ${BUSINESS_INFO.cityLine}, España`,
+    `- Ubicación: ${BUSINESS_INFO.publicLocation}`,
     `- Teléfono principal y WhatsApp: +34 ${BUSINESS_INFO.phoneDisplay} (${BUSINESS_INFO.whatsappHref})`,
     ...BUSINESS_INFO.secondaryPhones.map((p) => `- ${p.label}: +34 ${p.display}`),
     `- Correo principal de soporte: ${BUSINESS_INFO.email}`,

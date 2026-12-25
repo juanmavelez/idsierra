@@ -15,7 +15,7 @@ const SYMPTOMS = [
     serviceId: 'reparacion-mantenimiento',
     clientType: 'Particular' as const,
     badge: '24 – 48 h · Presupuesto previo',
-    channel: 'Lo recogemos en tu casa sin coste o lo traes al taller',
+    channel: 'Lo recogemos en tu casa sin coste y te lo devolvemos',
     summary:
       'Pasamos tu disco a un SSD y ampliamos la memoria. Conservas documentos, fotos, correo y certificados, sin reinstalar desde cero.',
   },

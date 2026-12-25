@@ -76,10 +76,10 @@ export function ClosingBand({ onNavigate }: ClosingBandProps) {
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-base text-[#CBD5E1]">
           <address className="not-italic">
-            {BUSINESS_INFO.address} · {BUSINESS_INFO.cityLine} · taller con cita previa
+            Servicio a domicilio y remoto · {BUSINESS_INFO.publicLocation}
           </address>
           <TextLink route={{ page: 'contacto' }} onNavigate={onNavigate} tone="dark">
-            Ver mapa, horario y correo
+            Ver zonas, horario y correo
           </TextLink>
         </div>
       </div>
