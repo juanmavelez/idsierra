@@ -55,7 +55,7 @@ GitHub Actions must be allowed to create pull requests: repository **Settings â†
 | `scripts/prerender.mjs` | Writes HTML for each public route |
 | `scripts/update-dependencies.mjs` | Weekly npm, Docker, and GitHub Actions updates |
 | `nginx.conf` | Cloud Run / nginx routing and redirects |
-| `docs/` | Search indexing checklist and SEO research |
+| `docs/` | Research reports and the search-indexing checklist. See [`docs/README.md`](docs/README.md). |
 
 ## Contact on the site
 
