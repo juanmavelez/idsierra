@@ -40,6 +40,12 @@ Repository variables used by that workflow:
 
 Pull requests run [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (`lint` and `build`) and do not deploy.
 
+## Dependencies
+
+Weekly updates run from [`.github/workflows/weekly-deps.yml`](.github/workflows/weekly-deps.yml) every Monday at 07:00 UTC, and can also be started by hand. The job updates npm packages, Docker base images, and GitHub Actions, then runs `lint` and `build`. If anything changed, it opens or refreshes one pull request. It does not merge or deploy.
+
+GitHub Actions must be allowed to create pull requests: repository **Settings → Actions → General → Workflow permissions**, then enable **Read and write permissions** and **Allow GitHub Actions to create and approve pull requests**.
+
 ## Repository layout
 
 | Path | Purpose |
@@ -47,6 +53,7 @@ Pull requests run [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (`lint`
 | `src/` | React pages, components, and site data |
 | `public/` | Static files, `robots.txt`, `sitemap.xml`, IndexNow key |
 | `scripts/prerender.mjs` | Writes HTML for each public route |
+| `scripts/update-dependencies.mjs` | Weekly npm, Docker, and GitHub Actions updates |
 | `nginx.conf` | Cloud Run / nginx routing and redirects |
 | `docs/` | Search indexing checklist and SEO research |
 
