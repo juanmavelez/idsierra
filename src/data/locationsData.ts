@@ -229,7 +229,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
   },
   {
     slug: 'madrid',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
     name: 'Madrid (zona norte y A-6)',
     region: 'Madrid capital · zona norte / A-6',
     postalCodes: '28023 · 28034 · 28035 · 28049 · 28050',
@@ -239,11 +239,11 @@ export const SERVICE_ZONES: ServiceZone[] = [
       'Soporte informático para empresas y particulares en Madrid (Moncloa-Aravaca, Fuencarral, Las Tablas, Sanchinarro, Tetuán). Remoto y visita con cita.',
     h1: 'Soporte informático y mantenimiento en Madrid (zona norte y A-6)',
     localContext:
-      'No somos un gran taller del centro: hablas directamente con el técnico. Vamos con cita a empresas y casas de Moncloa-Aravaca, Puerta de Hierro, Mirasierra, Barrio del Pilar, Las Tablas, Sanchinarro, Chamartín y Chamberí, y lo que se puede lo resolvemos antes en remoto.',
+      'No somos un gran taller del centro: hablas directamente con el técnico. Hacemos reparación de ordenadores a domicilio en Madrid Norte: vamos con cita a empresas y casas de Moncloa-Aravaca, Puerta de Hierro, Mirasierra, Barrio del Pilar, Las Tablas, Sanchinarro, Chamartín y Chamberí, y lo que se puede lo resolvemos antes en remoto.',
     accessRoute: '20 – 30 min por la A-6 y la M-607',
     responseEstimate: 'Remoto al momento · visita con cita',
     homeTip:
-      'Arreglamos en remoto virus, lentitud, correo y fallos de Windows. Para instalar Wi-Fi o entregarte un ordenador ya configurado, vamos con cita.',
+      'Damos soporte técnico en remoto: arreglamos virus, lentitud, correo y fallos de Windows. Para instalar Wi-Fi, hacer un montaje de ordenadores a medida o entregarte un equipo ya configurado, vamos con cita.',
     businessTip:
       'Mantenimiento informático cercano para pymes, estudios y asesorías del norte de Madrid: copias de seguridad 3-2-1, ciberseguridad y cableado estructurado.',
     commonNeeds: [
@@ -251,6 +251,7 @@ export const SERVICE_ZONES: ServiceZone[] = [
       { text: 'Soporte remoto al momento, sin esperar turno en una centralita', serviceId: 'soporte-in-situ-remoto' },
       { text: 'Wi-Fi, VPN y seguridad para quienes teletrabajan', serviceId: 'internet-comunicaciones' },
       { text: 'Copias de seguridad automáticas y correo profesional', serviceId: 'nube-copias-seguridad' },
+      { text: 'Montaje de ordenadores a medida y equipos reacondicionados', serviceId: 'equipos-reacondicionados-montaje-medida' },
     ],
     localFaq: [
       {
