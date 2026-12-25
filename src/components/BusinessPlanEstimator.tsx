@@ -77,7 +77,7 @@ export function BusinessPlanEstimator({ onRequestPlan }: BusinessPlanEstimatorPr
   ];
 
   const customMessage = [
-    `Hola, ID Sierra. Queremos un plan de mantenimiento informático para nuestra empresa (${planTitle}).`,
+    `Hola, Informática de la Sierra. Queremos un plan de mantenimiento informático para nuestra empresa (${planTitle}).`,
     `• Tamaño: ${activeTier.label}`,
     selectedAddons.length > 0
       ? `• También necesitamos: ${selectedAddons.join('; ')}`

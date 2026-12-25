@@ -71,7 +71,7 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
 
         <div className="mt-7 flex flex-wrap gap-x-8 gap-y-1">
           <TextLink route={{ page: 'about' }} onNavigate={onNavigate}>
-            Más sobre ID Sierra
+            Más sobre Informática de la Sierra
           </TextLink>
           <ExternalTextLink href={BUSINESS_INFO.googleMapsUrl}>
             Ver reseñas en Google Maps

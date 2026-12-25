@@ -16,7 +16,7 @@ export const BUSINESS_INFO = {
   phoneHref: 'tel:+34616991741',
   whatsappDisplay: '+34 616 99 17 41',
   whatsappHref:
-    'https://wa.me/34616991741?text=Hola%20ID%20Sierra%2C%20necesito%20ayuda%20inform%C3%A1tica.',
+    'https://wa.me/34616991741?text=Hola%20Inform%C3%A1tica%20de%20la%20Sierra%2C%20necesito%20ayuda%20inform%C3%A1tica.',
   remoteToolName: 'Splashtop SOS',
   remoteToolUrl: 'https://www.idsierra.net/soporte-remoto',
   secondaryPhones: [

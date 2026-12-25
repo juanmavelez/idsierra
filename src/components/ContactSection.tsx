@@ -225,7 +225,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                     </li>
                   </ol>
                   <WhatsAppButton
-                    href="https://wa.me/34616991741?text=Hola%20ID%20Sierra%2C%20ya%20tengo%20el%20c%C3%B3digo%20de%209%20d%C3%ADgitos%20de%20Splashtop%20SOS%3A%20"
+                    href="https://wa.me/34616991741?text=Hola%20Inform%C3%A1tica%20de%20la%20Sierra%2C%20ya%20tengo%20el%20c%C3%B3digo%20de%209%20d%C3%ADgitos%20de%20Splashtop%20SOS%3A%20"
                     size="md"
                     className="w-full @min-[32rem]:w-auto"
                   >
@@ -240,7 +240,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 viewBox="0 0 460 230"
                 className="w-full h-auto block"
                 role="img"
-                aria-label="Mapa topográfico esquemático de la zona de cobertura de ID Sierra en la Sierra Norte y Sierra Noroeste de Madrid"
+                aria-label="Mapa topográfico esquemático de la zona de cobertura de Informática de la Sierra en la Sierra Norte y Sierra Noroeste de Madrid"
               >
                 <rect width="460" height="230" fill="#F8FAFC" />
                 {/* Sierra de Guadarrama mountain ridge silhouette */}
@@ -360,7 +360,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   fontFamily="DM Sans, sans-serif"
                   textAnchor="middle"
                 >
-                  Taller · Galapagar
+                  Base · Galapagar
                 </text>
               </svg>
               <div className="px-6 py-3 flex flex-wrap items-center justify-between gap-x-4 text-[15px] text-[#334155]">
