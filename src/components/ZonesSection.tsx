@@ -21,7 +21,7 @@ function ServiceAreaMap() {
     <svg
       viewBox="0 0 560 300"
       role="img"
-      aria-label="Mapa esquemático de las zonas a las que vamos: taller en Galapagar y carreteras A-6, M-607 y A-1 hasta Madrid"
+      aria-label="Mapa esquemático de las zonas a las que vamos: base en Galapagar y carreteras A-6, M-607 y A-1 hasta Madrid"
       className="hidden md:block w-full h-auto bg-white rounded-3xl"
     >
       <path d="M470 280 L250 150 L60 60" fill="none" stroke="#BFDBFE" strokeWidth="10" strokeLinecap="round" />
@@ -62,7 +62,7 @@ function ServiceAreaMap() {
         fontWeight="700"
         fill="#ffffff"
       >
-        Taller · Galapagar
+        Base · Galapagar
       </text>
     </svg>
   );

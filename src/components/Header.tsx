@@ -60,7 +60,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           route={{ page: 'home' }}
           onNavigate={onNavigate}
           onClick={handleNavClick}
-          aria-label="Informática de la Sierra (ID Sierra) — Inicio"
+          aria-label="Informática de la Sierra — Inicio"
           aria-current={currentRoute.page === 'home' ? 'page' : undefined}
           className="inline-flex items-center min-h-11 whitespace-nowrap shrink-0"
         >

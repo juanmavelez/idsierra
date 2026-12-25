@@ -79,7 +79,7 @@ export default function App({ initialRoute }: AppProps) {
   ) => {
     setContactIntent({
       label: service.title,
-      message: `Hola, ID Sierra. ${clientType === 'Empresa' ? 'Somos una empresa y necesitamos' : 'Soy particular y necesito'} ayuda con: ${service.title}.`,
+      message: `Hola, Informática de la Sierra. ${clientType === 'Empresa' ? 'Somos una empresa y necesitamos' : 'Soy particular y necesito'} ayuda con: ${service.title}.`,
     });
     navigate({ page: 'contacto' });
   };
@@ -92,8 +92,8 @@ export default function App({ initialRoute }: AppProps) {
       label: `${zone.name} (${clientType})`,
       message:
         clientType === 'Empresa'
-          ? `Hola, ID Sierra. Somos una empresa de ${zone.name} y necesitamos ayuda con: `
-          : `Hola, ID Sierra. Soy particular, estoy en ${zone.name} y necesito ayuda con: `,
+          ? `Hola, Informática de la Sierra. Somos una empresa de ${zone.name} y necesitamos ayuda con: `
+          : `Hola, Informática de la Sierra. Soy particular, estoy en ${zone.name} y necesito ayuda con: `,
     });
     navigate({ page: 'contacto' });
   };
@@ -104,7 +104,7 @@ export default function App({ initialRoute }: AppProps) {
   ) => {
     setContactIntent({
       label: service ? service.title : articleTitle,
-      message: `Hola, ID Sierra. He leído vuestra guía "${articleTitle}" y necesito ayuda con esto.`,
+      message: `Hola, Informática de la Sierra. He leído vuestra guía "${articleTitle}" y necesito ayuda con esto.`,
     });
     navigate({ page: 'contacto' });
   };
