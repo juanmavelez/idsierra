@@ -1,6 +1,6 @@
-import { Mail, MapPin, Phone, X } from 'lucide-react';
+import { ChevronDown, Mail, MapPin, Phone, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/siteData';
-import { buttonClass, OutwardArrow, WhatsAppButton } from './Button';
+import { buttonClass, WhatsAppButton } from './Button';
 
 export interface ContactIntent {
   label: string;
@@ -159,7 +159,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
           </div>
 
           <div className="lg:col-span-6 flex flex-col gap-6 lg:gap-8">
-            <div className="p-6 md:p-9 bg-[#EFF6FF] rounded-[28px] space-y-5">
+            <div className="@container p-6 md:p-9 bg-[#EFF6FF] rounded-[28px] flex flex-col gap-5">
               <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0F172A]">
                 Soporte remoto con {BUSINESS_INFO.remoteToolName}
               </h2>
@@ -167,7 +167,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 Si el problema es de software, correo, virus o impresoras, lo arreglamos sin ir: nos
                 conectamos a tu ordenador con una sesión temporal y segura de Splashtop SOS.
               </p>
-              <ol className="space-y-3 text-base text-[#334155] m-0 p-0 list-none">
+              <ol className="space-y-3 text-base text-[#334155] p-0 list-none">
                 {remoteSteps.map((step, index) => (
                   <li key={index} className="flex items-start gap-3.5 leading-relaxed">
                     <span
@@ -180,27 +180,35 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   </li>
                 ))}
               </ol>
-              <div className="flex flex-wrap gap-3 pt-1">
+              <div className="flex flex-col gap-3 @min-[32rem]:flex-row">
                 <a
                   href={BUSINESS_INFO.remoteToolUrl}
-                  className={buttonClass({ kind: 'nav', size: 'md' })}
+                  className={`${buttonClass({ kind: 'primary', size: 'md' })} w-full @min-[32rem]:flex-1`}
                 >
-                  <span>Abrir Splashtop SOS</span>
-                  <OutwardArrow className="w-[18px] h-[18px]" />
+                  Descargar Splashtop
                 </a>
-                <WhatsAppButton href={whatsappUrl} size="md">
+                <WhatsAppButton
+                  href={whatsappUrl}
+                  size="md"
+                  className="w-full @min-[32rem]:flex-1"
+                >
                   Pedir sesión por WhatsApp
                 </WhatsAppButton>
               </div>
 
               <details className="pt-4 border-t-2 border-[#DBEAFE] group">
-                <summary className="cursor-pointer text-[15px] font-bold text-[#1D4ED8] hover:text-[#1E40AF] select-none min-h-11 flex items-center">
-                  Cómo conectar en 60 segundos (3 pasos)
+                <summary className="cursor-pointer text-[15px] font-bold text-[#1D4ED8] hover:text-[#1E40AF] select-none min-h-11 flex items-center justify-between gap-3 list-none [&::-webkit-details-marker]:hidden rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">
+                  <span>Cómo conectar en 60 segundos (3 pasos)</span>
+                  <ChevronDown
+                    className="w-5 h-5 shrink-0 text-[#1D4ED8] transition-transform duration-200 group-open:rotate-180"
+                    strokeWidth={2.4}
+                    aria-hidden="true"
+                  />
                 </summary>
                 <div className="pt-3 space-y-4 text-[15px] text-[#334155]">
                   <ol className="space-y-2 list-decimal list-inside leading-relaxed">
                     <li>
-                      Pulsa en <strong className="text-[#0F172A]">Abrir Splashtop SOS</strong> para
+                      Pulsa en <strong className="text-[#0F172A]">Descargar Splashtop</strong> para
                       descargar el programa temporal para Windows o Mac.
                     </li>
                     <li>
@@ -214,6 +222,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                   <WhatsAppButton
                     href="https://wa.me/34616991741?text=Hola%20ID%20Sierra%2C%20ya%20tengo%20el%20c%C3%B3digo%20de%209%20d%C3%ADgitos%20de%20Splashtop%20SOS%3A%20"
                     size="md"
+                    className="w-full @min-[32rem]:w-auto"
                   >
                     Ya tengo el código de 9 dígitos
                   </WhatsAppButton>
