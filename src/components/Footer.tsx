@@ -114,11 +114,13 @@ export function Footer({ onNavigate }: FooterProps) {
                   WhatsApp: {BUSINESS_INFO.whatsappDisplay}
                 </a>
               </li>
-              <li>
-                <a href={BUSINESS_INFO.secondaryPhones[0].href} className={`${LINK} tabular-nums`}>
-                  Fijo: {BUSINESS_INFO.secondaryPhones[0].display}
-                </a>
-              </li>
+              {BUSINESS_INFO.secondaryPhones.map((phone) => (
+                <li key={phone.href}>
+                  <a href={phone.href} className={`${LINK} tabular-nums`}>
+                    {phone.label}: {phone.display}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a href={BUSINESS_INFO.emailHref} className={LINK}>
                   {BUSINESS_INFO.email}

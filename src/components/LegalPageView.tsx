@@ -133,8 +133,10 @@ export function LegalPageView({ topic, onNavigate }: LegalPageViewProps) {
                   {BUSINESS_INFO.name}
                 </div>
                 <div>
-                  <strong>Teléfono:</strong> +34 {BUSINESS_INFO.phoneDisplay} ·{' '}
-                  {BUSINESS_INFO.secondaryPhones[0].display}
+                  <strong>Teléfono:</strong> +34 {BUSINESS_INFO.phoneDisplay}
+                  {BUSINESS_INFO.secondaryPhones.map((phone) => (
+                    <span key={phone.href}> · {phone.display}</span>
+                  ))}
                 </div>
                 <div>
                   <strong>Correo de soporte:</strong>{' '}

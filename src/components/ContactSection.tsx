@@ -108,7 +108,7 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
                 <div className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-[#2563EB] mt-0.5 shrink-0" aria-hidden="true" />
                   <div>
-                    <div className="text-base font-bold text-[#0F172A]">Otros teléfonos</div>
+                    <div className="text-base font-bold text-[#0F172A]">Otro teléfono</div>
                     <div className="mt-1 space-y-1 text-base text-[#334155]">
                       {BUSINESS_INFO.secondaryPhones.map((item) => (
                         <div key={item.display}>

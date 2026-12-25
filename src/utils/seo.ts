@@ -109,14 +109,6 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
       },
       {
         '@type': 'ContactPoint',
-        telephone: '+34918588204',
-        email: BUSINESS_INFO.email,
-        contactType: 'technical support',
-        areaServed: 'ES',
-        availableLanguage: 'Spanish',
-      },
-      {
-        '@type': 'ContactPoint',
         telephone: '+34690828420',
         email: BUSINESS_INFO.directEmail,
         contactType: 'sales',
