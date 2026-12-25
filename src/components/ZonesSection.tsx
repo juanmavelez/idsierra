@@ -4,7 +4,6 @@ import type { AppRoute, ServiceZone, ZoneRegion } from '../types/site';
 import { AppLink } from './AppLink';
 import { TextLink } from './Button';
 import { SectionHeader } from './SectionHeader';
-import { ZoneCoverageChecker } from './ZoneCoverageChecker';
 
 interface ZonesSectionProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void;
@@ -72,53 +71,53 @@ function ServiceAreaMap() {
 export function ZonesSection({ onNavigate }: ZonesSectionProps) {
   return (
     <section id="zonas" aria-labelledby="zonas-heading" className="bg-[#ECFDF5]">
-      <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-24 flex flex-wrap items-start gap-x-12 gap-y-10">
-        <div className="flex-[1_1_440px] min-w-0">
-          <SectionHeader
-            accent="green"
-            label="A dónde vamos"
-            id="zonas-heading"
-            title="Zonas a las que vamos en la Sierra y Madrid"
-            lead={`No cobramos el desplazamiento. Con ${BUSINESS_INFO.remoteToolName} te atendemos en remoto estés donde estés.`}
-          />
-          <div className="mt-8">
-            <ZoneCoverageChecker onNavigate={onNavigate} />
-          </div>
-        </div>
+      <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-24">
+        <SectionHeader
+          accent="green"
+          label="A dónde vamos"
+          id="zonas-heading"
+          title="Zonas a las que vamos en la Sierra y Madrid"
+          lead={`No cobramos el desplazamiento. Con ${BUSINESS_INFO.remoteToolName} te atendemos en remoto estés donde estés.`}
+        />
 
-        <div className="flex-[1_1_480px] min-w-0">
-          <ServiceAreaMap />
-          <div className="md:mt-6 flex flex-col gap-3.5 text-base leading-relaxed">
-            {CORRIDOR_GROUPS.map(({ region, shortLabel }) => {
-              const zones = SERVICE_ZONES.filter((z) => z.region === region);
-              return (
-                <div key={region}>
-                  <span className="font-bold text-[#065F46]">{shortLabel}</span>
-                  <ul className="mt-0.5 flex flex-wrap gap-x-5">
-                    {zones.map((zone) => (
-                      <li key={zone.slug}>
-                        <AppLink
-                          route={{ page: 'zone', slug: zone.slug }}
-                          onNavigate={onNavigate}
-                          className="inline-flex items-center min-h-11 text-[#334155] hover:text-[#047857] underline underline-offset-4 decoration-[#6EE7B7] transition-colors"
-                        >
-                          {zone.name}
-                        </AppLink>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
+        <div className="mt-10 flex flex-wrap items-start gap-x-12 gap-y-10">
+          <div className="hidden md:block flex-[1_1_480px] min-w-0">
+            <ServiceAreaMap />
           </div>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#334155]">
-            También vamos a urbanizaciones y pueblos cercanos como Parquelagos, La Navata,
-            Colmenarejo, Valdemorillo, Becerril de la Sierra, Cercedilla, Miraflores de la Sierra,
-            El Molar y Venturada.
-          </p>
-          <TextLink route={{ page: 'zones' }} onNavigate={onNavigate} tone="green" className="mt-2">
-            Ver todas las zonas
-          </TextLink>
+
+          <div className="flex-[1_1_440px] min-w-0">
+            <div className="flex flex-col gap-3.5 text-base leading-relaxed">
+              {CORRIDOR_GROUPS.map(({ region, shortLabel }) => {
+                const zones = SERVICE_ZONES.filter((z) => z.region === region);
+                return (
+                  <div key={region}>
+                    <span className="font-bold text-[#065F46]">{shortLabel}</span>
+                    <ul className="mt-0.5 flex flex-wrap gap-x-5">
+                      {zones.map((zone) => (
+                        <li key={zone.slug}>
+                          <AppLink
+                            route={{ page: 'zone', slug: zone.slug }}
+                            onNavigate={onNavigate}
+                            className="inline-flex items-center min-h-11 text-[#334155] hover:text-[#047857] underline underline-offset-4 decoration-[#6EE7B7] transition-colors"
+                          >
+                            {zone.name}
+                          </AppLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#334155]">
+              También vamos a urbanizaciones y pueblos cercanos como Parquelagos, La Navata,
+              Colmenarejo, Valdemorillo, Becerril de la Sierra, Cercedilla, Miraflores de la Sierra,
+              El Molar y Venturada.
+            </p>
+            <TextLink route={{ page: 'zones' }} onNavigate={onNavigate} tone="green" className="mt-2">
+              Ver todas las zonas
+            </TextLink>
+          </div>
         </div>
       </div>
     </section>
