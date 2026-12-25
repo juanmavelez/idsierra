@@ -1,6 +1,7 @@
 import { ChevronDown, Mail, MapPin, Phone, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/siteData';
 import { buttonClass, WhatsAppButton } from './Button';
+import { GoogleReviewsStrip } from './ReviewsSection';
 
 export interface ContactIntent {
   label: string;
@@ -68,6 +69,8 @@ export function ContactSection({ contactIntent, onClearIntent }: ContactSectionP
             )}
           </div>
         )}
+
+        <GoogleReviewsStrip />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <div className="lg:col-span-6 p-6 md:p-9 bg-[#F1F5F9] rounded-[28px] flex flex-col justify-between gap-7">

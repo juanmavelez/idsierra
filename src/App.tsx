@@ -17,6 +17,7 @@ import { LegalPageView } from './components/LegalPageView';
 import { NotFoundPageView } from './components/NotFoundPageView';
 import { PageHeader } from './components/PageHeader';
 import { RemoteSupportPage } from './components/RemoteSupportPage';
+import { ReviewsSection } from './components/ReviewsSection';
 import { ServicePageView } from './components/ServicePageView';
 import { ServicesIndexPageView } from './components/ServicesIndexPageView';
 import { ZonePageView } from './components/ZonePageView';
@@ -143,6 +144,7 @@ export default function App({ initialRoute }: AppProps) {
             <HomeHero onNavigate={navigate} onRequestService={handleRequestService} />
             <AudienceSection onNavigate={navigate} />
             <AboutSection onNavigate={navigate} />
+            <ReviewsSection />
             <CaseStudiesSection />
             <ZonesSection
               onNavigate={navigate}
