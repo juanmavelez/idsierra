@@ -157,7 +157,7 @@ export function RemoteSupportPage() {
             </p>
 
             <WhatsAppButton
-              href="https://wa.me/34616991741?text=Hola%20ID%20Sierra%2C%20necesito%20soporte%20remoto."
+              href="https://wa.me/34616991741?text=Hola%20Inform%C3%A1tica%20de%20la%20Sierra%2C%20necesito%20soporte%20remoto."
               size="md"
             >
               Pedir ayuda por WhatsApp

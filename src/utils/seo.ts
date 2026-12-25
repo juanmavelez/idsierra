@@ -559,7 +559,7 @@ export function getRouteSeo(route: AppRoute): RouteSeoData {
       const description =
         'Descarga el soporte remoto de ID Sierra en español. Abre el programa, danos el código de 9 dígitos y te ayudamos en tu ordenador.';
       return {
-        title: 'Soporte remoto en español | ID Sierra',
+        title: 'Soporte remoto en español | Informática de la Sierra',
         description,
         canonicalUrl,
         robots: defaultRobots,
